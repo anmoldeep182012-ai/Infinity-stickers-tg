@@ -1,0 +1,43 @@
+[Unit]
+Description=Telegram Sticker Bot (images, GIF and video)
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=stickers-tg
+Group=stickers-tg
+WorkingDirectory=/telegram-bots/stickers-tg
+ExecStart=/telegram-bots/stickers-tg/.venv/bin/python /telegram-bots/stickers-tg/bot.py
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+Environment=STICKER_TMP_DIR=/run/stickers-tg/media
+Environment=TMPDIR=/run/stickers-tg/media
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+RuntimeDirectory=stickers-tg
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=no
+# RAM-backed, bounded workspace. It is destroyed on stop/restart, never cached on disk.
+# The parent runtime directory is private (0700); the mount belongs to root.
+TemporaryFileSystem=/run/stickers-tg/media:rw,nosuid,nodev,noexec,size=192M,mode=1777
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/telegram-bots/stickers-tg/data /telegram-bots/stickers-tg/logs
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+MemoryAccounting=true
+MemoryMax=512M
+MemorySwapMax=0
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target
