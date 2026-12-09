@@ -126,7 +126,9 @@ class Bot:
             nav.append({'text': '→', 'callback_data': f'packs:{page + 1}'})
         if nav:
             rows.append(nav)
-        await self.api.message(chat, 'Choose a pack for your next files. To create another: /new Name',
+        rows.append([{'text': '✦ Create Pack', 'callback_data': 'new:0'},
+                     {'text': '⌂ Main Menu', 'callback_data': 'home:0'}])
+        await self.api.message(chat, 'MY PACKS\nChoose which pack receives your next stickers.',
                                reply_markup={'inline_keyboard': rows})
 
     async def handle(self, update):
@@ -216,8 +218,13 @@ class Bot:
             if not arg.strip():
                 await self.api.message(chat_id, 'Enter a name: /new My memes')
             else:
-                pack = self.store.new_pack(uid, arg.strip(), self.username)
-                await self.api.message(chat_id, f"✓ {pack['title']}. Send the first file to publish it.")
+                try:
+                    pack = self.store.new_pack(uid, arg.strip(), self.username)
+                except ValueError:
+                    await self.api.message(chat_id, 'Pack names must contain between 1 and 64 characters.')
+                    return
+                await self.api.message(chat_id, f"✓ {pack['title']}. Send the first file to publish it.",
+                                       reply_markup=self.pack_buttons(pack))
         elif command == '/packs':
             await self.show_packs(uid, chat_id)
         elif command == '/rename':
