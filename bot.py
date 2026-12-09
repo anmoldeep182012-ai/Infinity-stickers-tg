@@ -71,12 +71,30 @@ class Bot:
             user['id'], (f"{user['first_name']}'s stickers" if user.get('first_name') else 'My stickers')[:64], self.username)
 
     @staticmethod
+    def main_menu():
+        return {'inline_keyboard': [
+            [{'text': '✦ Create Pack', 'callback_data': 'new:0'},
+             {'text': '▣ My Packs', 'callback_data': 'packs:0'}],
+            [{'text': '✧ Sticker Tools', 'callback_data': 'tools:0'},
+             {'text': '？ Help', 'callback_data': 'help:0'}]
+        ]}
+
+    async def show_home(self, chat):
+        await self.api.message(
+            chat,
+            '♾️ INFINITY STICKERS\nYour personal Telegram Sticker Studio.\n\n'
+            'Create mixed-format packs and manage your stickers in one place.\n\n'
+            'Send a photo, image file, GIF, video or existing sticker to add it to your active pack.',
+            reply_markup=self.main_menu())
+
+    @staticmethod
     def pack_buttons(pack):
         buttons = []
         if pack['created']:
             buttons.append([{'text': '📦 Open pack', 'url': f"https://t.me/addstickers/{pack['name']}"}])
         buttons.append([{'text': 'Switch pack', 'callback_data': 'packs:0'}])
         buttons.append([{'text': '✏️ Rename pack', 'callback_data': f"rename:{pack['id']}"}])
+        buttons.append([{'text': '⌂ Main Menu', 'callback_data': 'home:0'}])
         return {'inline_keyboard': buttons}
 
     async def rename_pack(self, uid, chat, pack_id, title):
@@ -132,7 +150,28 @@ class Bot:
             action, _, value = callback.get('data', '').partition(':')
             if not value.isdigit():
                 return
-            if action == 'packs':
+            if action == 'home':
+                await self.show_home(chat_id)
+            elif action == 'new':
+                await self.api.message(
+                    chat_id, '✦ Create a sticker pack\n\nSend me a name for your new pack.',
+                    reply_markup={'force_reply': True, 'input_field_placeholder': 'My sticker pack'})
+            elif action == 'tools':
+                await self.api.message(
+                    chat_id,
+                    '✧ STICKER TOOLS\n\n'
+                    'Static: PNG / WEBP / photos\n'
+                    'Animated: GIF / APNG / animated WEBP / TGS\n'
+                    'Video: MP4 and supported video files\n\n'
+                    'Send media directly in this chat. Add an emoji in the caption to assign it to the sticker. '
+                    'Use start=5 in a video or GIF caption to choose a starting point.\n\n'
+                    'Tip: send images as files to preserve original quality.',
+                    reply_markup={'inline_keyboard': [[{'text': '⌂ Main Menu', 'callback_data': 'home:0'}]]})
+            elif action == 'help':
+                await self.api.message(
+                    chat_id, HELP,
+                    reply_markup={'inline_keyboard': [[{'text': '⌂ Main Menu', 'callback_data': 'home:0'}]]})
+            elif action == 'packs':
                 await self.show_packs(uid, chat_id, int(value))
             elif action == 'select':
                 pack = self.store.select(uid, int(value))
@@ -147,6 +186,18 @@ class Bot:
             return
         text = message.get('text', '').strip()
         reply = message.get('reply_to_message', {})
+        create_prompt = reply.get('text', '').startswith('✦ Create a sticker pack')
+        if (text and not text.startswith('/') and create_prompt
+                and reply.get('from', {}).get('is_bot')
+                and reply.get('from', {}).get('username', '').lower() == self.username.lower()):
+            try:
+                pack = self.store.new_pack(uid, text, self.username)
+            except ValueError:
+                await self.api.message(chat_id, 'Could not create that pack. Please use a name between 1 and 64 characters.')
+                return
+            await self.api.message(chat_id, f"✓ Pack created: {pack['title']}\nSend your first sticker to publish it.",
+                                   reply_markup=self.pack_buttons(pack))
+            return
         prompt = re.match(r'✏️ Enter the new name for pack #(\d+):', reply.get('text', ''))
         if (text and not text.startswith('/') and prompt
                 and reply.get('from', {}).get('is_bot')
@@ -155,12 +206,12 @@ class Bot:
             return
         command, _, arg = text.partition(' ')
         command = command.split('@')[0].lower()
-        if command == '/start':
+        if command == '/start' or command == '/menu':
             self.default_pack(user)
-            await self.api.message(chat_id, 'Send an image, GIF or video and I will add it to your pack automatically. '
-                                   'You can send several files in a row.\n\n/packs to choose a pack · /new Name to create another · /help for details.')
+            await self.show_home(chat_id)
         elif command == '/help':
-            await self.api.message(chat_id, HELP)
+            await self.api.message(chat_id, HELP,
+                                   reply_markup={'inline_keyboard': [[{'text': '⌂ Main Menu', 'callback_data': 'home:0'}]]})
         elif command == '/new':
             if not arg.strip():
                 await self.api.message(chat_id, 'Enter a name: /new My memes')
@@ -339,6 +390,7 @@ async def main():
         if webhook['url']:
             raise SystemExit('This token has an active webhook; remove it before using long polling.')
         await api.call('setMyCommands', commands=[
+            {'command': 'menu', 'description': 'Open the main menu'},
             {'command': 'packs', 'description': 'Choose the active pack'},
             {'command': 'new', 'description': 'Create a pack: /new Name'},
             {'command': 'rename', 'description': 'Rename the active pack: /rename Name'},
