@@ -219,3 +219,24 @@ async def test_create_pack_from_main_menu_prompt(setup):
     assert store.active(10)['title'] == 'Reaction Pack'
     assert len(store.packs(10)) == 1
 
+def test_pack_title_validation(setup):
+    bot, store, api = setup
+    with pytest.raises(ValueError):
+        store.new_pack(10, '   ', 'demo_bot')
+    with pytest.raises(ValueError):
+        store.new_pack(10, 'x' * 65, 'demo_bot')
+    with pytest.raises(ValueError):
+        store.new_pack(10, 'Valid title', 'invalid username')
+
+
+@pytest.mark.asyncio
+async def test_new_command_reports_invalid_title_without_crashing(setup):
+    bot, store, api = setup
+    await bot.handle({'update_id': 1, 'message': {
+        'from': {'id': 10}, 'chat': {'id': 10, 'type': 'private'},
+        'text': '/new ' + ('x' * 65)
+    }})
+    assert store.packs(10) == []
+    assert any('between 1 and 64' in params['text']
+               for method, params in api.calls if method == 'sendMessage')
+
