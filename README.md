@@ -6,7 +6,9 @@ Turn images, GIFs and videos into Telegram stickers and add them directly to you
 
 ## Features
 
-- Opens a branded Infinity Stickers main menu with pack, tools and help navigation.\n- Creates and manages packs through inline buttons or commands.\n- Automatically creates your first pack and adds subsequent files to the active pack.
+- Opens a branded Infinity Stickers main menu with pack, tools and help navigation.
+- Creates and manages packs through inline buttons or commands.
+- Automatically creates your first pack and adds subsequent files to the active pack.
 - Accepts photos, image documents, GIF, APNG, animated WebP, video and existing Telegram stickers, including TGS.
 - Preserves transparency in PNG documents, animated images and supported video inputs.
 - Mixes static, animated and video stickers in one pack.
