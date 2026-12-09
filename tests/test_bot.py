@@ -185,3 +185,58 @@ async def test_english_rename_button_reply_keeps_original_target(setup):
         'from': {'is_bot': True, 'username': 'demo_bot'}}}})
     assert store.pack(original['id'])['title'] == 'Renamed original'
     assert store.active(10)['id'] == other['id']
+
+@pytest.mark.asyncio
+async def test_start_opens_infinity_stickers_main_menu(setup):
+    bot, store, api = setup
+    await bot.handle({'update_id': 1, 'message': {
+        'from': {'id': 10, 'first_name': 'Alex'},
+        'chat': {'id': 10, 'type': 'private'}, 'text': '/start'
+    }})
+    message = next(params for method, params in api.calls if method == 'sendMessage')
+    assert 'INFINITY STICKERS' in message['text']
+    buttons = message['reply_markup']['inline_keyboard']
+    assert {button['callback_data'] for row in buttons for button in row} == {
+        'new:0', 'packs:0', 'tools:0', 'help:0'
+    }
+
+
+@pytest.mark.asyncio
+async def test_create_pack_from_main_menu_prompt(setup):
+    bot, store, api = setup
+    chat = {'id': 10, 'type': 'private'}
+    await bot.handle({'update_id': 1, 'callback_query': {
+        'id': 'query', 'from': {'id': 10},
+        'message': {'chat': chat}, 'data': 'new:0'
+    }})
+    prompt = next(params for method, params in api.calls
+                  if method == 'sendMessage' and 'Create a sticker pack' in params['text'])
+    await bot.handle({'update_id': 2, 'message': {
+        'from': {'id': 10}, 'chat': chat, 'text': 'Reaction Pack',
+        'reply_to_message': {'text': prompt['text'],
+                             'from': {'is_bot': True, 'username': 'demo_bot'}}
+    }})
+    assert store.active(10)['title'] == 'Reaction Pack'
+    assert len(store.packs(10)) == 1
+
+def test_pack_title_validation(setup):
+    bot, store, api = setup
+    with pytest.raises(ValueError):
+        store.new_pack(10, '   ', 'demo_bot')
+    with pytest.raises(ValueError):
+        store.new_pack(10, 'x' * 65, 'demo_bot')
+    with pytest.raises(ValueError):
+        store.new_pack(10, 'Valid title', 'invalid username')
+
+
+@pytest.mark.asyncio
+async def test_new_command_reports_invalid_title_without_crashing(setup):
+    bot, store, api = setup
+    await bot.handle({'update_id': 1, 'message': {
+        'from': {'id': 10}, 'chat': {'id': 10, 'type': 'private'},
+        'text': '/new ' + ('x' * 65)
+    }})
+    assert store.packs(10) == []
+    assert any('between 1 and 64' in params['text']
+               for method, params in api.calls if method == 'sendMessage')
+
