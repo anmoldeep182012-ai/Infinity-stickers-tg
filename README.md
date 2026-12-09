@@ -1,4 +1,6 @@
-# Telegram Sticker Bot
+# Infinity Stickers
+
+A Telegram Sticker Studio for building mixed-format sticker packs.
 
 Turn images, GIFs and videos into Telegram stickers and add them directly to your own sticker packs. Send a file and the bot handles conversion, pack creation and upload. No interaction with the official @Stickers bot is required.
 
@@ -33,8 +35,8 @@ brew install ffmpeg
 Create a bot with [@BotFather](https://t.me/BotFather), then set up the project:
 
 ```sh
-git clone https://github.com/neura-neura/stickers-tg.git
-cd stickers-tg
+git clone https://github.com/anmoldeep182012-ai/Infinity-stickers-tg.git
+cd Infinity-stickers-tg
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 cp .env.example .env
@@ -100,7 +102,7 @@ The included systemd unit expects the project at `/telegram-bots/stickers-tg`. I
 
 ```sh
 sudo mkdir -p /telegram-bots
-sudo git clone https://github.com/neura-neura/stickers-tg.git /telegram-bots/stickers-tg
+sudo git clone https://github.com/anmoldeep182012-ai/Infinity-stickers-tg.git /telegram-bots/stickers-tg
 sudo useradd --system --user-group --home-dir /telegram-bots/stickers-tg --shell /usr/sbin/nologin stickers-tg
 sudo chown -R stickers-tg:stickers-tg /telegram-bots/stickers-tg
 sudo -u stickers-tg python3 -m venv /telegram-bots/stickers-tg/.venv
@@ -130,6 +132,14 @@ sudo tail -n 30 /telegram-bots/stickers-tg/logs/bot.log
 ```
 
 The service starts at boot, restarts after exits and runs as the dedicated `stickers-tg` user. Its conversion workspace is a private **192 MB tmpfs** at `/run/stickers-tg/media`, destroyed on stop or restart. The process has a 512 MB memory limit and swap disabled through systemd; these limits require cgroup support. Large or complex inputs may exceed the resource limits.
+
+## Deploy on Railway
+
+This repository includes a Dockerfile. In Railway, create a service from this GitHub repository and add the variable `TELEGRAM_BOT_TOKEN` from BotFather. Do not commit the token to Git.
+
+**Important: attach a Railway Volume at `/app/data`.** The SQLite database, pack ownership and pending processing queue are stored there. Without a persistent volume, this data can be lost when the container is replaced. The conversion workspace is kept under `/tmp` and is intentionally temporary.
+
+The service uses long polling, so it does not need a public domain or inbound port. Run only one replica for a bot token. If you previously configured a webhook for the token, remove it before starting this service.
 
 ## Optional macOS login service
 
