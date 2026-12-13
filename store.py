@@ -1,4 +1,5 @@
 import json
+import re
 import secrets
 import sqlite3
 import time
@@ -33,6 +34,11 @@ class Store:
             self.db.execute("INSERT OR REPLACE INTO meta VALUES ('offset', ?)", (str(offset),))
 
     def new_pack(self, uid, title, username):
+        title = title.strip()
+        if not 1 <= len(title) <= 64:
+            raise ValueError('Sticker pack titles must be between 1 and 64 characters.')
+        if not re.fullmatch(r'[A-Za-z0-9_]{5,32}', username):
+            raise ValueError('Invalid bot username.')
         name = f's{secrets.token_hex(7)}_by_{username}'
         with self.db:
             cursor = self.db.execute('INSERT INTO packs(user_id,title,name) VALUES (?,?,?)',
