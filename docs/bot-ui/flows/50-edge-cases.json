@@ -1,0 +1,1926 @@
+[
+  {
+    "id": "edge-emoji-text",
+    "group": "Нетипові дії",
+    "title": "Просто емодзі в чаті",
+    "summary": "Людина пише «👍» чи «❤️» як відповідь, коли стікер давно не додавала",
+    "source": [
+      "handlers/sticker-update.js",
+      "handlers/start.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "note": "Умова: вибрано пак, бот не памʼятає останнього доданого стікера (сесія закінчилась), а останній стікер паку доданий понад 15 хв тому."
+      },
+      {
+        "user": "👍"
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "cmd.start.hint",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "https://t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:null",
+                "go": "packs-list"
+              },
+              {
+                "t": "cmd.start.commands.new",
+                "cb": "new_pack:null",
+                "go": "pack-new-stickers"
+              }
+            ]
+          ],
+          "source": "handlers/start.js:73"
+        }
+      },
+      {
+        "note": "Якщо останній стікер паку доданий за останні 15 хв (напр., щойно сконвертоване відео), емодзі застосовується до нього і бот ставить 👌 на повідомлення — див. emoji-sticker."
+      },
+      {
+        "note": "Висновок: OK — виправлено (handlers/sticker-update.js, RECENT_STICKER_MS). Раніше «👍» мовчки переписувало емодзі стікера, доданого хоч тижні тому. Лишилось: реакція 👌 не показує, якого стікера це стосувалось."
+      }
+    ]
+  },
+  {
+    "id": "edge-forward-many",
+    "group": "Нетипові дії",
+    "title": "Переслано 40 стікерів одним махом",
+    "summary": "Пачка пересланих стікерів збирається в одну серію: один прогрес і один підсумок",
+    "source": [
+      "handlers/sticker.js",
+      "utils/user-queue.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": {
+          "sticker": "40 стікерів, виділених і пересланих з іншого чату"
+        }
+      },
+      {
+        "note": "Стікери не бувають альбомом (немає media_group_id), але переслані підряд (проміжок до 1,5 с) бот тепер збирає в серію — одне місце в черзі, як альбом (handlers/sticker.js:731)."
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "temp": "коли серію додано",
+          "text": {
+            "t": "sticker.add.album_progress",
+            "vars": {
+              "current": "12",
+              "total": "40"
+            }
+          },
+          "source": "handlers/sticker.js:312"
+        }
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": [
+            {
+              "t": "sticker.add.album_done",
+              "vars": {
+                "added": "40",
+                "total": "40",
+                "title": "Котики Ліни",
+                "link": "t.me/addstickers/kotyky_by_fStikBot"
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:349"
+        }
+      },
+      {
+        "note": "Якщо черга людини все ж переповнена (кілька серій підряд), «Забагато файлів» приходить один раз на хвилину, а не на кожен відхилений файл."
+      },
+      {
+        "note": "Висновок: OK — виправлено (серія пересланих = псевдо-альбом, queue_full раз на хвилю). Лишилось: відхилені через чергу файли все ще не перелічуються — людина не знає, які саме не дійшли."
+      }
+    ]
+  },
+  {
+    "id": "edge-restart-mode-lost",
+    "group": "Нетипові дії",
+    "title": "Перезапуск бота посеред режиму",
+    "summary": "Інструмент працює далі, як без перезапуску; майстер скидається з одним поясненням",
+    "source": [
+      "utils/scene-marker.js",
+      "bot/session-store.js",
+      "scenes/index.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "/clear"
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "scenes.photoClear.enter"
+          },
+          "reply_keyboard": [
+            [
+              {
+                "t": "scenes.btn.done"
+              }
+            ]
+          ],
+          "source": "scenes/photo-clear.js:26"
+        }
+      },
+      {
+        "note": "Бот перезапускається (деплой, падіння по памʼяті). Сесії в памʼяті зникають, але який режим був увімкнений і до коли, лежить у Redis (utils/scene-marker.js). Перше повідомлення нової сесії читає цю позначку."
+      },
+      {
+        "user": {
+          "photo": "фото кота, щоб прибрати фон"
+        }
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "media": {
+            "document": "isnet-general-use_AQADc2kxG.png — зображення без фону"
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.sticker.btn.add_to_pack",
+                "cb": "add_sticker",
+                "style": "primary",
+                "go": "sticker-add-photo"
+              }
+            ],
+            [
+              {
+                "label": [
+                  {
+                    "t": "scenes.photoClear.retry"
+                  },
+                  " 2/3"
+                ],
+                "cb": "clear_retry:1"
+              }
+            ]
+          ],
+          "chat_action": "надсилає файл",
+          "source": "scenes/photo-clear.js:87"
+        }
+      },
+      {
+        "note": "Режим просто продовжується: фото обробляє /clear, а не йде в пак. Так само /round, /delete і /about. /mosaic тримає свій пак у сесії, тож скидається як майстер (нижче). Якщо режим за цей час вимкнувся сам — відповідь як у scene-idle-expired."
+      },
+      {
+        "note": "Майстер — інша справа: його відповіді (тип, назва) були в сесії й пропали. Наприклад, /new на кроці назви:"
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "scenes.new_pack.pack_title"
+          },
+          "keyboard": [
+            [
+              {
+                "t": "scenes.new_pack.auto_title.regular",
+                "vars": {
+                  "name": "Ліна"
+                },
+                "cb": "wiz:title:0"
+              }
+            ],
+            [
+              {
+                "t": "scenes.new_pack.btn.custom_link",
+                "cb": "wiz:link"
+              }
+            ],
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ],
+          "source": "scenes/pack-new.js:280"
+        }
+      },
+      {
+        "note": "Перезапуск."
+      },
+      {
+        "user": "Котики Ліни"
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "scenes.reset",
+            "vars": {
+              "command": "/new"
+            }
+          },
+          "remove_keyboard": true,
+          "source": "scenes/index.js:250",
+          "keyboard": [
+            [
+              {
+                "t": "cmd.start.commands.new",
+                "cb": "scene:enter:newPack",
+                "go": "pack-new-stickers"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "note": "Назва не стає пошуком стікерів, фото не йде в пак: бот один раз каже, що крок скинувся, — з кнопкою, що починає знову: «➕ Новий пак» для /new, «Мозаїка», «⚡ Буст» для /donate; для перейменування, форми, видалення й каталогу — «📁 Мої паки» (картка паку); адмін-майстри — без кнопки. Решта фото з того ж альбому мовчки не йде в пак. Команда замість повідомлення виконується як звичайно, без цього рядка."
+      },
+      {
+        "tap": {
+          "raw": "Ліна — стікери"
+        }
+      },
+      {
+        "bot": {
+          "condition": "натиснуто кнопку питання, заданого до перезапуску",
+          "toast": {
+            "t": "scenes.stale"
+          },
+          "source": "scenes/index.js:83"
+        }
+      },
+      {
+        "note": "Кнопки з того питання зникають разом із підказкою. Якщо таку кнопку натиснули ще до першого повідомлення після перезапуску, підказка — текст scenes.reset (без тегів), а сам рядок scenes.reset однаково отримає перше повідомлення — фото не піде в пак."
+      },
+      {
+        "note": "Висновок: OK — після рестарту файл для інструмента більше не потрапляє в пак мовчки, а майстер не вгадує крок. Без Redis (REDIS_HOST не задано) позначки немає — поводиться як раніше."
+      }
+    ]
+  },
+  {
+    "id": "edge-stale-keyboard",
+    "group": "Нетипові дії",
+    "title": "Вихід із /new командою",
+    "summary": "Майстер питає кнопками під питанням — після виходу під полем вводу нічого не лишається, старі кнопки не діють",
+    "source": [
+      "scenes/index.js",
+      "scenes/pack-new.js",
+      "handlers/sticker-update.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "/new"
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "scenes.new_pack.pack_type"
+          },
+          "keyboard": [
+            [
+              {
+                "t": "scenes.new_pack.regular",
+                "cb": "wiz:type:regular",
+                "style": "primary"
+              }
+            ],
+            [
+              {
+                "t": "scenes.new_pack.custom_emoji",
+                "cb": "wiz:type:custom_emoji"
+              }
+            ],
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ],
+          "source": "scenes/pack-new.js:204"
+        }
+      },
+      {
+        "user": "/packs"
+      },
+      {
+        "note": "Будь-яка команда чи кнопка з іншого повідомлення закриває майстер. Клавіатури під полем вводу немає, тож службового «⌨️» теж: бот лише прибирає кнопки з питання (utils/wizard-question.js) і без жодного слова показує відповідь на команду."
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "cmd.packs.info"
+          },
+          "keyboard": [
+            [
+              {
+                "label": [
+                  "• ",
+                  {
+                    "t": "cmd.packs.types.regular"
+                  }
+                ],
+                "cb": "packs:type:regular"
+              },
+              {
+                "t": "cmd.packs.types.custom_emoji",
+                "cb": "packs:type:custom_emoji"
+              },
+              {
+                "t": "cmd.packs.types.inline",
+                "cb": "packs:type:inline"
+              }
+            ],
+            [
+              {
+                "raw": "✓ Котики Ліни",
+                "cb": "set_pack:65f1c0ffee0000000000a1b2:list:regular:0",
+                "go": "pack-menu-owner"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.btn.new",
+                "cb": "new_pack:regular",
+                "go": "pack-new-stickers"
+              }
+            ]
+          ],
+          "source": "handlers/packs.js:155"
+        }
+      },
+      {
+        "tap": {
+          "t": "scenes.new_pack.regular"
+        }
+      },
+      {
+        "bot": {
+          "condition": "питання встигли натиснути до того, як кнопки зникли (або це старе питання з іншого дня)",
+          "toast": {
+            "t": "scenes.stale"
+          },
+          "source": "scenes/index.js:83"
+        }
+      },
+      {
+        "note": "Висновок: OK — під полем вводу нічого зайвого, «⌨️» більше не блимає."
+      }
+    ]
+  },
+  {
+    "id": "edge-service-messages",
+    "group": "Нетипові дії",
+    "title": "Закріпив повідомлення, змінив шпалери чату",
+    "summary": "Службові повідомлення в особистому чаті бот ігнорує",
+    "source": [
+      "bot/commands.js",
+      "handlers/start.js",
+      "scenes/index.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "(закріплює повідомлення бота з посиланням на пак)"
+      },
+      {
+        "note": "pinned_message, chat_background_set, message_auto_delete_timer_changed, write_access_allowed та інші службові повідомлення (utils/service-message.js) відкидаються на самому початку ланцюжка (bot/commands.js:70) — і поза режимом, і всередині нього."
+      },
+      {
+        "note": "бот мовчить"
+      },
+      {
+        "note": "users_shared і повідомлення про оплату — відповіді, які бот сам просив, — до списку не входять і обробляються як раніше. refunded_payment у списку немає: якщо Telegram його доставить, людина отримає підказку /start."
+      },
+      {
+        "note": "Висновок: OK — виправлено. Лишилось перевірити на @LyTestBot, які службові повідомлення Telegram справді доставляє в особистий чат."
+      }
+    ]
+  },
+  {
+    "id": "edge-pack-gone-telegram",
+    "group": "Нетипові дії",
+    "title": "Пак видалено через @Stickers",
+    "summary": "Пак прибирається з вибору й списку, файл іде в інший пак",
+    "source": [
+      "utils/add-sticker.js",
+      "utils/add-sticker-text.js",
+      "handlers/sticker-update.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "note": "Людина видалила пак через @Stickers (або Telegram його прибрав). У базі бота пак живий і вибраний."
+      },
+      {
+        "user": {
+          "photo": "фото"
+        }
+      },
+      {
+        "note": "getStickerSet у utils/add-sticker.js повертає STICKERSET_INVALID → handlers/sticker.js rescue()."
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": [
+            {
+              "t": "sticker.add.where.gone",
+              "vars": {
+                "title": "Котики Ліни"
+              }
+            },
+            "\n\n",
+            {
+              "t": "sticker.add.where.text"
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "raw": "Мемчики",
+                "cb": "add_to:…"
+              }
+            ],
+            [
+              {
+                "raw": "✨ Емодзі Ліни",
+                "cb": "add_to:…"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.btn.new",
+                "cb": "quick_pack:regular"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:700"
+        }
+      },
+      {
+        "note": "Пак позначено видаленим і знято з вибору; файл чекає вибору. Варіанти з одним паком і без паків — у route-pack-gone."
+      },
+      {
+        "note": "Висновок: OK — помилка не повторюється, файл не губиться."
+      }
+    ]
+  },
+  {
+    "id": "edge-about-hidden-forward",
+    "group": "Нетипові дії",
+    "title": "/about: переслав повідомлення людини, що ховає профіль",
+    "summary": "Людина ховає профіль у пересиланнях — бот прямо каже, що робити",
+    "source": [
+      "scenes/pack-about.js",
+      "scenes/index.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "/about"
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "scenes.packAbout.enter"
+          },
+          "reply_keyboard": [
+            [
+              {
+                "t": "userAbout.select_user"
+              }
+            ],
+            [
+              {
+                "t": "scenes.btn.done"
+              }
+            ]
+          ],
+          "source": "scenes/pack-about.js:71"
+        }
+      },
+      {
+        "user": "(пересилає повідомлення від Олега, у якого «Пересилання повідомлень: ніхто»)"
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "userAbout.forward_hidden",
+            "vars": {
+              "button": {
+                "t": "userAbout.select_user"
+              }
+            }
+          },
+          "reply_keyboard": [
+            [
+              {
+                "t": "userAbout.select_user"
+              }
+            ],
+            [
+              {
+                "t": "scenes.btn.done"
+              }
+            ]
+          ],
+          "source": "scenes/pack-about.js:245"
+        }
+      },
+      {
+        "note": "Переслане з каналу чи від бота без стікера отримує питання режиму ще раз (scenes.packAbout.prompt)."
+      },
+      {
+        "note": "Висновок: OK — виправлено (forward_origin hidden_user / forward_sender_name → userAbout.forward_hidden)."
+      }
+    ]
+  },
+  {
+    "id": "edge-wizard-type-media",
+    "group": "Нетипові дії",
+    "title": "/new: замість типу паку надіслав фото",
+    "summary": "Фото посеред майстра бот тримає і додає в пак після створення",
+    "source": [
+      "scenes/pack-new.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "/new"
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "scenes.new_pack.pack_type"
+          },
+          "keyboard": [
+            [
+              {
+                "t": "scenes.new_pack.regular",
+                "cb": "wiz:type:regular",
+                "style": "primary"
+              }
+            ],
+            [
+              {
+                "t": "scenes.new_pack.custom_emoji",
+                "cb": "wiz:type:custom_emoji"
+              }
+            ],
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ],
+          "source": "scenes/pack-new.js:204"
+        }
+      },
+      {
+        "user": {
+          "photo": "фото кота"
+        },
+        "reaction": "👀",
+        "reaction_until": "пак створено і фото пішло в нього"
+      },
+      {
+        "note": "holdForNewPack (handlers/sticker.js) кладе фото в pendingStickers; майстер нічого не перепитує — питання з кнопками типу лишається вище. Текст замість натиску отримує питання типу ще раз (scene.prompt), у відповідь на нього."
+      },
+      {
+        "note": "Після вибору типу й назви пак створюється: окремої картки «✅ Пак готовий» немає — фото додається, і його відповідь «✅ Додано до …» несе кнопки картки «📦 Відкрити пак» і «⚙️ Керувати» (як у sticker-add-first-pack)."
+      },
+      {
+        "note": "Висновок: OK — фото не губиться. Так само на кроках назви й адреси."
+      }
+    ]
+  },
+  {
+    "id": "edge-wizard-title-odd",
+    "group": "Нетипові дії",
+    "title": "/new: дивна назва паку",
+    "summary": "Задовга назва, HTML, стікер замість назви (його бот притримає для паку)",
+    "source": [
+      "scenes/pack-new.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "note": "Крок «Назва паку» (див. pack-new-stickers)."
+      },
+      {
+        "user": "Найкращі котики, яких я знімала цілий рік у Львові та Карпатах і хочу показати всім друзям (200 символів…)"
+      },
+      {
+        "note": "newPackTitle.on('text') обрізає назву до config.charTitleMax = 30 символів (scenes/pack-new.js:291) і одразу створює пак — тепер картка «готовий» каже, що назву скорочено (scenes.rename.cut). Telegram дозволяє 64 — з суфіксом « :: @fStikBot» (13) влізло б ~50."
+      },
+      {
+        "bot": {
+          "text": [
+            {
+              "t": "scenes.new_pack.ok",
+              "vars": {
+                "title": "Найкращі котики, яких я знімал",
+                "link": "t.me/addstickers/kotyky_by_fStikBot"
+              }
+            },
+            "\n",
+            {
+              "t": "scenes.rename.cut",
+              "vars": {
+                "max": 30
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.manage",
+                "cb": "pack_menu:65f1c0ffee0000000000a1b2",
+                "go": "pack-menu-owner"
+              }
+            ]
+          ],
+          "source": "scenes/pack-new.js:762"
+        }
+      },
+      {
+        "note": "Коротка картка нового паку («📦 Відкрити пак» / «⚙️ Керувати»), як у pack-new-stickers."
+      },
+      {
+        "note": "Назва з HTML («<b>Котики</b>») безпечна: в повідомленнях бота екранується, у Telegram стає буквальним текстом. Назва лише з емодзі теж проходить; адреса тоді — stickers_xxxx_by_fStikBot (pack-ops/names.js:28)."
+      },
+      {
+        "user": {
+          "sticker": "стікер замість назви"
+        },
+        "reaction": "👀",
+        "reaction_until": "пак створено"
+      },
+      {
+        "note": "Стікер не вважається назвою: бот тримає його й додасть у пак після створення; крок назви чекає далі."
+      },
+      {
+        "note": "Висновок: ЧАСТКОВО — про обрізання тепер сказано на картці готового паку, але вже після факту. Ідея: у scenes.new_pack.pack_title назвати ліміт, а на задовгу назву перепитати замість обрізання."
+      }
+    ]
+  },
+  {
+    "id": "edge-wizard-name-odd",
+    "group": "Нетипові дії",
+    "title": "/new: своя адреса з кирилицею чи зайнята",
+    "summary": "Адреса транслітерується мовчки; зайнята чи порожня — перепитує",
+    "source": [
+      "scenes/pack-new.js",
+      "pack-ops/names.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "note": "«🔗 Своя адреса паку» — бот одразу питає адресу, назву — після неї (див. pack-new-custom-name)."
+      },
+      {
+        "user": "котики_ліни"
+      },
+      {
+        "note": "normalizeName транслітерує (limax) → kotyky_liny… і створює пак без перепитування. Провідні цифри й символи мовчки відкидаються («123cats» → «cats»)."
+      },
+      {
+        "user": "!!!"
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "scenes.new_pack.error.telegram.name_invalid"
+          },
+          "source": "scenes/pack-new.js:335",
+          "condition": "одне повідомлення: лише причина (правила вже показано)",
+          "keyboard": [
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "user": "kotyky"
+      },
+      {
+        "note": "Адреса вже є в базі або Telegram відповідає «occupied» → бот перепитує."
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "scenes.new_pack.error.telegram.name_occupied"
+          },
+          "source": "scenes/pack-new.js:335",
+          "condition": "одне повідомлення: лише причина",
+          "keyboard": [
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "note": "Висновок: OK — помилкові адреси перепитуються одним повідомленням, тупика немає. Дрібниця: транслітерована адреса не показується перед створенням; людина бачить її лише в посиланні готового паку."
+      }
+    ]
+  },
+  {
+    "id": "edge-edited-message",
+    "group": "Нетипові дії",
+    "title": "Відредагував підпис чи назву після надсилання",
+    "summary": "edited_message не входить у allowed_updates — бот нічого не бачить",
+    "source": [
+      "bot/launch.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": {
+          "photo": "фото кота",
+          "caption": "😺"
+        }
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.ok",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_liny_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_liny_by_fStikBot"
+              },
+              {
+                "t": "callback.sticker.btn.delete",
+                "cb": "delete_sticker:AgADxk8AAkQ2yEs",
+                "go": "sticker-delete-button"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:251"
+        }
+      },
+      {
+        "user": "(редагує підпис фото на «😹 !» — хоче інший емодзі та без фону)"
+      },
+      {
+        "note": "bot/launch.js:14 — edited_message свідомо вимкнено, Telegram його навіть не надсилає."
+      },
+      {
+        "note": "бот мовчить"
+      },
+      {
+        "note": "Те саме з назвою паку в майстрі /new, з адресою, з /emoji: правка не діє, а людина бачить у чаті вже виправлений текст і думає, що бот прийняв саме його."
+      },
+      {
+        "note": "Висновок: ПРОБЛЕМА (низька) — мовчання на правку виглядає як «бот прийняв». Ідея: увімкнути edited_message і відповідати одним рядком «Редагування не враховую — надішли ще раз» (з тротлом на людину), або хоча б згадати це в /help."
+      }
+    ]
+  },
+  {
+    "id": "edge-big-video",
+    "group": "Нетипові дії",
+    "title": "Завелике чи задовге відео",
+    "summary": "Відео > 20 МБ або > 65 с — помилка лише коли дійде черга",
+    "source": [
+      "handlers/sticker.js",
+      "utils/add-sticker.js",
+      "utils/add-sticker-text.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": {
+          "video": "відео 2 хв, 48 МБ"
+        }
+      },
+      {
+        "note": "Файл стає в чергу людини (якщо попереду інше відео безкоштовного користувача — чекає до 3 хв, handlers/sticker.js:195). Розмір і тривалість не перевіряються на вході, хоча обидва поля є в повідомленні."
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.error.too_big"
+          },
+          "source": "utils/add-sticker.js:290",
+          "condition": "відео 15–20 МБ або довше 65 с"
+        }
+      },
+      {
+        "bot": {
+          "condition": "файл понад 20 МБ: getFileLink падає «file is too big»",
+          "reply_to": true,
+          "text": {
+            "t": "error.file_too_big"
+          },
+          "source": "utils/add-sticker-text.js:19"
+        }
+      },
+      {
+        "note": "Висновок: ПРОБЛЕМА (низька) — тексти тепер називають межі, але відповідь може прийти через хвилини очікування в черзі, а відео на 48 МБ чує «до 20 МБ», хоча для відео межа 15 МБ / 65 с. Ідея: перевіряти file_size і duration ще в handlers/sticker.js до schedule()."
+      }
+    ]
+  },
+  {
+    "id": "edge-odd-media",
+    "group": "Нетипові дії",
+    "title": "Голосове, кружечок, геопозиція, опитування, кубик, історія",
+    "summary": "Що бот робить з медіа, з якого стікер не зробити",
+    "source": [
+      "bot/commands.js",
+      "handlers/start.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": {
+          "voice": "голосове 0:07"
+        }
+      },
+      {
+        "note": "voice, audio, contact, location, venue, poll, dice, story, game не в списку privateMessage.on([...], handleSticker) (bot/commands.js:267) → доходять до handleStart.hint."
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "cmd.start.hint",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_liny_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:null",
+                "go": "packs-list"
+              },
+              {
+                "t": "cmd.start.commands.new",
+                "cb": "new_pack:null",
+                "go": "pack-new-stickers"
+              }
+            ]
+          ],
+          "source": "handlers/start.js:79"
+        }
+      },
+      {
+        "note": "Без вибраного паку — повне вітання (start-new). Усередині режиму — питання цього режиму (у майстрах — scenes.unexpected)."
+      },
+      {
+        "user": {
+          "video_note": "кружечок"
+        }
+      },
+      {
+        "note": "Кружечок, навпаки, підтримується — стає круглим відео-стікером (див. sticker-add-video)."
+      },
+      {
+        "user": "🎲"
+      },
+      {
+        "note": "Кубик надсилається як dice → підказка. А звичайний емодзі текстом — див. edge-emoji-text."
+      },
+      {
+        "note": "Висновок: OK — на все незрозуміле є коротка підказка з паком і кнопками. Дрібниця: на голосове/опитування підказка «надішли фото…» трохи не в тему, але не шкодить."
+      }
+    ]
+  },
+  {
+    "id": "edge-odd-documents",
+    "group": "Нетипові дії",
+    "title": "Файл: .zip, .pdf, HEIC, .tgs, .png, .webm",
+    "summary": "Документи розбираються за mime_type",
+    "source": [
+      "utils/sticker-media.js",
+      "handlers/sticker.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": {
+          "document": "IMG_2041.HEIC (iPhone, «надіслати файлом»)"
+        }
+      },
+      {
+        "note": "HEIC/HEIF файлом розпізнається окремо (handlers/sticker.js:711): за mime_type або розширенням .heic/.heif."
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.error.file_type.heic"
+          },
+          "source": "handlers/sticker.js:712"
+        }
+      },
+      {
+        "note": "Для .zip, .pdf, .tgs (application/x-tgsticker), .mp3 файлом — sticker.add.error.file_type.unknown. .png/.jpg/.webp файлом — додаються як фото; .webm/.mp4/.gif файлом — ідуть у конвертацію як відео."
+      },
+      {
+        "note": "Висновок: OK — для HEIC окремий текст. Лишилось: для .tgs файлом — загальний текст, хоча людині треба надіслати стікер, а не файл."
+      }
+    ]
+  },
+  {
+    "id": "edge-same-file-twice",
+    "group": "Нетипові дії",
+    "title": "Те саме фото двічі поспіль",
+    "summary": "Дубль у черзі чи вже в паку",
+    "source": [
+      "handlers/sticker.js",
+      "utils/add-sticker-text.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": {
+          "photo": "фото кота (переслане)"
+        }
+      },
+      {
+        "user": {
+          "photo": "те саме фото ще раз"
+        }
+      },
+      {
+        "note": "Друге чекає в черзі за першим (👀). Коли черга доходить — перше вже в паку."
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.ok",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_liny_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_liny_by_fStikBot"
+              },
+              {
+                "t": "callback.sticker.btn.delete",
+                "cb": "delete_sticker:AgADxk8AAkQ2yEs",
+                "go": "sticker-delete-button"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:251"
+        }
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.error.have_already_emoji"
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.sticker.btn.copy",
+                "cb": "restore_sticker:AgADq…"
+              },
+              {
+                "t": "callback.sticker.btn.delete",
+                "cb": "delete_sticker:AgADq…",
+                "go": "sticker-delete-button"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:251"
+        }
+      },
+      {
+        "bot": {
+          "condition": "перше — відео, яке ще конвертується (Boost, паралельно)",
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.error.in_progress"
+          },
+          "source": "handlers/sticker.js:251"
+        }
+      },
+      {
+        "note": "Дубль визначається за file_unique_id: те саме фото, вибране з галереї вдруге, — новий файл, і воно додасться вдруге."
+      },
+      {
+        "note": "Висновок: OK — дубль пояснено, є дії. Кнопка «➕ Додати ще раз» прямо каже, що буде ще одна копія в цей пак."
+      }
+    ]
+  },
+  {
+    "id": "edge-album-mixed",
+    "group": "Нетипові дії",
+    "title": "Альбом із 10 фото й відео, пак майже повний",
+    "summary": "Один прогрес і один підсумок; при переповненні решта пропускається",
+    "source": [
+      "handlers/sticker.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": {
+          "photo": "альбом: 6 фото + 4 відео, підпис «😺»"
+        }
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.album_progress",
+            "vars": {
+              "current": 3,
+              "total": 10
+            }
+          },
+          "temp": "видаляється після підсумку",
+          "source": "handlers/sticker.js:268"
+        }
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": [
+            {
+              "t": "sticker.add.album_done",
+              "vars": {
+                "added": 6,
+                "total": 10,
+                "title": "Котики Ліни",
+                "link": "t.me/addstickers/kotyky_liny_by_fStikBot"
+              }
+            },
+            "\n\n",
+            {
+              "t": "sticker.add.album_converting",
+              "vars": {
+                "count": 4
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_liny_by_fStikBot"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:333"
+        }
+      },
+      {
+        "note": "Кожне відео потім отримує свою відповідь від конвертера. Підпис альбому застосовується до всіх файлів."
+      },
+      {
+        "bot": {
+          "condition": "у паку було 117 зі 120 — на 4-му файлі Telegram відповідає STICKERS_TOO_MUCH",
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.album_done",
+            "vars": {
+              "added": 3,
+              "total": 10,
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_liny_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_liny_by_fStikBot"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:addAlbum"
+        }
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.full.text",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_liny_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "sticker.add.full.btn_next",
+                "vars": {
+                  "title": "Котики Ліни 2"
+                },
+                "cb": "quick_pack:regular:…",
+                "style": "primary",
+                "go": "route-pack-full"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:null",
+                "go": "packs-list"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.delete",
+                "cb": "delete_sticker",
+                "go": "sticker-delete"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:offerNextPack"
+        }
+      },
+      {
+        "note": "Висновок: OK — 7 файлів, що не влізли, бот тримає; один тап створює «Котики Ліни 2» і додає їх туди."
+      }
+    ]
+  },
+  {
+    "id": "edge-delete-before-done",
+    "group": "Нетипові дії",
+    "title": "Видалив своє повідомлення, поки бот обробляє",
+    "summary": "Файл однаково додається, відповідь приходить без цитати",
+    "source": [
+      "handlers/sticker.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": {
+          "video": "відео 8 с"
+        }
+      },
+      {
+        "user": "(одразу видаляє це повідомлення в себе)"
+      },
+      {
+        "note": "Бот уже має file_id; усі відповіді шлються з allow_sending_without_reply (handlers/sticker.js:76), реакція 👀 мовчки не ставиться."
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "sticker.add.ok",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_liny_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_liny_by_fStikBot"
+              },
+              {
+                "t": "callback.sticker.btn.delete",
+                "cb": "delete_sticker:AgADxk8AAkQ2yEs",
+                "go": "sticker-delete-button"
+              }
+            ]
+          ],
+          "source": "utils/convert-results.js:214"
+        }
+      },
+      {
+        "note": "Висновок: OK — нічого не ламається. Скасувати додавання видаленням повідомлення не можна, але стікер прибирає «🗑 Видалити» під «Додано»."
+      }
+    ]
+  },
+  {
+    "id": "edge-block-during-convert",
+    "group": "Нетипові дії",
+    "title": "Заблокував бота, поки конвертується відео",
+    "summary": "Стікер однаково потрапляє в пак, відповідь губиться",
+    "source": [
+      "utils/convert-results.js",
+      "utils/retry-api.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": {
+          "video": "відео"
+        }
+      },
+      {
+        "user": "(блокує бота / видаляє чат)"
+      },
+      {
+        "note": "Конвертер додає стікер у пак, а sendMessage з результатом падає 403 і ковтається (utils/convert-results.js:217); чат потрапляє в кеш заблокованих."
+      },
+      {
+        "note": "бот мовчить"
+      },
+      {
+        "user": "/start"
+      },
+      {
+        "note": "Після розблокування перше ж оновлення чистить кеш (bot/middleware.js:38) — бот знову відповідає як звичайно; про той стікер окремо не нагадує, але він уже в паку."
+      },
+      {
+        "note": "Висновок: OK — даних не втрачено, зайвих помилок немає."
+      }
+    ]
+  },
+  {
+    "id": "edge-old-buttons",
+    "group": "Нетипові дії",
+    "title": "Кнопки на старих повідомленнях",
+    "summary": "Сесія вже скинулась, пак видалено, кнопку тиснуть двічі",
+    "source": [
+      "bot/commands.js",
+      "handlers/packs.js",
+      "scenes/pack-rename.js",
+      "handlers/sticker-delete.js",
+      "scenes/index.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "tap": {
+          "t": "scenes.packAbout.btn.show_all_packs",
+          "vars": {
+            "count": 84
+          }
+        }
+      },
+      {
+        "note": "Кнопка несе власника в callback_data (about_packs:<ownerId>:<skip>) — працює й після рестарту; відкриває один список сторінками (pack-about). Середня кнопка сторінок (show_all_packs, «1/2») лише гасить годинник — так само під картками, надісланими до зміни."
+      },
+      {
+        "tap": {
+          "t": "scenes.packAbout.btn.download"
+        }
+      },
+      {
+        "bot": {
+          "condition": "стара картка, сесія не пам’ятає стікер",
+          "toast": {
+            "t": "scenes.packAbout.file_gone"
+          },
+          "source": "scenes/pack-about.js:263"
+        }
+      },
+      {
+        "note": "Нова картка — відповідь на стікер, тож «📎 Файл» бере стікер звідти й працює завжди; «Не бачу стікера» — лише під старими картками."
+      },
+      {
+        "tap": {
+          "raw": "Старі котики"
+        }
+      },
+      {
+        "bot": {
+          "condition": "пак видалено (deleted: true)",
+          "toast": {
+            "t": "callback.pack.answerCbQuer.not_found"
+          },
+          "source": "handlers/packs.js:184"
+        }
+      },
+      {
+        "tap": {
+          "t": "callback.pack.btn.rename"
+        }
+      },
+      {
+        "bot": {
+          "condition": "пак уже видалено (меню з ним лишилось у чаті)",
+          "toast": {
+            "t": "callback.pack.answerCbQuer.not_found"
+          },
+          "source": "scenes/pack-rename.js:31"
+        }
+      },
+      {
+        "tap": {
+          "t": "callback.sticker.btn.delete"
+        }
+      },
+      {
+        "tap": {
+          "t": "callback.sticker.btn.delete"
+        }
+      },
+      {
+        "tap": {
+          "t": "scenes.delete_pack.confirm"
+        }
+      },
+      {
+        "bot": {
+          "condition": "кнопка майстра (wiz:*) чи його «Скасувати» під питанням, яке вже не поточне",
+          "toast": {
+            "t": "scenes.stale"
+          },
+          "source": "scenes/index.js:83"
+        }
+      },
+      {
+        "note": "Висновок: OK для /about (дані в повідомленні, а не в сесії). «Перейменувати» у меню видаленого паку тепер одразу відповідає «Пак не знайдено.» (packRename.enter перевіряє deleted). Кнопки майстрів зі старих питань відповідають «Ця кнопка вже не діє» і зникають, а не падають у «не зрозумів»."
+      }
+    ]
+  },
+  {
+    "id": "edge-coedit-removed",
+    "group": "Нетипові дії",
+    "title": "Власник прибрав мене з редакторів",
+    "summary": "Вибраний чужий пак, доступу вже немає",
+    "source": [
+      "handlers/sticker.js",
+      "handlers/packs.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": {
+          "photo": "фото"
+        }
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": [
+            {
+              "t": "sticker.add.where.no_access",
+              "vars": {
+                "title": "Мемний пак Олега"
+              }
+            },
+            "\n\n",
+            {
+              "t": "sticker.add.where.text"
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "raw": "Котики Ліни",
+                "cb": "add_to:…"
+              }
+            ],
+            [
+              {
+                "raw": "Мемчики",
+                "cb": "add_to:…"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:null",
+                "go": "packs-list"
+              },
+              {
+                "t": "cmd.start.btn.new",
+                "cb": "quick_pack:regular"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:700"
+        }
+      },
+      {
+        "note": "Вибір паку знімається, фото бот тримає. Файл, що вже чекав у черзі, перевіряється ще раз перед додаванням."
+      },
+      {
+        "tap": {
+          "raw": "Мемний пак Олега"
+        }
+      },
+      {
+        "bot": {
+          "condition": "кнопка зі старого списку «Спільні»",
+          "toast": {
+            "t": "callback.pack.answerCbQuer.not_owner"
+          },
+          "source": "handlers/packs.js:188"
+        }
+      },
+      {
+        "note": "Висновок: OK — людина дізнається про втрату доступу при першій дії, тексти чесні. Дрібниця: «Це не твій пак» для колишнього редактора звучить різкувато — можна показувати coedit.no_access і тут."
+      }
+    ]
+  },
+  {
+    "id": "edge-commands-variants",
+    "group": "Нетипові дії",
+    "title": "Команда великими літерами, з чужим @ботом, з мотлохом",
+    "summary": "/START, /packs@fStikBot у приватному, /new@OtherBot, /emoji abc",
+    "source": [
+      "bot/commands.js",
+      "node_modules/telegraf/composer.js",
+      "handlers/emoji.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "/START"
+      },
+      {
+        "note": "telegraf 3 порівнює команду точно (composer.js:278-281): «/START» ≠ «/start». Далі текст із латиницею → handlers/sticker-update.js:57 → підказка. Якщо людина була в режимі — режим закривається (будь-який bot_command, scenes/index.js:129)."
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "cmd.start.hint",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_liny_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:null",
+                "go": "packs-list"
+              },
+              {
+                "t": "cmd.start.commands.new",
+                "cb": "new_pack:null",
+                "go": "pack-new-stickers"
+              }
+            ]
+          ],
+          "source": "handlers/start.js:79"
+        }
+      },
+      {
+        "user": "/packs@fStikBot"
+      },
+      {
+        "note": "У приватному чаті telegraf не приймає суфікс @бот (лише в групах) → та сама підказка."
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "cmd.start.hint",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_liny_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:null",
+                "go": "packs-list"
+              },
+              {
+                "t": "cmd.start.commands.new",
+                "cb": "new_pack:null",
+                "go": "pack-new-stickers"
+              }
+            ]
+          ],
+          "source": "handlers/start.js:79"
+        }
+      },
+      {
+        "user": "/new@OtherBot"
+      },
+      {
+        "note": "/new — це hears з регуляркою ^\\/new(@\\w+)?… (bot/commands.js:132), будь-який суфікс підходить → відкривається майстер (див. pack-new-stickers). Безпечно."
+      },
+      {
+        "user": "/emoji abc"
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": [
+            {
+              "t": "callback.pack.emoji",
+              "vars": {
+                "title": "Котики Ліни",
+                "link": "t.me/addstickers/kotyky_by_fStikBot",
+                "emoji": "🌟"
+              }
+            },
+            "\n",
+            {
+              "t": "callback.pack.emoji_any"
+            },
+            "\n\n",
+            {
+              "t": "callback.pack.emoji_existing"
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "raw": "✓ 🌟",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:0"
+              },
+              {
+                "raw": "😀",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:1"
+              },
+              {
+                "raw": "😂",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:2"
+              },
+              {
+                "raw": "😍",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:3"
+              }
+            ],
+            [
+              {
+                "raw": "🥰",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:4"
+              },
+              {
+                "raw": "😎",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:5"
+              },
+              {
+                "raw": "😢",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:6"
+              },
+              {
+                "raw": "😡",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:7"
+              }
+            ],
+            [
+              {
+                "raw": "👍",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:8"
+              },
+              {
+                "raw": "❤️",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:9"
+              },
+              {
+                "raw": "🔥",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:10"
+              },
+              {
+                "raw": "🎉",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:11"
+              }
+            ]
+          ],
+          "source": "handlers/emoji.js:42"
+        }
+      },
+      {
+        "note": "/new junk — майстер як зазвичай (аргументи, крім fill/adaptive, ігноруються). /pack мотлох у приватному — див. pack-select-group-private (текст згадує кнопку, якої немає)."
+      },
+      {
+        "note": "Висновок: ПРОБЛЕМА (низька) — /START і /packs@fStikBot не працюють і дають підказку про фото, ніби команди немає. Ідея: перед роутингом нормалізувати перший bot_command (toLowerCase, зрізати @<username бота>) у privateMessage."
+      }
+    ]
+  },
+  {
+    "id": "edge-start-bad-payload",
+    "group": "Нетипові дії",
+    "title": "Зламане посилання t.me/fStikBot?start=…",
+    "summary": "Обрізане чи скинуте co-edit посилання: пояснення й звичайне вітання",
+    "source": [
+      "bot/commands.js",
+      "handlers/pack-select.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "/start s_9f3k"
+      },
+      {
+        "note": "Посилання співредагування обрізалось при копіюванні, або власник скинув його (coedit:reset). Префікс s_ → handleSelectPack."
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "coedit.link_dead"
+          },
+          "source": "handlers/pack-select.js:29"
+        }
+      },
+      {
+        "bot": {
+          "condition": "новий користувач",
+          "text": {
+            "t": "cmd.start.enter",
+            "vars": {
+              "name": "Тарас"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "cmd.start.commands.new",
+                "cb": "new_pack:null",
+                "go": "pack-new-stickers"
+              },
+              {
+                "t": "cmd.start.commands.catalog",
+                "url": "https://t.me/fStikBot/catalog"
+              }
+            ]
+          ],
+          "source": "handlers/start.js:55"
+        }
+      },
+      {
+        "note": "Людина з паками після coedit.link_dead бачить своє вітання (start-returning)."
+      },
+      {
+        "user": "/start hello123"
+      },
+      {
+        "note": "Невідомий payload → звичайне вітання (start-new / start-returning). a_… / b_…, що лише схожі на посилання з каталогу, теж ведуть на вітання."
+      },
+      {
+        "note": "Висновок: OK — виправлено: замість «Пак не знайдено» — пояснення й вітання. Дрібниця: текст не підказує попросити нове посилання у власника."
+      }
+    ]
+  },
+  {
+    "id": "edge-language",
+    "group": "Нетипові дії",
+    "title": "Мова Telegram ≠ мова бота",
+    "summary": "Мова береться один раз; ціна Stars — з регіону, зафіксованого при першому показі цін",
+    "source": [
+      "utils/user-update.js",
+      "bot/middleware.js",
+      "scenes/donate.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "note": "Мова запамʼятовується з language_code при першому контакті (utils/user-update.js:69) і далі не стежить за Telegram. Виняток: ru → uk, якщо клієнт став українським і людина не вибирала мову сама (bot/middleware.js:104)."
+      },
+      {
+        "user": "(перемикає Telegram на English)"
+      },
+      {
+        "user": "/start"
+      },
+      {
+        "note": "Бот далі відповідає попередньою мовою; змінити — /lang (див. language: вибір редагує те саме повідомлення, поточна мова з ✓). Меню команд «/» при цьому вже англійською (його дає Telegram за мовою клієнта). Арабська (RTL) показується правильно — Telegram сам вирівнює текст."
+      },
+      {
+        "user": "/donate"
+      },
+      {
+        "note": "Регіон ціни фіксується при першому показі цін (scenes/donate.js priceLocale: language_code Telegram, без нього — мова бота) і зберігається в користувача (priceLocale). /lang далі змінює лише мову інтерфейсу: ціну зміною мови вже не знизити. Рахунки зі Студії беруть той самий регіон (utils/studio-invoices.js)."
+      },
+      {
+        "note": "Висновок: ЧАСТКОВО — ціну виправлено (регіон зафіксовано); дві різні мови інтерфейсу (меню «/» та бот) ще можуть плутати. Ідея: при зміні мови клієнта один раз запропонувати перемкнути мову бота."
+      }
+    ]
+  },
+  {
+    "id": "edge-stars-double",
+    "group": "Нетипові дії",
+    "title": "Двічі натиснув «купити», закрив рахунок",
+    "summary": "Подвійний тап — один рахунок; оплата одного рахунку двічі неможлива",
+    "source": [
+      "handlers/donate.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "tap": {
+          "raw": "⚡ 5 — 60 ⭐ (-20%)"
+        }
+      },
+      {
+        "tap": {
+          "raw": "⚡ 5 — 60 ⭐ (-20%)"
+        }
+      },
+      {
+        "note": "Перший тап відповідає на callback і створює Payment з рахунком. Другий тап на той самий пакет протягом 5 с — лише відповідь на callback, без другого рахунку (handlers/donate.js:53)."
+      },
+      {
+        "bot": {
+          "media": {
+            "invoice": "Рахунок Telegram Stars, 60 ⭐"
+          },
+          "text": [
+            "<b>",
+            {
+              "t": "donate.invoice_title",
+              "vars": {
+                "amount": 5
+              }
+            },
+            "</b>\n",
+            {
+              "t": "donate.description",
+              "vars": {
+                "amount": 5
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "raw": "Сплатити ⭐️60",
+                "pay": true
+              }
+            ]
+          ],
+          "source": "handlers/donate.js:72"
+        }
+      },
+      {
+        "note": "Тап на інший пакет або той самий через 5+ с — окремий рахунок (окрема покупка); сплатити обидва можна — обидва зарахуються. Той самий рахунок удруге — pre_checkout відмовляє donate.error.already_donated (див. donate-errors). Закрив форму оплати — бот мовчить, Payment лишається pending назавжди (не шкодить)."
+      },
+      {
+        "note": "Висновок: OK — подвійний тап більше не дає двох однакових рахунків (перевірка в межах одного процесу)."
+      }
+    ]
+  },
+  {
+    "id": "edge-group-anon-admin",
+    "group": "Нетипові дії",
+    "title": "Анонімний адмін у групі",
+    "summary": "from = GroupAnonymousBot — бот не визнає в ньому адміна",
+    "source": [
+      "handlers/sticker.js",
+      "handlers/pack-select-group.js"
+    ],
+    "chat": "group",
+    "steps": [
+      {
+        "user": "/ss (у відповідь на фото, від імені групи — анонімний адмін)"
+      },
+      {
+        "note": "ctx.from — службовий @GroupAnonymousBot. Якщо в групі «додавати можуть лише адміни», getChatMember(чат, GroupAnonymousBot) не дає creator/administrator (handlers/sticker.js:448)."
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.error.no_rights"
+          },
+          "source": "handlers/sticker.js:450"
+        }
+      },
+      {
+        "user": "/pack kotyky_liny_by_fStikBot"
+      },
+      {
+        "note": "getChatAdministrators не містить GroupAnonymousBot → handlers/pack-select-group.js:26."
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "cmd.packs.group_admin_only"
+          },
+          "source": "handlers/pack-select-group.js:27"
+        }
+      },
+      {
+        "note": "/group_settings від анонімного адміна — бот мовчить (handlers/group-settings.js:21). Точну відповідь getChatMember для GroupAnonymousBot не перевіряв — unsure, але в жодному варіанті це не creator/administrator."
+      },
+      {
+        "note": "Висновок: ПРОБЛЕМА — адмін, що пише анонімно, чує «немає прав». Ідея: вважати адміном повідомлення з sender_chat.id === chat.id (анонімний адмін) і пояснювати, що для /pack треба вимкнути анонімність (бо паку потрібен власник-людина)."
+      }
+    ]
+  },
+  {
+    "id": "edge-group-ss-odd",
+    "group": "Нетипові дії",
+    "title": "/ss на текст у групі, /ss без відповіді",
+    "summary": "Що бачить людина, коли /ss нема з чого зробити стікер",
+    "source": [
+      "handlers/sticker.js"
+    ],
+    "chat": "group",
+    "steps": [
+      {
+        "user": "/ss (у відповідь на текстове повідомлення)"
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.quote"
+          },
+          "keyboard": [
+            [
+              {
+                "t": "cmd.start.commands.add_to_group",
+                "url": "https://t.me/QuotLyBot?startgroup=bot"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:484"
+        }
+      },
+      {
+        "user": "/ss"
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.error.reply"
+          },
+          "source": "handlers/sticker.js:462"
+        }
+      },
+      {
+        "note": "Текст sticker.add.error.reply тепер називає всі джерела: фото, відео, GIF або стікер. У приватному чаті так само."
+      },
+      {
+        "note": "Висновок: OK — виправлено. /ss на звичайний текст пропонує @QuotLyBot; кнопка під цим підписана «👥 Додати в групу» (ключ бота), хоча додає в групу @QuotLyBot — дрібниця."
+      }
+    ]
+  },
+  {
+    "id": "edge-channel-or-kicked",
+    "group": "Нетипові дії",
+    "title": "Бота додали в канал / видалили з групи",
+    "summary": "my_chat_member ігнорується — жодної реакції",
+    "source": [
+      "bot/middleware.js",
+      "bot/launch.js"
+    ],
+    "chat": "group",
+    "steps": [
+      {
+        "user": "(адмін додає бота в канал адміністратором)"
+      },
+      {
+        "note": "my_chat_member відкидається після updateUser (bot/middleware.js:188); channel_post не входить в allowed_updates (bot/launch.js:14)."
+      },
+      {
+        "note": "бот мовчить"
+      },
+      {
+        "note": "У канал бот не вміє нічого, але адмін про це не дізнається. Видалення з групи — теж тиша (це нормально); запис групи з паком лишається, при поверненні пак групи зберігся."
+      },
+      {
+        "note": "Висновок: ПРОБЛЕМА (низька) — канал без реакції виглядає як «бот зламався». Ідея: на my_chat_member з chat.type === channel написати додавачеві в особисті (якщо він уже запускав бота) «у каналах я не працюю — додай мене в групу» і вийти з каналу."
+      }
+    ]
+  }
+]

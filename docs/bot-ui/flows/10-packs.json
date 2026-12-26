@@ -1,0 +1,1757 @@
+[
+  {
+    "id": "packs-list",
+    "group": "Мої паки",
+    "title": "/packs — список паків",
+    "summary": "Вкладки за типом над списком, сторінки по 10, вибраний пак першим із ✓; пак відкривається в тому ж повідомленні",
+    "source": [
+      "handlers/packs.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "/packs"
+      },
+      {
+        "note": "Так само відкривається з кнопки «📁 Мої паки» на /start (тоді повідомлення редагується) і за /start packs."
+      },
+      {
+        "bot": {
+          "condition": "у користувача 24 паки зі стікерами, є спільні та приховані",
+          "reply_to": true,
+          "text": [
+            {
+              "t": "cmd.packs.info"
+            },
+            "<i>",
+            {
+              "t": "cmd.packs.page",
+              "vars": {
+                "total": 24,
+                "page": 1,
+                "pages": 3
+              }
+            },
+            "</i>\n"
+          ],
+          "keyboard": [
+            [
+              {
+                "label": [
+                  "• ",
+                  {
+                    "t": "cmd.packs.types.regular"
+                  }
+                ],
+                "cb": "packs:type:regular"
+              },
+              {
+                "t": "cmd.packs.types.custom_emoji",
+                "cb": "packs:type:custom_emoji"
+              }
+            ],
+            [
+              {
+                "t": "cmd.packs.types.inline",
+                "cb": "packs:type:inline"
+              },
+              {
+                "t": "cmd.packs.types.shared",
+                "cb": "packs:type:shared"
+              }
+            ],
+            [
+              {
+                "raw": "✓ Котики Ліни",
+                "cb": "set_pack:65f1c0ffee0000000000a1b2:list:regular:0",
+                "go": "pack-menu-owner"
+              }
+            ],
+            [
+              {
+                "raw": "Мемні жабки",
+                "cb": "set_pack:65f1c0ffee0000000000c3d4:list:regular:0"
+              }
+            ],
+            [
+              {
+                "raw": "Робочі реакції",
+                "cb": "set_pack:65f1c0ffee0000000000e5f6:list:regular:0"
+              }
+            ],
+            [
+              {
+                "raw": "2 ›",
+                "cb": "packs:list:regular:1"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.btn.new",
+                "cb": "new_pack:regular",
+                "go": "pack-new-stickers"
+              },
+              {
+                "t": "cmd.packs.hidden_btn",
+                "cb": "packs:hidden:regular:0",
+                "go": "pack-hide"
+              }
+            ]
+          ],
+          "source": "handlers/packs.js:155"
+        }
+      },
+      {
+        "note": "Вкладки — над списком, по дві в ряд, коли їх чотири (в один ряд не влазили на телефоні); активна позначена «• », а «✓ » — лише вибраний пак, який стоїть першим у своїй вкладці (на першій сторінці; далі не повторюється). Сторінки й «➕ Новий пак» — під списком. Показано 3 із 10 кнопок паків сторінки. Кнопка «‹ 1» з’являється з другої сторінки. Рядок сторінки — лише коли паків понад 10."
+      },
+      {
+        "bot": {
+          "condition": "паків цього типу немає, спільних теж",
+          "reply_to": true,
+          "text": {
+            "t": "cmd.packs.empty"
+          },
+          "keyboard": [
+            [
+              {
+                "label": [
+                  "• ",
+                  {
+                    "t": "cmd.packs.types.regular"
+                  }
+                ],
+                "cb": "packs:type:regular"
+              },
+              {
+                "t": "cmd.packs.types.custom_emoji",
+                "cb": "packs:type:custom_emoji"
+              },
+              {
+                "t": "cmd.packs.types.inline",
+                "cb": "packs:type:inline"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.btn.new",
+                "cb": "new_pack:regular",
+                "go": "pack-new-stickers"
+              }
+            ]
+          ],
+          "source": "handlers/packs.js:162"
+        }
+      },
+      {
+        "tap": {
+          "t": "cmd.packs.types.custom_emoji"
+        }
+      },
+      {
+        "bot": {
+          "edit": true,
+          "text": {
+            "t": "cmd.packs.info"
+          },
+          "keyboard": [
+            [
+              {
+                "t": "cmd.packs.types.regular",
+                "cb": "packs:type:regular"
+              },
+              {
+                "label": [
+                  "• ",
+                  {
+                    "t": "cmd.packs.types.custom_emoji"
+                  }
+                ],
+                "cb": "packs:type:custom_emoji"
+              }
+            ],
+            [
+              {
+                "t": "cmd.packs.types.inline",
+                "cb": "packs:type:inline"
+              },
+              {
+                "t": "cmd.packs.types.shared",
+                "cb": "packs:type:shared"
+              }
+            ],
+            [
+              {
+                "raw": "Емодзі Ліни",
+                "cb": "set_pack:65f1c0ffee0000000000c3d4:list:custom_emoji:0"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.btn.new",
+                "cb": "new_pack:custom_emoji",
+                "go": "pack-new-emoji"
+              }
+            ]
+          ],
+          "source": "handlers/packs.js:161"
+        }
+      },
+      {
+        "note": "Перемикання вкладок не змінює вибраний пак. «➕ Новий пак» у будь-якій вкладці відкриває той самий вибір типу (тип з кнопки не передається)."
+      },
+      {
+        "tap": {
+          "t": "cmd.packs.types.inline"
+        }
+      },
+      {
+        "bot": {
+          "edit": true,
+          "text": {
+            "t": "cmd.packs.info"
+          },
+          "keyboard": [
+            [
+              {
+                "t": "cmd.packs.types.regular",
+                "cb": "packs:type:regular"
+              },
+              {
+                "t": "cmd.packs.types.custom_emoji",
+                "cb": "packs:type:custom_emoji"
+              }
+            ],
+            [
+              {
+                "label": [
+                  "• ",
+                  {
+                    "t": "cmd.packs.types.inline"
+                  }
+                ],
+                "cb": "packs:type:inline"
+              },
+              {
+                "t": "cmd.packs.types.shared",
+                "cb": "packs:type:shared"
+              }
+            ],
+            [
+              {
+                "t": "cmd.packs.inline_title",
+                "cb": "set_pack:65f1c0ffee0000000000c3d4:list:inline:0"
+              }
+            ],
+            [
+              {
+                "raw": "GIF",
+                "cb": "set_pack:gif"
+              }
+            ]
+          ],
+          "source": "handlers/packs.js:161"
+        }
+      },
+      {
+        "note": "Інлайн-пак (назва — cmd.packs.inline_title мовою людини на момент створення) створюється сам при першому відкритті вкладки. Кнопки «➕ Новий пак» тут немає — інлайн-пак лише один. «GIF» перемикає інлайн-режим на пошук GIF і перемальовує список: «GIF ✓» і поруч «↗️ Надіслати в чат» — одразу до інлайн-пошуку в будь-якому чаті."
+      },
+      {
+        "tap": {
+          "t": "cmd.packs.types.shared"
+        }
+      },
+      {
+        "bot": {
+          "edit": true,
+          "text": {
+            "t": "cmd.packs.info"
+          },
+          "keyboard": [
+            [
+              {
+                "t": "cmd.packs.types.regular",
+                "cb": "packs:type:regular"
+              },
+              {
+                "t": "cmd.packs.types.custom_emoji",
+                "cb": "packs:type:custom_emoji"
+              }
+            ],
+            [
+              {
+                "t": "cmd.packs.types.inline",
+                "cb": "packs:type:inline"
+              },
+              {
+                "label": [
+                  "• ",
+                  {
+                    "t": "cmd.packs.types.shared"
+                  }
+                ],
+                "cb": "packs:type:shared"
+              }
+            ],
+            [
+              {
+                "raw": "Наші з Оленою",
+                "cb": "set_pack:65f1c0ffee0000000000aa11:list:shared:0",
+                "go": "pack-menu-editor"
+              }
+            ]
+          ],
+          "source": "handlers/packs.js:161"
+        }
+      },
+      {
+        "note": "Вкладка «Спільні» видна лише тим, кого запросили до чужого паку. У ній немає «➕ Новий пак»."
+      },
+      {
+        "tap": {
+          "raw": "✓ Котики Ліни"
+        }
+      },
+      {
+        "note": "Меню паку замінює список у цьому ж повідомленні (pack-menu-owner); «📁 Мої паки» внизу меню повертає на ту саму вкладку й сторінку — вони зашиті в кнопку паку (set_pack:<id>:list:regular:0)."
+      }
+    ]
+  },
+  {
+    "id": "packs-list-errors",
+    "group": "Мої паки",
+    "title": "Відкрити пак, якого вже немає",
+    "summary": "Тости при натисканні на пак у старому списку",
+    "source": [
+      "handlers/packs.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "tap": {
+          "raw": "Котики Ліни"
+        }
+      },
+      {
+        "bot": {
+          "condition": "пак видалено",
+          "toast": {
+            "t": "callback.pack.answerCbQuer.not_found"
+          },
+          "source": "handlers/packs.js:184"
+        }
+      },
+      {
+        "bot": {
+          "condition": "доступ до чужого паку закрили",
+          "toast": {
+            "t": "callback.pack.answerCbQuer.not_owner"
+          },
+          "source": "handlers/packs.js:188"
+        }
+      }
+    ]
+  },
+  {
+    "id": "packs-list-group",
+    "group": "Мої паки",
+    "title": "/packs у групі",
+    "summary": "У групі список не показується — лише вибір пака для групи",
+    "source": [
+      "handlers/packs.js"
+    ],
+    "chat": "group",
+    "steps": [
+      {
+        "user": "/packs@fStikBot"
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "cmd.packs.select_group_pack_info"
+          },
+          "keyboard": [
+            [
+              {
+                "t": "cmd.packs.select_group_pack",
+                "switch_inline_current": "select_group_pack"
+              }
+            ]
+          ],
+          "source": "handlers/packs.js:219"
+        }
+      },
+      {
+        "note": "Кнопка відкриває інлайн-пошук з запитом select_group_pack; вибір пака відправляє /pack <name> — див. pack-select-group."
+      }
+    ]
+  },
+  {
+    "id": "pack-menu-owner",
+    "group": "Мої паки",
+    "title": "Меню паку — власник",
+    "summary": "Натиснув на свій пак у списку: пак вибрано, меню замінює список; «Приховати» — окремим рядом, «📁 Мої паки» — останнім",
+    "source": [
+      "handlers/packs.js",
+      "handlers/pack-menu.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "tap": {
+          "raw": "Котики Ліни"
+        }
+      },
+      {
+        "bot": {
+          "condition": "пак стікерів, без бусту, ще не в каталозі",
+          "text": [
+            {
+              "t": "callback.pack.set_pack",
+              "vars": {
+                "title": "Котики Ліни",
+                "link": "t.me/addstickers/kotyky_by_fStikBot"
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.open_studio",
+                "webapp": "https://studio.fstik.app/pack/kotyky_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.boost",
+                "cb": "boost:65f1c0ffee0000000000a1b2",
+                "go": "pack-boost"
+              },
+              {
+                "t": "callback.pack.btn.rename",
+                "cb": "rename_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-rename"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.catalog",
+                "cb": "catalog:publish:65f1c0ffee0000000000a1b2",
+                "go": "catalog-publish"
+              },
+              {
+                "t": "callback.pack.btn.coedit",
+                "cb": "coedit:65f1c0ffee0000000000a1b2",
+                "go": "coedit-invite"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.frame",
+                "cb": "set_frame:65f1c0ffee0000000000a1b2",
+                "go": "pack-frame"
+              },
+              {
+                "t": "callback.pack.btn.emoji",
+                "vars": {
+                  "emoji": "🌟"
+                },
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2",
+                "go": "pack-emoji"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.hide",
+                "cb": "hide_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-hide"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:list:regular:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "handlers/pack-menu.js:147",
+          "edit": true
+        }
+      },
+      {
+        "note": "Меню замінює список у тому ж повідомленні (раніше приходило новим, а список перемальовувався). Потім бот додає в пак стікери, надіслані до вибору паку (якщо були). У кожної кнопки своє постійне місце; кнопка каталогу є завжди, її підпис показує стан: «🗂 У каталог» або «🗂 У каталозі ✓». «😀 Емодзі: 🌟» — емодзі для нових стікерів (pack-emoji), поруч із формою: обидві задають, яким вийде новий стікер. «📁 Мої паки» повертає на вкладку й сторінку, з якої пак відкрили; зі старої кнопки (без них) — на вкладку типу паку."
+      },
+      {
+        "note": "Кнопка «🎨 Відкрити в Студії» є лише коли на сервері задано STUDIO_URL; без неї «📦 Відкрити пак» займає перший ряд сам."
+      },
+      {
+        "tap": {
+          "t": "callback.pack.btn.catalog"
+        }
+      },
+      {
+        "bot": {
+          "condition": "у паку менше 10 стікерів (тут — 6)",
+          "toast": {
+            "t": "callback.pack.answerCbQuer.catalog_min",
+            "vars": {
+              "min": 10,
+              "count": 6
+            }
+          },
+          "source": "scenes/pack-catalog.js:282"
+        }
+      },
+      {
+        "note": "З 10+ стікерами та сама кнопка одразу починає публікацію — див. catalog-publish. Меню лишається як було."
+      },
+      {
+        "bot": {
+          "condition": "пак із бустом і вже опублікований у каталозі",
+          "text": [
+            {
+              "t": "callback.pack.set_pack",
+              "vars": {
+                "title": "Котики Ліни",
+                "link": "t.me/addstickers/kotyky_by_fStikBot"
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.open_studio",
+                "webapp": "https://studio.fstik.app/pack/kotyky_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.boost_on",
+                "cb": "pack_boosted:65f1c0ffee0000000000a1b2"
+              },
+              {
+                "t": "callback.pack.btn.rename",
+                "cb": "rename_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-rename"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.catalog_on",
+                "cb": "pack_catalog:65f1c0ffee0000000000a1b2",
+                "go": "pack-catalog-menu"
+              },
+              {
+                "t": "callback.pack.btn.coedit",
+                "cb": "coedit:65f1c0ffee0000000000a1b2",
+                "go": "coedit-invite"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.frame",
+                "cb": "set_frame:65f1c0ffee0000000000a1b2",
+                "go": "pack-frame"
+              },
+              {
+                "t": "callback.pack.btn.emoji",
+                "vars": {
+                  "emoji": "🌟"
+                },
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2",
+                "go": "pack-emoji"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.hide",
+                "cb": "hide_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-hide"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:list:regular:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "handlers/pack-menu.js:147",
+          "edit": true
+        }
+      },
+      {
+        "tap": {
+          "t": "callback.pack.btn.boost_on"
+        }
+      },
+      {
+        "bot": {
+          "toast": {
+            "t": "callback.pack.answerCbQuer.boosted"
+          },
+          "source": "handlers/pack-menu.js:220"
+        }
+      },
+      {
+        "note": "«⚡ Буст ✓» лишається на місці «⚡ Буст»; натискання лише нагадує, що буст діє."
+      },
+      {
+        "bot": {
+          "condition": "пак емодзі",
+          "text": [
+            {
+              "t": "callback.pack.set_pack",
+              "vars": {
+                "title": "Емодзі Ліни",
+                "link": "t.me/addemoji/emodzi_liny_by_fStikBot"
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addemoji/emodzi_liny_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.open_studio",
+                "webapp": "https://studio.fstik.app/pack/emodzi_liny_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.boost",
+                "cb": "boost:65f1c0ffee0000000000c3d4",
+                "go": "pack-boost"
+              },
+              {
+                "t": "callback.pack.btn.rename",
+                "cb": "rename_pack:65f1c0ffee0000000000c3d4",
+                "go": "pack-rename"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.catalog",
+                "cb": "catalog:publish:65f1c0ffee0000000000c3d4",
+                "go": "catalog-publish"
+              },
+              {
+                "t": "callback.pack.btn.coedit",
+                "cb": "coedit:65f1c0ffee0000000000c3d4",
+                "go": "coedit-invite"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.frame",
+                "cb": "set_frame:65f1c0ffee0000000000c3d4",
+                "go": "pack-frame"
+              },
+              {
+                "t": "callback.pack.btn.emoji",
+                "vars": {
+                  "emoji": "🌟"
+                },
+                "cb": "pack_emoji:65f1c0ffee0000000000c3d4",
+                "go": "pack-emoji"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.mosaic",
+                "cb": "mosaic:enter",
+                "go": "mosaic"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.hide",
+                "cb": "hide_pack:65f1c0ffee0000000000c3d4",
+                "go": "pack-hide"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:list:custom_emoji:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "handlers/pack-menu.js:147",
+          "edit": true
+        }
+      },
+      {
+        "note": "Мозаїка — окремим рядом під формою й емодзі: утрьох в один ряд «Форма стікерів» обрізалась."
+      },
+      {
+        "bot": {
+          "condition": "інлайн-пак",
+          "text": {
+            "t": "callback.pack.set_inline_pack",
+            "vars": {
+              "title": "Інлайн-пак",
+              "botUsername": "fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.send_to_chat",
+                "switch_inline": ""
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.hide",
+                "cb": "hide_pack:65f1c0ffee0000000000c3d4",
+                "go": "pack-hide"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:list:inline:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "handlers/pack-menu.js:147",
+          "edit": true
+        }
+      },
+      {
+        "bot": {
+          "condition": "пак прихований (відкрито зі списку «🗄 Приховані») — пак не вибирається",
+          "text": {
+            "t": "callback.pack.hidden",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.restore",
+                "cb": "hide_pack:65f1c0ffee0000000000a1b2",
+                "style": "success"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.delete",
+                "cb": "delete_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-delete"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:hidden:regular:0",
+                "go": "pack-hide"
+              }
+            ]
+          ],
+          "source": "handlers/pack-menu.js:147",
+          "edit": true
+        }
+      },
+      {
+        "note": "У прихованого паку «📁 Мої паки» веде до списку «🗄 Приховані», в інлайн-паку — на вкладку «Інлайн»."
+      }
+    ]
+  },
+  {
+    "id": "pack-emoji",
+    "group": "Мої паки",
+    "title": "«😀 Емодзі» — емодзі для нових стікерів",
+    "summary": "Екран у меню паку: 12 емодзі одним тапом, поточне з ✓; вибір повертає в меню з новим емодзі на кнопці",
+    "source": [
+      "handlers/pack-menu.js",
+      "handlers/emoji.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "note": "Старт — меню свого паку (pack-menu-owner) або спільного з роллю «редактор» (pack-menu-editor)."
+      },
+      {
+        "tap": {
+          "t": "callback.pack.btn.emoji",
+          "vars": {
+            "emoji": "🌟"
+          }
+        }
+      },
+      {
+        "bot": {
+          "condition": "пак вибраний (нові стікери йдуть у нього)",
+          "edit": true,
+          "text": [
+            {
+              "t": "callback.pack.emoji",
+              "vars": {
+                "title": "Котики Ліни",
+                "link": "t.me/addstickers/kotyky_by_fStikBot",
+                "emoji": "🌟"
+              }
+            },
+            "\n",
+            {
+              "t": "callback.pack.emoji_any"
+            },
+            "\n\n",
+            {
+              "t": "callback.pack.emoji_existing"
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "raw": "✓ 🌟",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:0"
+              },
+              {
+                "raw": "😀",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:1"
+              },
+              {
+                "raw": "😂",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:2"
+              },
+              {
+                "raw": "😍",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:3"
+              }
+            ],
+            [
+              {
+                "raw": "🥰",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:4"
+              },
+              {
+                "raw": "😎",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:5"
+              },
+              {
+                "raw": "😢",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:6"
+              },
+              {
+                "raw": "😡",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:7"
+              }
+            ],
+            [
+              {
+                "raw": "👍",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:8"
+              },
+              {
+                "raw": "❤️",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:9"
+              },
+              {
+                "raw": "🔥",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:10"
+              },
+              {
+                "raw": "🎉",
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2:11"
+              }
+            ],
+            [
+              {
+                "t": "cmd.guide.btn.back",
+                "cb": "pack_view:65f1c0ffee0000000000a1b2",
+                "go": "pack-menu-owner"
+              }
+            ]
+          ],
+          "source": "handlers/pack-menu.js:248"
+        }
+      },
+      {
+        "note": "Рядок про /emoji — лише для вибраного паку: команда міняє емодзі тільки йому. Без емодзі в стікера (фото без підпису) Telegram отримує 🌟 — тому воно стоїть першим. «‹ Назад» (pack_view) відкриває меню і власнику, і учаснику."
+      },
+      {
+        "tap": {
+          "raw": "😎"
+        }
+      },
+      {
+        "bot": {
+          "text": [
+            {
+              "t": "callback.pack.set_pack",
+              "vars": {
+                "title": "Котики Ліни",
+                "link": "t.me/addstickers/kotyky_by_fStikBot"
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.open_studio",
+                "webapp": "https://studio.fstik.app/pack/kotyky_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.boost",
+                "cb": "boost:65f1c0ffee0000000000a1b2",
+                "go": "pack-boost"
+              },
+              {
+                "t": "callback.pack.btn.rename",
+                "cb": "rename_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-rename"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.catalog",
+                "cb": "catalog:publish:65f1c0ffee0000000000a1b2",
+                "go": "catalog-publish"
+              },
+              {
+                "t": "callback.pack.btn.coedit",
+                "cb": "coedit:65f1c0ffee0000000000a1b2",
+                "go": "coedit-invite"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.frame",
+                "cb": "set_frame:65f1c0ffee0000000000a1b2",
+                "go": "pack-frame"
+              },
+              {
+                "t": "callback.pack.btn.emoji",
+                "vars": {
+                  "emoji": "😎"
+                },
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2",
+                "go": "pack-emoji"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.hide",
+                "cb": "hide_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-hide"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:list:regular:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "handlers/pack-menu.js:337",
+          "edit": true,
+          "toast": {
+            "t": "cmd.emoji.pack_done",
+            "vars": {
+              "emoji": "😎"
+            }
+          }
+        }
+      },
+      {
+        "note": "Вибір одразу повертає в меню; кнопка показує нове емодзі («😀 Емодзі: 😎»). Якщо емодзі паку задано кількома (/emoji 😎🔥), на кнопці лише перше."
+      },
+      {
+        "bot": {
+          "condition": "учасник «лише додає» (кнопка зі старого меню)",
+          "toast": {
+            "t": "coedit.no_rights"
+          },
+          "source": "handlers/pack-menu.js:323"
+        }
+      },
+      {
+        "bot": {
+          "condition": "пак видалено / доступ забрали",
+          "toast": {
+            "t": "callback.pack.answerCbQuer.not_found"
+          },
+          "source": "handlers/pack-menu.js:295"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pack-catalog-menu",
+    "group": "Мої паки",
+    "title": "«🗂 У каталозі ✓» — пак у каталозі",
+    "summary": "Дії з каталогом сховані за однією кнопкою меню; свій заголовок, «Прибрати з каталогу» окремим рядом",
+    "source": [
+      "handlers/pack-menu.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "note": "Старт — меню паку, який уже в каталозі (pack-menu-owner, третій варіант)."
+      },
+      {
+        "tap": {
+          "t": "callback.pack.btn.catalog_on"
+        }
+      },
+      {
+        "bot": {
+          "edit": true,
+          "text": {
+            "t": "callback.pack.catalog_header",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.catalog_open",
+                "url": "https://t.me/fStikBot/catalog?startApp=set=kotyky_by_fStikBot&startapp=set=kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.catalog_share",
+                "url": "https://t.me/share/url?url=https://t.me/fStikBot/catalog?startapp=set=kotyky_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.catalog_edit",
+                "cb": "catalog:publish:65f1c0ffee0000000000a1b2",
+                "go": "catalog-publish-edit"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.catalog_delete",
+                "cb": "catalog:unpublish:65f1c0ffee0000000000a1b2",
+                "go": "catalog-unpublish"
+              }
+            ],
+            [
+              {
+                "t": "cmd.guide.btn.back",
+                "cb": "pack_menu:65f1c0ffee0000000000a1b2"
+              }
+            ]
+          ],
+          "source": "handlers/pack-menu.js:236"
+        }
+      },
+      {
+        "tap": {
+          "t": "cmd.guide.btn.back"
+        }
+      },
+      {
+        "bot": {
+          "edit": true,
+          "text": {
+            "t": "callback.pack.set_pack",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.open_studio",
+                "webapp": "https://studio.fstik.app/pack/kotyky_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.boost_on",
+                "cb": "pack_boosted:65f1c0ffee0000000000a1b2"
+              },
+              {
+                "t": "callback.pack.btn.rename",
+                "cb": "rename_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-rename"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.catalog_on",
+                "cb": "pack_catalog:65f1c0ffee0000000000a1b2",
+                "go": "pack-catalog-menu"
+              },
+              {
+                "t": "callback.pack.btn.coedit",
+                "cb": "coedit:65f1c0ffee0000000000a1b2",
+                "go": "coedit-invite"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.frame",
+                "cb": "set_frame:65f1c0ffee0000000000a1b2",
+                "go": "pack-frame"
+              },
+              {
+                "t": "callback.pack.btn.emoji",
+                "vars": {
+                  "emoji": "🌟"
+                },
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2",
+                "go": "pack-emoji"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.hide",
+                "cb": "hide_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-hide"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:list:regular:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "handlers/pack-menu.js:121"
+        }
+      },
+      {
+        "note": "Якщо пак тим часом зняли з каталогу, «🗂 У каталозі ✓» одразу перемальовує звичайне меню. Пак не з цього бота або чужий — тост callback.pack.answerCbQuer.not_found / not_owner."
+      }
+    ]
+  },
+  {
+    "id": "pack-menu-editor",
+    "group": "Мої паки",
+    "title": "Меню паку — учасник спільного паку",
+    "summary": "Чужий пак із вкладки «Спільні»",
+    "source": [
+      "handlers/packs.js",
+      "handlers/pack-menu.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "tap": {
+          "raw": "Наші з Оленою"
+        }
+      },
+      {
+        "bot": {
+          "condition": "роль «редактор»",
+          "text": [
+            {
+              "t": "callback.pack.set_pack",
+              "vars": {
+                "title": "Наші з Оленою",
+                "link": "t.me/addstickers/nashi_z_olenoyu_by_fStikBot"
+              }
+            },
+            "\n",
+            {
+              "t": "coedit.your_role",
+              "vars": {
+                "role": "редактор"
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/nashi_z_olenoyu_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.open_studio",
+                "webapp": "https://studio.fstik.app/pack/nashi_z_olenoyu_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.frame",
+                "cb": "set_frame:65f1c0ffee0000000000aa11",
+                "go": "pack-frame"
+              },
+              {
+                "t": "callback.pack.btn.emoji",
+                "vars": {
+                  "emoji": "🌟"
+                },
+                "cb": "pack_emoji:65f1c0ffee0000000000aa11",
+                "go": "pack-emoji"
+              }
+            ],
+            [
+              {
+                "t": "coedit.btn.leave",
+                "cb": "ce:leave:65f1c0ffee0000000000aa11",
+                "go": "coedit-leave"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:list:shared:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "handlers/pack-menu.js:147",
+          "edit": true
+        }
+      },
+      {
+        "bot": {
+          "condition": "роль «лише додає»",
+          "text": [
+            {
+              "t": "callback.pack.set_pack",
+              "vars": {
+                "title": "Наші з Оленою",
+                "link": "t.me/addstickers/nashi_z_olenoyu_by_fStikBot"
+              }
+            },
+            "\n",
+            {
+              "t": "coedit.your_role",
+              "vars": {
+                "role": "лише додає"
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/nashi_z_olenoyu_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.open_studio",
+                "webapp": "https://studio.fstik.app/pack/nashi_z_olenoyu_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "coedit.btn.leave",
+                "cb": "ce:leave:65f1c0ffee0000000000aa11",
+                "go": "coedit-leave"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:list:shared:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "handlers/pack-menu.js:147",
+          "edit": true
+        }
+      },
+      {
+        "note": "Учасник не бачить бусту, перейменування, каталогу й приховування. Редактор має «Форму стікерів» і «Емодзі» (pack-emoji); «лише додає» — ні. «🚪 Вийти з паку» — окремим рядом і тепер питає підтвердження (coedit-leave). «📁 Мої паки» веде на вкладку «Спільні». Як приєднатися — див. coedit-join."
+      }
+    ]
+  },
+  {
+    "id": "pack-public",
+    "group": "Мої паки",
+    "title": "/public — загальний пак",
+    "summary": "Вибирає спільний для всіх пак (passcode «public»)",
+    "source": [
+      "handlers/pack-select.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "/public"
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "callback.pack.set_pack",
+            "vars": {
+              "title": "fStik Public",
+              "link": "t.me/addstickers/public_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/public_by_fStikBot"
+              }
+            ]
+          ],
+          "source": "handlers/pack-select.js:51"
+        }
+      },
+      {
+        "note": "Назва й адреса загального пака тут умовні — у коді вони з бази. Студії й інших кнопок немає: роль «public»."
+      },
+      {
+        "bot": {
+          "condition": "загального пака в базі немає",
+          "text": {
+            "t": "callback.pack.answerCbQuer.not_found"
+          },
+          "source": "handlers/pack-select.js:25"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pack-hide",
+    "group": "Мої паки",
+    "title": "Приховати і повернути пак",
+    "summary": "Приховування прибирає пак зі списку; видалити можна лише прихований",
+    "source": [
+      "handlers/pack-hide.js",
+      "handlers/packs.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "note": "Старт — меню свого паку (pack-menu-owner)."
+      },
+      {
+        "tap": {
+          "t": "callback.pack.btn.hide"
+        }
+      },
+      {
+        "bot": {
+          "toast": {
+            "t": "callback.pack.answerCbQuer.hidden"
+          },
+          "source": "handlers/pack-hide.js:49"
+        }
+      },
+      {
+        "bot": {
+          "edit": true,
+          "text": {
+            "t": "callback.pack.hidden",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.restore",
+                "cb": "hide_pack:65f1c0ffee0000000000a1b2",
+                "style": "success"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.delete",
+                "cb": "delete_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-delete"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:hidden:regular:0",
+                "go": "pack-hide"
+              }
+            ]
+          ],
+          "source": "handlers/pack-hide.js:50"
+        }
+      },
+      {
+        "note": "Якщо прихований пак був вибраний, вибраним стає найновіший видимий пак того ж типу (або жоден) — без повідомлення."
+      },
+      {
+        "tap": {
+          "t": "callback.pack.btn.restore"
+        }
+      },
+      {
+        "bot": {
+          "toast": {
+            "t": "callback.pack.answerCbQuer.restored"
+          },
+          "source": "handlers/pack-hide.js:49"
+        }
+      },
+      {
+        "bot": {
+          "edit": true,
+          "text": [
+            {
+              "t": "callback.pack.set_pack",
+              "vars": {
+                "title": "Котики Ліни",
+                "link": "t.me/addstickers/kotyky_by_fStikBot"
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.open_studio",
+                "webapp": "https://studio.fstik.app/pack/kotyky_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.boost",
+                "cb": "boost:65f1c0ffee0000000000a1b2",
+                "go": "pack-boost"
+              },
+              {
+                "t": "callback.pack.btn.rename",
+                "cb": "rename_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-rename"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.catalog",
+                "cb": "catalog:publish:65f1c0ffee0000000000a1b2",
+                "go": "catalog-publish"
+              },
+              {
+                "t": "callback.pack.btn.coedit",
+                "cb": "coedit:65f1c0ffee0000000000a1b2",
+                "go": "coedit-invite"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.frame",
+                "cb": "set_frame:65f1c0ffee0000000000a1b2",
+                "go": "pack-frame"
+              },
+              {
+                "t": "callback.pack.btn.emoji",
+                "vars": {
+                  "emoji": "🌟"
+                },
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2",
+                "go": "pack-emoji"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.hide",
+                "cb": "hide_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-hide"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:list:regular:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "handlers/pack-hide.js:50"
+        }
+      },
+      {
+        "note": "Повернений пак не стає вибраним автоматично."
+      },
+      {
+        "note": "Інший шлях — через список: /packs → «🗄 Приховані»."
+      },
+      {
+        "tap": {
+          "t": "cmd.packs.hidden_btn"
+        }
+      },
+      {
+        "bot": {
+          "edit": true,
+          "text": {
+            "t": "cmd.packs.hidden_info"
+          },
+          "keyboard": [
+            [
+              {
+                "raw": "Старі мемчики",
+                "cb": "set_pack:65f1c0ffee0000000000a1b2:hidden:regular:0",
+                "go": "pack-menu-owner"
+              }
+            ],
+            [
+              {
+                "t": "cmd.guide.btn.back",
+                "cb": "packs:list:regular:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "handlers/packs.js:161"
+        }
+      },
+      {
+        "bot": {
+          "condition": "прихованих паків цього типу більше немає",
+          "edit": true,
+          "text": {
+            "t": "cmd.packs.hidden_empty"
+          },
+          "keyboard": [
+            [
+              {
+                "t": "cmd.guide.btn.back",
+                "cb": "packs:list:regular:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "handlers/packs.js:161"
+        }
+      },
+      {
+        "tap": {
+          "raw": "Старі мемчики"
+        }
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "callback.pack.hidden",
+            "vars": {
+              "title": "Старі мемчики",
+              "link": "t.me/addstickers/stari_memchyky_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/stari_memchyky_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.restore",
+                "cb": "hide_pack:65f1c0ffee0000000000a1b2",
+                "style": "success"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.delete",
+                "cb": "delete_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-delete"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:hidden:regular:0",
+                "go": "pack-hide"
+              }
+            ]
+          ],
+          "source": "handlers/pack-menu.js:147",
+          "edit": true
+        }
+      },
+      {
+        "note": "Меню прихованого паку замінює список «🗄 Приховані» на місці; «📁 Мої паки» повертає туди ж."
+      },
+      {
+        "bot": {
+          "condition": "чужий пак (подвійне натискання/старе меню)",
+          "toast": {
+            "t": "callback.pack.answerCbQuer.not_owner"
+          },
+          "source": "handlers/pack-hide.js:12"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pack-restore",
+    "group": "Копіювання і відновлення",
+    "title": "Відновити свій пак за посиланням",
+    "summary": "/restore показує приховані паки; або посилання чи стікер з власного паку повертає його в список і звіряє стікери",
+    "source": [
+      "handlers/pack-copy.js",
+      "handlers/pack-restore.js",
+      "bot/commands.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "/restore"
+      },
+      {
+        "bot": {
+          "condition": "є приховані паки",
+          "text": {
+            "t": "cmd.restore_pick"
+          },
+          "keyboard": [
+            [
+              {
+                "raw": "Старі мемчики",
+                "cb": "set_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-hide"
+              }
+            ],
+            [
+              {
+                "raw": "Котики Ліни 2",
+                "cb": "set_pack:65f1c0ffee0000000000c3d4"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:0",
+                "go": "packs-list"
+              },
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "pack_prompt:cancel"
+              }
+            ]
+          ],
+          "source": "handlers/pack-copy.js:72"
+        }
+      },
+      {
+        "bot": {
+          "condition": "прихованих немає",
+          "text": {
+            "t": "cmd.restore"
+          },
+          "keyboard": [
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:0",
+                "go": "packs-list"
+              },
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "pack_prompt:cancel"
+              }
+            ]
+          ],
+          "source": "handlers/pack-copy.js:72"
+        }
+      },
+      {
+        "note": "До 8 останніх прихованих; тап відкриває меню прихованого паку на місці цього повідомлення, з «↩️ Повернути» (pack-hide). «Скасувати» прибирає повідомлення."
+      },
+      {
+        "user": {
+          "sticker": "стікер із прихованого паку «Котики Ліни»"
+        }
+      },
+      {
+        "note": "Або посилання https://t.me/addstickers/kotyky_by_fStikBot — воно працює й без /restore. Стікер — лише одразу після /restore (до 5 хв): раніше він ішов у вибраний пак."
+      },
+      {
+        "bot": {
+          "text": [
+            {
+              "t": "callback.pack.answerCbQuer.restored"
+            },
+            "\n\n",
+            {
+              "t": "callback.pack.set_pack",
+              "vars": {
+                "title": "Котики Ліни",
+                "link": "t.me/addstickers/kotyky_by_fStikBot"
+              }
+            }
+          ],
+          "source": "handlers/pack-restore.js"
+        }
+      },
+      {
+        "note": "Пак відновлено й вибрано — далі меню паку (кнопки як у pack-menu-owner). Пак, що належить боту, але не цьому користувачу, обробляється як копіювання (pack-copy)."
+      },
+      {
+        "bot": {
+          "condition": "стікер не з паку",
+          "reply_to": true,
+          "text": {
+            "t": "scenes.packAbout.no_pack"
+          },
+          "keyboard": [
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "pack_prompt:cancel"
+              }
+            ]
+          ],
+          "source": "handlers/pack-copy.js:121"
+        }
+      },
+      {
+        "bot": {
+          "condition": "пак видалено в Telegram або він не з цього бота",
+          "reply_to": true,
+          "text": {
+            "t": "callback.pack.error.restore"
+          },
+          "source": "handlers/pack-restore.js:21"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,549 @@
+---
+language_name: '🇯🇵 日本語'
+name: Infinity Stickers — Stickers & Emoji
+description:
+  long: "写真や動画、GIFを送ってください。ステッカーや絵文字にします。"
+  short: "写真や動画、GIFからステッカーと絵文字を。🇺🇦"
+ratelimit: "このパックは全員で共有しているため、1分に1ファイルまでです。"
+cmd:
+  start:
+    enter: |
+      こんにちは、${name}さん！
+      写真や動画、GIFを送ってください。ステッカーにします。
+    group: "こんにちは、${groupTitle}！ステッカーや絵文字を作るボットです。\n\nグループパックにステッカーを追加するには、写真や動画、GIF、ステッカーに返信して /ss を送ってください。グループパックは管理者が /group_settings で選べます。\n"
+    catalog: "<b>🗂 ステッカーカタログ</b>"
+    commands:
+      ss: '➕ グループパックに追加'
+      packs: '📁 マイパック'
+      group_settings: "⚙️ グループ設定"
+      new: '➕ 新規パック'
+      catalog: "🗂 カタログ"
+      publish: '📤 公開'
+      original: "🔎 ステッカーについて"
+      round: '⭕ 丸い動画'
+      clear: '✂️ 背景を削除'
+      lang: '🌐 言語'
+      donate: "⚡ Boost"
+      add_to_group: '👥 グループに追加'
+      guide: '❓ ヘルプ'
+      delete: "🗑 ステッカーを削除"
+    btn:
+      new: '➕ 新規パック'
+      catalog: "🗂 カタログを開く"
+    hint: '写真や動画、GIF、ステッカーを送ると、<a href="${link}">${title}</a> に追加します。'
+    hello: "こんにちは、${name}さん！"
+    add_to_group: "グループに追加してください。そこでは写真に /ss で返信するとステッカーが作れ、グループパックは管理者が /group_settings で選べます。"
+  guide:
+    web: "写真や動画、GIFを送るとステッカーにします。パック一覧は /packs にあります。誰のステッカーかは /about でわかります。"
+    btn:
+      open: '📖 ガイドを開く'
+      back: "‹ 戻る"
+  inline:
+    switch_pm: '📁 パックを選択'
+  lang:
+    choose: "🌐 言語を選んでください"
+  restore: "非表示のパックはありません。戻したいパックがあれば、リンクか中のステッカーを送ってください。"
+  copy: "コピーしたいパックのステッカーか、リンクを送ってください。"
+  report: "ルール違反のパックを見つけたら、リンクを @StickersReportBot に送ってください。"
+  packs:
+    info: |
+      <b>📁 マイパック</b>
+    types:
+      regular: ステッカー
+      custom_emoji: 絵文字
+      inline: インライン
+      shared: "共有"
+    empty: "パックはまだありません。写真を送れば、最初のパックを作ります。"
+    empty_tab: "ここにはまだ何もありません。"
+    gif_search: "🔎 GIF検索"
+    gif_on: "今はGIFを検索します。ステッカーに戻すには、パックを選んでください。"
+    inline_title: インラインパック
+    select_group_pack_info: |
+      <b>📁 パックを選択</b>
+
+      管理者は下のボタンからグループ用のパックを選べます。
+    select_group_pack: パックを選択
+    hidden_btn: '🗄 非表示'
+    hidden_info: |
+      <b>🗄 非表示のパック</b>
+
+      パックをタップすると、元に戻すか削除できます。
+    hidden_empty: '非表示のパックはありません。'
+    group_admin_only: 'グループ用のパックを選べるのは管理者だけです。'
+    page: "パック：${total}件、${page}/${pages}ページ"
+  emoji:
+    info: "<code>/emoji 🌟</code> を送ると、新しいステッカーに 🌟 が付きます。"
+    no_pack_selected: "先に /packs でパックを選んでください。"
+    done: 絵文字を変えました。
+    pack_done: "これからの新しいステッカーには ${emoji} が付きます"
+  paysupport: "お支払いの質問は @InfinityXbots までどうぞ。"
+  mosaic:
+    enter: |
+      🧩 <b>${packTitle}</b> のモザイク
+
+      写真を送ってください。絵文字のグリッドに分けます。
+    no_pack: |
+      モザイクは絵文字パックだけで使えます。
+      下からパックを選ぶか、新しく作ってください。
+    choose_grid: |
+      📐 グリッドサイズを選んでください：
+    btn:
+      recommended: "✅ ${rows}×${cols}"
+      option: "${rows}×${cols}（${total}個）"
+      custom: "✏️ サイズ指定"
+      undo: "🗑 モザイクを削除"
+    custom_prompt: |
+      グリッドサイズを入力してください（例：3x4）：
+    custom_invalid: "3x4 のように入力してください。行も列も10まで、合計50までです。"
+    no_space: "パックの空きは${freeSlots}枠ですが、${total}枠必要です。小さいグリッドを選んでください。"
+    blurry_warning: "⚠️ 写真が小さいので、グリッドがぼやけます。"
+    uploading: "⏳ アップロード中 ${current}/${total}..."
+    done: "✅ ${rows}×${cols} のモザイクを追加しました。"
+    undo_done: "🗑 モザイクを外しました。"
+    undo_failed: |
+      ❌ 一部の絵文字を消せませんでした。手動で削除してください。
+    reject_media: "モザイクは写真か静止画ステッカーだけで使えます。"
+    prompt: "写真を送ってください。絵文字のグリッドに分けます。"
+    pack_full: "このパックの空きはあと${freeSlots}枠だけで、モザイクには足りません。新しいパックを作るか、別のパックを選んでください。"
+    partial: "このモザイクの絵文字が${count}個パックに残っています。Telegram がまだ削除を許可していません。少ししてからボタンを押してください。"
+    undo_wait: "⏳ Telegram がまだ削除を許可していません。${seconds}秒後にもう一度押してください。"
+  privacy: |
+    🔒 ボットが保存するのは、動作に必要なデータだけです。
+    Telegramのパックは公開されています。
+    18歳未満の方向けではありません。
+    質問は @InfinityXbots まで
+  restore_pick: "どのパックを元に戻しますか？タップするか、リンクか中のステッカーを送ってください。"
+donate:
+  menu: |
+    ⚡ 1クレジット = パック1つのBoost：
+    • 名前に ${titleSuffix} が付かず、最大${titleMaxBoost}文字
+    • 動画は最大35秒
+    • あなたのファイルを優先
+
+    <b>残高：</b>${balance}
+  invoice_title: "⚡ Boost用クレジット：${amount}"
+  description: "1クレジット = パック1つのBoost。名前は :: @InfinityStickersBot なしでより長く、動画は最大35秒、優先処理します。"
+  update: "✅ ${amount}クレジット追加しました。残高は${balance}です"
+  error:
+    already_donated: "このお支払いはすでに反映済みです。大丈夫です。"
+    not_charged: |
+      お支払いが完了しませんでした。スターはそのまま残っています。もう一度お試しください。
+    charged: |
+      スターは引き落とされましたが、不具合でクレジットが届いていません。@InfinityXbots までご連絡ください。手動で追加します。
+  btn_back: "‹ 戻る"
+  btn_boost_pack: "⚡ ${title} をBoost（1クレジット）"
+  btn_resume_copy: "▶️ コピーを続ける"
+coedit:
+  link_dead: このパックのリンクはもう使えません。
+  info: "<b>👥 共有アクセス</b> <a href=\"${link}\">${title}</a>\n\n下のボタンでリンクを送ってください。開いた人がそのままパックに参加できます。できることは ⚙️ ボタンで決められます。\n"
+  btn:
+    send: '📤 リンクを送信'
+    reset: "🔁 新しいリンク"
+    activity: '🧾 履歴'
+    default_role: '⚙️ 新規：${role}'
+    clear: '🧹 全員を削除'
+    clear_confirm: '⚠️ 全員を削除する'
+    remove: '🚫 アクセス権を削除'
+    leave: '🚪 パックから退出'
+    back: '‹ 戻る'
+    manage: "👥 アクセスを管理"
+    copy: "📋 リンクをコピー"
+    leave_confirm: "🚪 はい、退出"
+    members: "👥 メンバー (${count})"
+  roles:
+    editor: "追加と削除"
+    contributor: '追加のみ'
+  share: |
+    リンクを開いて開始をタップすると、パック ${title} を共同編集できます
+  reset: "🔁 古いリンクはもう使えません。"
+  member: |
+    <b>👤 ${name}</b>
+
+    <b>権限：</b>${role}
+    <b>参加日：</b>${date}
+    <b>30日間の操作数：</b>${actions}
+  clear_confirm: |
+    <b>${title}</b> から全員（${count}人）のアクセスを外しますか？リンクも無効になります。
+  remove_confirm: "<b>${title}</b> から <b>${name}</b> を外しますか？"
+  reset_confirm: "古いリンクは使えなくなります。新しく作りますか？"
+  cleared: '全員のアクセスを外しました。古いリンクも使えません。'
+  joined: "👥 <a href=\"${link}\">${title}</a> に参加しました。権限は${role}です。写真やステッカーを送ると、ここに追加します。"
+  joined_notice: "👥 ${name} さんが <a href=\"${link}\">${title}</a> に参加しました。"
+  left: "🚪 <b>${title}</b> から退出しました。"
+  left_notice: "🚪 ${name} さんが <b>${title}</b> から退出しました。"
+  removed_notice: '<b>${title}</b> へのアクセスが外されました。'
+  role_notice: '<b>${title}</b> での権限が ${role} になりました。'
+  no_access: 'このパックへのアクセスがなくなりました。/packs で別のパックを選んでください。'
+  no_rights: "今の権限では、この操作はできません。"
+  your_role: '👥 あなたの権限：${role}'
+  activity: |
+    <b>🧾 履歴</b>（<a href="${link}">${title}</a>）
+
+    ${entries}
+  activity_empty: '<i>まだ履歴はありません。</i>'
+  actions:
+    add: '➕ ステッカーを追加：${count}'
+    delete: '🗑 ステッカーを削除'
+    restore: '♻️ ステッカーを復元'
+    emoji: '😀 絵文字を変更'
+    join: "👋 参加"
+    leave: "🚪 退出"
+    removed: '🚫 ${target} を削除'
+    role: '🔧 ${target}：${role}'
+    reset: '🔁 リンクをリセット'
+    clear: '🧹 全員を削除（${count}）'
+  leave_confirm: "<b>${title}</b> から退出しますか？もう一度入るにはリンクが必要になり、オーナーにも通知されます。\n"
+  members: "<b>👥 メンバー (${count})</b>（<a href=\"${link}\">${title}</a>）\n\nタップすると権限を変えたり、アクセスを外したりできます。\n"
+callback:
+  pack:
+    answerCbQuer:
+      not_found: "パックが見つかりません。"
+      not_owner: あなたのパックではありません
+      hidden: パックを非表示にしました
+      restored: "パックを元に戻しました。"
+      boosted: "Boostはすでに有効です"
+      catalog_min: "カタログは${min}枚から公開できます（現在${count}枚）"
+    set_pack: |
+      <a href="${link}">${title}</a>
+
+      写真や動画、ステッカーを送ると追加します。
+    set_inline_pack: |
+      <b>${title}</b>
+
+      使い方：どのチャットでも <code>@${botUsername} </code>と入力します。
+    hidden: "<a href=\"${link}\">${title}</a> は一覧から隠れています。元に戻すか、削除してください。"
+    btn:
+      hide: '👁 パックを非表示'
+      delete: '🗑 パックを削除'
+      restore: "↩️ 元に戻す"
+      use_pack: "📦 パックを開く"
+      boost: '⚡ Boost'
+      frame: "🔲 形"
+      rename: '✏️ 名前を変更'
+      coedit: '👥 共同編集'
+      open_studio: '🎨 スタジオで開く'
+      catalog_add: '🗂 カタログに公開'
+      catalog_edit: "📝 説明と言語を変更"
+      catalog_delete: "カタログから外す"
+      catalog_share: '🔗 共有'
+      catalog_open: "🗂 カタログで開く"
+      mosaic: '🧩 モザイク'
+      send_to_chat: "↪ チャットに送る"
+      boost_on: "⚡ Boost ✓"
+      catalog: "🗂 カタログに公開"
+      manage: "⚙️ 管理"
+      catalog_on: "🗂 公開中 ✓"
+      catalog_return: "↩️ カタログに戻す"
+      emoji: "😀 絵文字: ${emoji}"
+    error:
+      restore: |
+        パックを元に戻せませんでした。
+    select_group:
+      success: |
+        パック <a href="${link}">${title}</a> をグループ用に選びました。
+      access_rights:
+        add: "➕ 追加できる人：${who}"
+        delete: "🗑 削除できる人：${who}"
+        rights:
+          all: "全員"
+          admins: "管理者のみ"
+    catalog_header: "<a href=\"${link}\">${title}</a> はカタログに掲載中です"
+    catalog_removed: "<a href=\"${link}\">${title}</a> をカタログから外しました"
+    emoji: "<a href=\"${link}\">${title}</a> の新しいステッカーに付く絵文字：${emoji}\n\n下から別の絵文字を選んでください。\n"
+    emoji_any: "または好きな絵文字で <code>/emoji 😎</code> と送ってください。"
+    emoji_existing: "すでにパックにあるステッカーの絵文字を変えるには、そのステッカーを送ってから絵文字を送ってください。"
+  sticker:
+    answerCbQuery:
+      in_progress: |
+        ⏳ 追加しています…
+      delete: パックからステッカーを消しました。
+      restored: "ステッカーを元に戻しました。"
+    btn:
+      delete: '🗑 削除'
+      copy: "➕ もう一度追加"
+      restore: "↩️ 復元"
+      add_to_pack: "➕ パックに追加"
+    error:
+      not_found: "ステッカーが見つかりません。"
+  group_settings:
+    title: "グループのパックでステッカーを追加や削除できる人："
+    admin_only: "権限を変えられるのは管理者だけです。"
+    no_pack: "このグループにはまだパックがありません。"
+    pack: "グループパック：<a href=\"${link}\">${title}</a>"
+sticker:
+  add:
+    no_pack:
+      text: "<b>これをステッカーにしますか？</b>"
+      btn_sticker: "ステッカーを作る"
+      btn_emoji: "絵文字にする"
+    where:
+      text: "<b>どこに追加しますか？</b>"
+      moved: "<a href=\"${link}\">${title}</a> に追加します。"
+      gone: "パック <b>${title}</b> はTelegramにもうありません。"
+      no_access: "<b>${title}</b> へのアクセスがなくなりました。"
+      btn_more: "他のパック"
+    full:
+      text: "<a href=\"${link}\">${title}</a> はいっぱいです。"
+      btn_next: "${title} を作成"
+    copy_offer:
+      text: "パック <b>${title}</b> をまるごとコピーしますか？"
+      btn: "コピー"
+    public_one: "このパックは全員で共有しているため、1分に1ファイルまでです。最初の1つは追加するので、残りの${count}件は少しあとで送ってください。"
+    rate_limit_wait: "⏳ ${seconds}秒お待ちください。自動で追加します。"
+    ok: "✅ <a href=\"${link}\">${title}</a> に追加しました"
+    ok_inline: "✅ <b>${title}</b> に追加しました"
+    ok_repainting_notice: "このパックでは白く表示されます。"
+    ok_trimmed: "✂️ ${total}秒のうち最初の${kept}秒を使いました。"
+    converting_process: "⏳ 順番待ち：${progress}番目"
+    catalog_offer: |
+      <a href="${link}">${title}</a> を共有しませんか？
+      カタログに載せると、他の人も見つけられるようになります。
+    quote: "テキストからはステッカーを作れません。引用なら @QuotlyBot を試してみてください。"
+    error:
+      rate_limit_long: "⏳ Telegramがステッカーの追加を一時的に制限しています。${minutes}分後にもう一度お試しください。"
+      in_progress: "⏳ 追加しています。結果はここに届きます。"
+      unconfirmed: |
+        ⚠️ 追加できたかTelegramから返事がありませんでした。すでにパックに入っているかもしれないので、送り直す前に確認してみてください。
+      reply: |
+        写真や動画、GIF、ステッカーに返信して /ss を送ってください。
+      no_selected_group_pack: "このグループにはまだパックがありません。"
+      no_rights: |
+        このパックにはステッカーを追加できません。
+      have_already: "すでにパックにあります。"
+      file_type:
+        heic: "HEICは開けません。ファイルではなく、写真として送ってください。"
+        unknown: "このファイルは使えません。写真や動画、GIF、ステッカーを送ってください。"
+      timeout: "今は順番待ちがとても多いです。数分後にもう一度お試しください。"
+      convert: "ファイルを処理できませんでした。もう一度お試しください。"
+      too_big: "動画が大きすぎます。15 MB、65秒までです。"
+      queue_full: "⏳ 順番待ちがいっぱいです。今のが終わってから残りを送ってください。"
+      invalid_file: "このファイルは処理できませんでした。別のファイルで試してみてください。"
+      have_already_emoji: "すでにパックにあります。絵文字を送れば変えられます。"
+    album_progress: "⏳ 追加中：${current}/${total}"
+    album_done: '✅ ${total}件中${added}件を <a href="${link}">${title}</a> に追加しました'
+    album_trimmed: "✂️ 長い動画は最初の${kept}秒だけ使いました。"
+    album_converting: "⏳ あと${count}本の動画を処理しています。できたらお知らせします。"
+    album_duplicates: '♻️ すでにパックにあるもの：${count}件'
+    album_in_progress: "⏳ これらは追加中です。もう一度送る必要はありません：${count}件"
+    album_failed: '🤷 追加できなかったもの：${count}件'
+    album_undo:
+      btn: '↩️ 元に戻す'
+      done: '↩️ 元に戻しました。<a href="${link}">${title}</a> は前のままです。'
+      done_short: '↩️ 元に戻しました。'
+      left: '一部を外せませんでした。もう一度押してください。'
+      expired: 'もう元に戻せません。ステッカーの削除は /delete から'
+  link:
+    sticker_not_found: |
+      このステッカーは <a href="${link}">${title}</a> にもうありません。
+news:
+  join: |
+    📢 <a href="${link}">チャンネルを登録</a>すると、お知らせや新機能が届きます。
+  join_btn: '📢 登録する'
+  continue: "あとで"
+userAbout:
+  result: |
+    <b>🎨 パック：${user}</b>
+    ${packs}
+  no_packs: "<i>この人のパックは見つかりません。</i>"
+  select_user: '🧑‍🎨 ユーザーを選択'
+  unnamed: "名前なし"
+  forward_hidden: "この人は転送メッセージでアカウントを隠しています。${button} をタップして選んでください。"
+scenes:
+  new_pack:
+    auto_title:
+      regular: "${name}のステッカー"
+      custom_emoji: "${name}の絵文字"
+    pack_type: "<b>何を作りますか？</b>"
+    regular: '🖼 ステッカー'
+    custom_emoji: '✨ 絵文字'
+    pack_title: |
+      <b>パックの名前は？</b>
+      名前を入力するか、下から選んでください。
+    pack_name: |
+      <b>パックのリンク</b>
+
+      半角英数字と <code>_</code> だけです。例：t.me/addstickers/<u>MyStickers</u>
+    pack_name_first: 'リンクはあとから変えられないので、先に決めます。名前はその次に聞きます。'
+    ok_held: "✅ パック ${title} ができました"
+    ok: |
+      ✅ パック ${title} ができました
+      写真や動画、ステッカーを送ると追加します。
+    error:
+      inline_exists: "インラインパック <b>${title}</b> はすでにあり、選択中です。"
+      telegram:
+        name_invalid: このリンクは使えません。
+        name_occupied: このリンクはすでに使われています。別のものをお試しください。
+        upload_failed: |
+          いまTelegramがボットからのステッカーを受け付けていません。
+
+          少しあとでもう一度お試しください。
+    btn:
+      custom_link: "🔗 自分のリンク"
+  copy:
+    progress: |
+      ⏳ コピー中：${current}/${total}
+    done: |
+      ✅ <a href="${link}">${title}</a> にコピーしました
+    done_partial: "⚠️ <a href=\"${link}\">${title}</a> にコピーしました：${success}個、失敗 ${failed}個。"
+    done_pending: "✅ <a href=\"${link}\">${title}</a> にコピーしました：${success}個、処理中の動画 ${pending}本。"
+    done_partial_pending: "⚠️ <a href=\"${link}\">${title}</a> にコピーしました：${success}個、失敗 ${failed}個、処理中の動画 ${pending}本。"
+    pay: |
+      <b>パックの種類を変える</b>には1クレジット必要です。
+      残高：${balance}
+    pay_btn: "1クレジットで変更"
+    error:
+      all_failed: |
+        ❌ <a href="${originalLink}">${originalTitle}</a> からステッカーを1つもコピーできませんでした。
+
+        新しいパックは作っていません。
+    title: |
+      <b>📋 <a href="${originalLink}">${originalTitle}</a> をコピー</b>（${count}）
+
+      コピーの名前はどうしますか？入力するか、下から選んでください。
+    btn:
+      change_type: '🔄 パックの種類を変更'
+    created: |
+      ✅ パック ${title} ができました
+      ステッカーをコピーしています。終わったらお知らせします。
+  delete:
+    prompt: "🗑 ステッカーを送ってください。パックから消します。"
+  rename:
+    enter_name: |
+      <a href="${link}">${title}</a> の新しい名前：
+    success: "✅ 名前を変更しました"
+    cut: "名前を${max}文字に短くしました。"
+    max: "最大${max}文字までです。"
+    suffix: "末尾の :: @${botUsername} は ⚡ Boost で消せます。"
+  packAbout:
+    enter: |
+      <b>🔎 ステッカーについて</b>
+
+      ステッカーを送ると、そのパックと作者を表示してファイルもお渡しします。
+      誰かのメッセージを転送すると、その人のパックを表示します。
+    btn:
+      download: "📎 ファイル"
+      show_all_packs: "📦 作者のすべてのパック（${count}）"
+    hidden: '<i>[非公開]</i>'
+    prompt: "ステッカーを送るか、誰かのメッセージを転送してください。"
+    no_pack: "このステッカーはパックのものではありません。"
+    file_gone: "ステッカーが見えません。もう一度送ってください。"
+    pack: "📦 <a href=\"${link}\">${title}</a>"
+    pack_count: "📦 <a href=\"${link}\">${title}</a>（ステッカー ${count}個）"
+    source: "🔁 コピー元：<a href=\"${link}\">${title}</a>"
+    author: "👤 作者：${mention}"
+    other_packs: "🎨 <a href=\"${authorLink}\">作者</a>の他のパック：${packs}"
+  boost:
+    sure: |
+      <a href="${link}">${title}</a> をブーストしますか？
+      • 名前に ${titleSuffix} が付かず、最大${titleMaxBoost}文字
+      • 動画は最大35秒
+      • あなたのファイルを優先
+
+      <b>価格：</b>1クレジット
+      <b>残高：</b>${balance}
+    btn:
+      yes: '⚡ Boost'
+      no: キャンセル
+      buy: "⚡ Boostを購入"
+    success: "⚡ <a href=\"${link}\">${title}</a> のBoostが有効になりました"
+    error:
+      not_enough_credits: "クレジットが足りません。"
+      no_credits: "Boostするクレジットが足りません。"
+  catalog:
+    publish:
+      publish_new: "<b>カタログに載せるパックのステッカーを送ってください。</b>"
+      owner_proof: "このパックはここで作られたものではありません。自分のものだと示すには、@Stickers に <code>/packstats</code> を送ってパックを選び、返信を転送してください。"
+      banned: "カタログへの公開はできません。質問は @InfinityXbots まで"
+      keep_description: "このままにする"
+      select_language: "<b>このパックはどの言語向けですか？</b> 複数選べます。"
+      button_all_languages: すべての言語
+      intro: |
+        <b><a href="${link}">${title}</a> を1行で説明して、タグを付けてください</b>。見つけてもらいやすくなります。
+        例：毎日のネコ #cat #meme
+        個人的な写真やルール違反はやめてください。
+      edit_description: |
+        <b><a href="${link}">${title}</a> の新しい説明は？</b>
+        現在：<i>${description}</i>
+      review: "カタログではこのように表示されます："
+      btn_publish: "公開"
+      btn_save: "変更を保存"
+      btn_languages: "🌐 言語"
+      btn_description: "✏️ 説明"
+      btn_done: "完了"
+      done: "✅ ${title} をカタログに公開しました"
+      saved: "✅ 保存しました"
+      btn_stickers_bot: "💬 @Stickers を開く"
+      owner_proof_not_forward: "@Stickers からの新しい返信ではありません。@Stickers に <code>/packstats</code> を送り、パックを選んで15分以内にその返信を転送してください。"
+      owner_proof_other_pack: "別のパックについての返信です。@Stickers に <code>/packstats</code> を送り、<b>${name}</b> を選んで返信を転送してください。"
+    unpublish:
+      returned: "パックをカタログに戻しました"
+  delete_pack:
+    enter: "⚠️ <a href=\"${link}\">${title}</a> を完全に削除しますか？"
+    confirm: はい、削除します
+    success: |
+      🗑 パックを削除しました
+  frame:
+    select_type: "<a href=\"${example}\">&#8203;</a><b>ステッカーの形を選んでください</b>"
+    types:
+      lite: "少し丸め"
+      medium: "丸め"
+      rounded: "強い丸め"
+      square: "四角"
+      circle: "円"
+    selected: |
+      <b>選んだステッカーの形：</b>${type}
+  photoClear:
+    enter: "✂️ 写真を送ると背景を消します。"
+    error_timeout: "時間内に処理できませんでした。もう一度お試しください。"
+    error_queue_disabled: |
+      今は使えません。少しあとでもう一度お試しください。
+    not_image: '写真、または画像ファイル（PNG、JPEG、WebP）を送ってください。'
+    retry: "↻ 別の案"
+    again: "↻ もう一度試す"
+  videoRound:
+    enter: "⭕ 動画を送ると丸いビデオメッセージにします。"
+    not_video: |
+      動画、GIF、動画ステッカー、アニメーション画像のどれかを送ってください。
+    error: |
+      この動画では丸いビデオを作れませんでした。別の動画をお試しください。
+    forbidden: "丸いビデオメッセージを送れません。Telegramのプライバシー設定でボイスメッセージを許可してください。"
+    processing: "⏳ 順番待ち：${position}番目"
+    making: "⏳ 丸いビデオメッセージを作成中…"
+  leave: "写真や動画、GIFを送ってください。ステッカーにします。"
+  btn:
+    cancel: '← キャンセル'
+    done: "完了"
+    back: "‹ 戻る"
+  unexpected: '今は別の入力を待っています。上の手順を進めるか、キャンセルを押してください。'
+  expired: "⌛ ${command} モードが終了しました。${command} を送ってもう一度どうぞ。"
+  reset: "🔄 ボットが更新されてこの手順がリセットされました。もう一度：${command}"
+  offer_delete: "このステッカーを削除しますか？"
+  offer_delete_btn: "🗑 パックから外す"
+  offer_clear: "この写真の背景を消しますか？"
+  offer_clear_btn: "✂️ 背景を消す"
+  offer_round: "この動画から丸いビデオメッセージを作りますか？"
+  offer_round_btn: "⭕ 丸いビデオを作る"
+  stale: "このボタンはもう使えません"
+error:
+  telegram_reasons:
+    telegram_unavailable: "いまTelegramが不安定でファイルを追加できませんでした。1分後にもう一度お試しください。"
+    file_unavailable: "Telegramからこのファイルを受け取れませんでした。もう一度送るか、別のファイルを試してください。"
+    pack_full: "パックがいっぱいです。いくつか削除するか、新しいパックを作ってください。"
+    not_pack_owner: |
+      他の人のパックなので編集できません。
+    pack_name_invalid: |
+      このリンクは使えません。半角英数字と _ だけです。
+    invalid_emoji: |
+      この絵文字はTelegramで使えません。ふつうの絵文字を送ってください。
+    cannot_reach_user: |
+      この人にメッセージを送れません。ボットがブロックされているか、チャットが使えない状態です。
+    owner_unreachable: "所有者がボットを開いて「開始」を押すまで、Telegram はこのパックの変更を許可しません。"
+  file_too_big: "ファイルが大きすぎます。20 MBまでです。"
+  download: |
+    ファイルをダウンロードできませんでした。もう一度お試しください。
+  banned: "🚫 アクセスが制限されています。質問は @InfinityXbots まで"
+  unknown: |
+    うまくいきませんでした。もう一度お試しください。
+    直らない場合は @InfinityXbots までどうぞ。
+  rate_limit: "⏳ 数秒後にもう一度お試しください。"
+  rate_limit_seconds: "⏳ ${seconds}秒後にもう一度お試しください。"
