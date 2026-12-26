@@ -1,12 +1,18 @@
+node_modules
+npm-debug.log
+
+# Secrets and per-host state — .env reaches the container via env_file.
+.env
+.mtproto-session
+session
+tgsnake
+scripts/.prune-stickers-*-state.json
+
+# Not needed at runtime.
 .git
 .github
-.venv
-venv
-__pycache__
-.pytest_cache
-*.py[cod]
-.env
-data
-logs
-*.sqlite3
-*.db
+.claude
+.superpowers
+.playwright-mcp
+.wrangler
+docs

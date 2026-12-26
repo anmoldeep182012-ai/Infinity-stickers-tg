@@ -1,0 +1,1064 @@
+[
+  {
+    "id": "commands-menu",
+    "group": "Команди й налаштування",
+    "title": "Меню команд «/»",
+    "summary": "Що людина бачить, натиснувши кнопку меню або «/»",
+    "source": [
+      "bot/locale-sync.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "note": "Приватний чат (setMyCommands, scope all_private_chats), описи з cmd.start.commands.*:\n/packs — 📁 Мої паки → packs-list\n/new — ➕ Новий пак → pack-new-stickers\n/delete — 🗑 Видалити стікер → sticker-delete\n/catalog — 🗂 Каталог → catalog-search\n/clear — ✂️ Видалити фон → photo-clear\n/round — ⭕ Кругле відео → video-round\n/original — 🔎 Про стікер → pack-about\n/donate — ⚡ Буст → donate\n/lang — 🌐 Мова → language\n/group — 👥 Додати в групу → start-add-to-group\n/help — ❓ Допомога → help"
+      },
+      {
+        "note": "Групи (scope all_group_chats):\n/ss — ➕ Додати в пак групи\n/packs — 📁 Мої паки"
+      },
+      {
+        "note": "Поза меню, але працюють: /start (меню, start-returning), /publish, /boost, /about (те саме, що /original), /frame, /emoji, /mosaic, /copy, /restore, /public, /report, /paysupport, /privacy, /cancel. /delete зайняв місце /start у меню: видалити стікер інакше не було як знайти."
+      }
+    ]
+  },
+  {
+    "id": "language",
+    "group": "Команди й налаштування",
+    "title": "/lang — вибір мови",
+    "summary": "17 мов кнопками у 2 колонки, поточна з ✓; вибір редагує те саме повідомлення",
+    "source": [
+      "handlers/language.js",
+      "bot/commands.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "/lang"
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "cmd.lang.choose"
+          },
+          "keyboard": [
+            [
+              {
+                "raw": "🇸🇦 العربية",
+                "cb": "set_language:ar"
+              },
+              {
+                "raw": "🇦🇿 Azərbaycanca",
+                "cb": "set_language:az"
+              }
+            ],
+            [
+              {
+                "raw": "🇧🇾 Беларуская",
+                "cb": "set_language:be"
+              },
+              {
+                "raw": "🇩🇪 Deutsch",
+                "cb": "set_language:de"
+              }
+            ],
+            [
+              {
+                "raw": "✓ 🇺🇸 English",
+                "cb": "set_language:en"
+              },
+              {
+                "raw": "🇪🇸 Español",
+                "cb": "set_language:es"
+              }
+            ],
+            [
+              {
+                "raw": "🇫🇷 Français",
+                "cb": "set_language:fr"
+              },
+              {
+                "raw": "🇦🇲 Հայերեն",
+                "cb": "set_language:hy"
+              }
+            ],
+            [
+              {
+                "raw": "🇮🇩 Bahasa Indonesia",
+                "cb": "set_language:id"
+              },
+              {
+                "raw": "🇯🇵 日本語",
+                "cb": "set_language:ja"
+              }
+            ],
+            [
+              {
+                "raw": "🇰🇿 Қазақша",
+                "cb": "set_language:kk"
+              },
+              {
+                "raw": "🇧🇷 Português",
+                "cb": "set_language:pt"
+              }
+            ],
+            [
+              {
+                "raw": "🇷🇺 Русский",
+                "cb": "set_language:ru"
+              },
+              {
+                "raw": "🇹🇷 Türkçe",
+                "cb": "set_language:tr"
+              }
+            ],
+            [
+              {
+                "raw": "🇺🇦 Українська",
+                "cb": "set_language:uk"
+              },
+              {
+                "raw": "🇺🇿 Oʻzbekcha",
+                "cb": "set_language:uz"
+              }
+            ],
+            [
+              {
+                "raw": "🇨🇳 简体中文",
+                "cb": "set_language:zh"
+              }
+            ]
+          ],
+          "source": "handlers/language.js:42",
+          "condition": "мова зараз англійська"
+        }
+      },
+      {
+        "note": "Назви мов — language_name з кожної локалі, порядок за кодом файлу; поточна мова позначена «✓ ». Текст — один рядок без посилання на переклад. У групі /lang ігнорується."
+      },
+      {
+        "tap": {
+          "raw": "🇺🇦 Українська"
+        }
+      },
+      {
+        "bot": {
+          "toast": {
+            "raw": "🇺🇦 Українська"
+          },
+          "source": "handlers/language.js:25"
+        }
+      },
+      {
+        "bot": {
+          "edit": true,
+          "text": {
+            "t": "cmd.lang.choose"
+          },
+          "keyboard": [
+            [
+              {
+                "raw": "🇸🇦 العربية",
+                "cb": "set_language:ar"
+              },
+              {
+                "raw": "🇦🇿 Azərbaycanca",
+                "cb": "set_language:az"
+              }
+            ],
+            [
+              {
+                "raw": "🇧🇾 Беларуская",
+                "cb": "set_language:be"
+              },
+              {
+                "raw": "🇩🇪 Deutsch",
+                "cb": "set_language:de"
+              }
+            ],
+            [
+              {
+                "raw": "🇺🇸 English",
+                "cb": "set_language:en"
+              },
+              {
+                "raw": "🇪🇸 Español",
+                "cb": "set_language:es"
+              }
+            ],
+            [
+              {
+                "raw": "🇫🇷 Français",
+                "cb": "set_language:fr"
+              },
+              {
+                "raw": "🇦🇲 Հայերեն",
+                "cb": "set_language:hy"
+              }
+            ],
+            [
+              {
+                "raw": "🇮🇩 Bahasa Indonesia",
+                "cb": "set_language:id"
+              },
+              {
+                "raw": "🇯🇵 日本語",
+                "cb": "set_language:ja"
+              }
+            ],
+            [
+              {
+                "raw": "🇰🇿 Қазақша",
+                "cb": "set_language:kk"
+              },
+              {
+                "raw": "🇧🇷 Português",
+                "cb": "set_language:pt"
+              }
+            ],
+            [
+              {
+                "raw": "🇷🇺 Русский",
+                "cb": "set_language:ru"
+              },
+              {
+                "raw": "🇹🇷 Türkçe",
+                "cb": "set_language:tr"
+              }
+            ],
+            [
+              {
+                "raw": "✓ 🇺🇦 Українська",
+                "cb": "set_language:uk"
+              },
+              {
+                "raw": "🇺🇿 Oʻzbekcha",
+                "cb": "set_language:uz"
+              }
+            ],
+            [
+              {
+                "raw": "🇨🇳 简体中文",
+                "cb": "set_language:zh"
+              }
+            ]
+          ],
+          "source": "handlers/language.js:42"
+        }
+      },
+      {
+        "note": "Те саме повідомлення переписується новою мовою, ✓ переїжджає на вибрану; нового вітання бот не надсилає. Меню команд «/» змінює мову окремо — за мовою клієнта Telegram, а не за цим вибором."
+      }
+    ]
+  },
+  {
+    "id": "help",
+    "group": "Команди й налаштування",
+    "title": "/help — допомога",
+    "summary": "Три кроки, кнопки до паків і посилання на гайд на сайті",
+    "source": [
+      "handlers/help.js",
+      "bot/commands.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "/help"
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "cmd.guide.web"
+          },
+          "keyboard": [
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:null",
+                "go": "packs-list"
+              },
+              {
+                "t": "cmd.start.btn.new",
+                "cb": "new_pack:null",
+                "go": "pack-new-stickers"
+              }
+            ],
+            [
+              {
+                "t": "cmd.guide.btn.open",
+                "url": "https://fstik.app/guides"
+              }
+            ]
+          ],
+          "source": "handlers/help.js:14",
+          "banner": "help"
+        }
+      },
+      {
+        "note": "/help тепер є в меню «/» (❓ Допомога). У локалях лишились тексти розділів довідки (cmd.guide.menu/create/manage/catalog/boost/problems) та їхні кнопки — код їх більше не показує. Текст веде до паків — тож під ним «📁 Мої паки» і «➕ Новий пак» (перший пак одним тапом)."
+      }
+    ]
+  },
+  {
+    "id": "donate",
+    "group": "Підтримка й буст",
+    "title": "/donate — купівля кредитів",
+    "summary": "Баланс, що дає буст, і 5 пакетів кредитів за Stars; знижка рахується з ціни за кредит",
+    "source": [
+      "scenes/donate.js",
+      "handlers/donate.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "/donate"
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "donate.menu",
+            "vars": {
+              "titleSuffix": " :: @fStikBot",
+              "titleMax": 30,
+              "titleMaxBoost": 64,
+              "balance": 0
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "raw": "⚡ 1 — 15 ⭐",
+                "cb": "donate:buy:1",
+                "go": "boost-buy"
+              }
+            ],
+            [
+              {
+                "raw": "⚡ 3 — 36 ⭐ (-20%)",
+                "cb": "donate:buy:3",
+                "go": "boost-buy"
+              }
+            ],
+            [
+              {
+                "raw": "⚡ 5 — 60 ⭐ (-20%)",
+                "cb": "donate:buy:5",
+                "go": "boost-buy"
+              }
+            ],
+            [
+              {
+                "raw": "⚡ 10 — 105 ⭐ (-30%)",
+                "cb": "donate:buy:10",
+                "go": "boost-buy"
+              }
+            ],
+            [
+              {
+                "raw": "⚡ 25 — 225 ⭐ (-40%)",
+                "cb": "donate:buy:25",
+                "go": "boost-buy"
+              }
+            ]
+          ],
+          "source": "scenes/donate.js:90"
+        }
+      },
+      {
+        "note": "Ціни залежать від регіону: тут — uk (×0.6). Для en/de/fr/ja ×1.3: 33, 78, 130, 228, 488 ⭐; для інших ×1.0. Регіон фіксується при першому показі цін (мова Telegram, інакше мова бота) і зберігається в користувача — /lang його вже не змінює. Знижка рахується з ціни за кредит, тож 3 і 5 кредитів обидва «-20%». Те саме відповідають /boost, /start donate і /start boost. З /donate кнопки «Назад» немає; з екрана бусту паку — є (boost-buy)."
+      },
+      {
+        "note": "Далі — рахунок і оплата, як у boost-buy. Квитанція після покупки з /donate (без паку):"
+      },
+      {
+        "bot": {
+          "condition": "вибраний пак — свій, видимий, без бусту",
+          "text": {
+            "t": "donate.update",
+            "vars": {
+              "amount": 5,
+              "balance": 5
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "donate.btn_boost_pack",
+                "vars": {
+                  "title": "Котики Ліни"
+                },
+                "cb": "boost:yes:65f1c0ffee0000000000a1b2",
+                "style": "primary"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "handlers/donate.js:226"
+        }
+      },
+      {
+        "bot": {
+          "condition": "пак не вибрано, він чужий, прихований або вже з бустом",
+          "text": {
+            "t": "donate.update",
+            "vars": {
+              "amount": 5,
+              "balance": 5
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "handlers/donate.js:226"
+        }
+      },
+      {
+        "note": "Щойно куплений кредит — за один тап: буст вибраного паку або «📁 Мої паки», щоб вибрати інший (його меню → «⚡ Буст»). Кредит списується лише натиском. Якщо оплату почали зі зміни типу копії — над усім ще «▶️ Далі копіювати» (pack-copy-resume)."
+      }
+    ]
+  },
+  {
+    "id": "boost-buy",
+    "group": "Підтримка й буст",
+    "title": "Купівля кредитів для бусту → буст одним натиском",
+    "summary": "З екрана бусту → пакети → рахунок у Stars → квитанція з кнопкою бусту для цього паку",
+    "source": [
+      "handlers/pack-boost.js",
+      "scenes/donate.js",
+      "handlers/donate.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "note": "На екрані бусту паку, коли кредитів немає (pack-boost)"
+      },
+      {
+        "tap": {
+          "t": "scenes.boost.btn.buy"
+        }
+      },
+      {
+        "bot": {
+          "edit": true,
+          "text": {
+            "t": "donate.menu",
+            "vars": {
+              "titleSuffix": " :: @fStikBot",
+              "titleMax": 30,
+              "titleMaxBoost": 64,
+              "balance": 0
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "raw": "⚡ 1 — 15 ⭐",
+                "cb": "donate:buy:1:65f1c0ffee0000000000a1b2"
+              }
+            ],
+            [
+              {
+                "raw": "⚡ 3 — 36 ⭐ (-20%)",
+                "cb": "donate:buy:3:65f1c0ffee0000000000a1b2"
+              }
+            ],
+            [
+              {
+                "raw": "⚡ 5 — 60 ⭐ (-20%)",
+                "cb": "donate:buy:5:65f1c0ffee0000000000a1b2"
+              }
+            ],
+            [
+              {
+                "raw": "⚡ 10 — 105 ⭐ (-30%)",
+                "cb": "donate:buy:10:65f1c0ffee0000000000a1b2"
+              }
+            ],
+            [
+              {
+                "raw": "⚡ 25 — 225 ⭐ (-40%)",
+                "cb": "donate:buy:25:65f1c0ffee0000000000a1b2"
+              }
+            ],
+            [
+              {
+                "t": "donate.btn_back",
+                "cb": "pack_menu:65f1c0ffee0000000000a1b2"
+              }
+            ]
+          ],
+          "source": "scenes/donate.js:90"
+        }
+      },
+      {
+        "note": "Екран бусту замінюється вибором кредитів; кожен пакет несе id паку (donate:buy:<N>:<pack>), тож пак записується в сам Payment, а не лише в сесію. «‹ Назад» повертає меню паку. /donate без паку відкриває той самий екран без «Назад» і без пропозиції бусту."
+      },
+      {
+        "tap": {
+          "raw": "⚡ 5 — 60 ⭐ (-20%)"
+        }
+      },
+      {
+        "bot": {
+          "media": {
+            "invoice": "Рахунок Telegram Stars, 60 ⭐"
+          },
+          "text": [
+            "<b>",
+            {
+              "t": "donate.invoice_title",
+              "vars": {
+                "amount": 5
+              }
+            },
+            "</b>\n",
+            {
+              "t": "donate.description",
+              "vars": {
+                "amount": 5
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "raw": "Сплатити ⭐️60",
+                "pay": true
+              }
+            ]
+          ],
+          "source": "handlers/donate.js:72"
+        }
+      },
+      {
+        "note": "Рахунок — окреме нове повідомлення (sendInvoice); кнопку оплати малює Telegram. Натискання пакета одразу відповідає на callback (кнопка не «крутиться»); повторний тап на той самий пакет протягом 5 с другого рахунку не надсилає."
+      },
+      {
+        "tap": {
+          "raw": "Сплатити ⭐️60"
+        }
+      },
+      {
+        "note": "Telegram показує форму оплати Stars; бот підтверджує pre_checkout. Після оплати в чаті з'являється службове повідомлення про платіж."
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "donate.update",
+            "vars": {
+              "amount": 5,
+              "balance": 5
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "donate.btn_boost_pack",
+                "vars": {
+                  "title": "Котики Ліни"
+                },
+                "cb": "boost:yes:65f1c0ffee0000000000a1b2",
+                "style": "primary"
+              }
+            ]
+          ],
+          "source": "handlers/donate.js:183"
+        }
+      },
+      {
+        "tap": {
+          "t": "donate.btn_boost_pack",
+          "vars": {
+            "title": "Котики Ліни"
+          }
+        }
+      },
+      {
+        "bot": {
+          "edit": true,
+          "text": [
+            {
+              "t": "scenes.boost.success",
+              "vars": {
+                "title": "Котики Ліни",
+                "link": "t.me/addstickers/kotyky_by_fStikBot"
+              }
+            },
+            "\n\n",
+            {
+              "t": "callback.pack.set_pack",
+              "vars": {
+                "title": "Котики Ліни",
+                "link": "t.me/addstickers/kotyky_by_fStikBot"
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.open_studio",
+                "webapp": "https://studio.fstik.app/pack/kotyky_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.boost_on",
+                "cb": "pack_boosted:65f1c0ffee0000000000a1b2"
+              },
+              {
+                "t": "callback.pack.btn.rename",
+                "cb": "rename_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-rename"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.catalog",
+                "cb": "catalog:publish:65f1c0ffee0000000000a1b2",
+                "go": "catalog-publish"
+              },
+              {
+                "t": "callback.pack.btn.coedit",
+                "cb": "coedit:65f1c0ffee0000000000a1b2",
+                "go": "coedit-invite"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.frame",
+                "cb": "set_frame:65f1c0ffee0000000000a1b2",
+                "go": "pack-frame"
+              },
+              {
+                "t": "callback.pack.btn.emoji",
+                "vars": {
+                  "emoji": "🌟"
+                },
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2",
+                "go": "pack-emoji"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.hide",
+                "cb": "hide_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-hide"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:list:regular:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "handlers/pack-boost.js:96"
+        }
+      },
+      {
+        "note": "Кредит списується лише цим натиском, не самою оплатою. Квитанція перетворюється на меню паку з «⚡ Буст ✓». Кнопки бусту немає, якщо пак тим часом видалено, приховано чи вже бустнуто; покупка з /donate (без паку) пропонує буст вибраного паку і «📁 Мої паки» (donate)."
+      }
+    ]
+  },
+  {
+    "id": "donate-errors",
+    "group": "Підтримка й буст",
+    "title": "Оплата — помилки",
+    "summary": "Повторна оплата старого рахунку, збій зарахування",
+    "source": [
+      "handlers/donate.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "(натискає «Сплатити» на вже оплаченому рахунку)"
+      },
+      {
+        "bot": {
+          "condition": "у формі оплати Telegram (answerPreCheckoutQuery false)",
+          "toast": {
+            "t": "donate.error.already_donated",
+            "alert": true
+          },
+          "source": "handlers/donate.js:44"
+        }
+      },
+      {
+        "note": "Цей текст Telegram показує у формі оплати, Stars не списуються."
+      },
+      {
+        "bot": {
+          "condition": "сума чи валюта не збігаються з рахунком (у формі оплати)",
+          "toast": {
+            "t": "donate.error.not_charged",
+            "alert": true
+          },
+          "source": "handlers/donate.js:49"
+        }
+      },
+      {
+        "bot": {
+          "condition": "Stars списано, але зарахувати не вдалося (збій транзакції чи невідповідність)",
+          "text": {
+            "t": "donate.error.charged"
+          },
+          "source": "handlers/donate.js:125"
+        }
+      },
+      {
+        "bot": {
+          "condition": "дубль оновлення про оплату",
+          "text": {
+            "t": "donate.error.already_donated"
+          },
+          "source": "handlers/donate.js:129"
+        }
+      }
+    ]
+  },
+  {
+    "id": "news-channel",
+    "group": "Команди й налаштування",
+    "title": "Запрошення в канал новин",
+    "summary": "Лише для російськомовних: раз на тиждень після звичайної відповіді",
+    "source": [
+      "handlers/news-channel.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "note": "Показується, якщо мова бота і мова клієнта — ru, акаунту в боті ≥ 14 днів, з минулого запрошення минув тиждень і людина не в каналі. Тексти нижче — українські відповідники тих самих ключів."
+      },
+      {
+        "user": {
+          "photo": "фото кота"
+        }
+      },
+      {
+        "note": "Спершу бот звично обробляє повідомлення (додає стікер тощо), потім окремим повідомленням:"
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "news.join",
+            "vars": {
+              "link": "https://t.me/+AbCdEfGhIjKl"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "news.join_btn",
+                "url": "https://t.me/+AbCdEfGhIjKl"
+              }
+            ],
+            [
+              {
+                "t": "news.continue",
+                "cb": "news:close"
+              }
+            ]
+          ],
+          "temp": "коли людина натисне «Продовжити»",
+          "source": "handlers/news-channel.js:37"
+        }
+      },
+      {
+        "tap": {
+          "t": "news.continue"
+        }
+      }
+    ]
+  },
+  {
+    "id": "group-settings",
+    "group": "Команди й налаштування",
+    "title": "Права в груповому паку",
+    "summary": "Пак групи з кнопками «Відкрити пак» і «Вибрати пак», під ними два перемикачі: хто додає і хто видаляє",
+    "source": [
+      "handlers/group-settings.js",
+      "handlers/pack-select-group.js"
+    ],
+    "chat": "group",
+    "steps": [
+      {
+        "note": "Після вибору паку для групи (pack-select-group) під повідомленням «Відкрити пак», «Вибрати пак» і два перемикачі прав. Те саме показує /group_settings — тепер із назвою паку групи."
+      },
+      {
+        "user": "/group_settings"
+      },
+      {
+        "bot": {
+          "condition": "надіслав адміністратор групи з паком",
+          "text": [
+            {
+              "t": "callback.group_settings.pack",
+              "vars": {
+                "link": "t.me/addstickers/druzi_kava_by_fStikBot",
+                "title": "Друзі й кава"
+              }
+            },
+            "\n\n",
+            {
+              "t": "callback.group_settings.title"
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/druzi_kava_by_fStikBot"
+              },
+              {
+                "t": "cmd.packs.select_group_pack",
+                "switch_inline_current": "select_group_pack",
+                "go": "inline-select-group-pack"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.select_group.access_rights.add",
+                "vars": {
+                  "who": {
+                    "t": "callback.pack.select_group.access_rights.rights.all"
+                  }
+                },
+                "cb": "group_rights:add"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.select_group.access_rights.delete",
+                "vars": {
+                  "who": {
+                    "t": "callback.pack.select_group.access_rights.rights.admins"
+                  }
+                },
+                "cb": "group_rights:delete"
+              }
+            ]
+          ],
+          "source": "handlers/group-settings.js:61"
+        }
+      },
+      {
+        "tap": {
+          "t": "callback.pack.select_group.access_rights.add",
+          "vars": {
+            "who": {
+              "t": "callback.pack.select_group.access_rights.rights.all"
+            }
+          }
+        }
+      },
+      {
+        "bot": {
+          "edit": true,
+          "text": [
+            {
+              "t": "callback.group_settings.pack",
+              "vars": {
+                "link": "t.me/addstickers/druzi_kava_by_fStikBot",
+                "title": "Друзі й кава"
+              }
+            },
+            "\n\n",
+            {
+              "t": "callback.group_settings.title"
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/druzi_kava_by_fStikBot"
+              },
+              {
+                "t": "cmd.packs.select_group_pack",
+                "switch_inline_current": "select_group_pack",
+                "go": "inline-select-group-pack"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.select_group.access_rights.add",
+                "vars": {
+                  "who": {
+                    "t": "callback.pack.select_group.access_rights.rights.admins"
+                  }
+                },
+                "cb": "group_rights:add"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.select_group.access_rights.delete",
+                "vars": {
+                  "who": {
+                    "t": "callback.pack.select_group.access_rights.rights.admins"
+                  }
+                },
+                "cb": "group_rights:delete"
+              }
+            ]
+          ],
+          "source": "handlers/group-settings.js:45"
+        }
+      },
+      {
+        "note": "Натиск перемикає «усі» ↔ «лише адміни» і переписує лише кнопки (ряд паку лишається); окремої відповіді немає. Старе «/group_settings add all» досі працює і теж відповідає цими кнопками."
+      },
+      {
+        "bot": {
+          "condition": "натиснув не адміністратор",
+          "toast": {
+            "t": "callback.group_settings.admin_only"
+          },
+          "source": "handlers/group-settings.js:36"
+        }
+      },
+      {
+        "bot": {
+          "condition": "у групи ще немає паку (або його видалено)",
+          "text": [
+            {
+              "t": "callback.group_settings.no_pack"
+            },
+            "\n\n",
+            {
+              "t": "callback.group_settings.title"
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "cmd.packs.select_group_pack",
+                "switch_inline_current": "select_group_pack",
+                "go": "inline-select-group-pack"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.select_group.access_rights.add",
+                "vars": {
+                  "who": {
+                    "t": "callback.pack.select_group.access_rights.rights.all"
+                  }
+                },
+                "cb": "group_rights:add"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.select_group.access_rights.delete",
+                "vars": {
+                  "who": {
+                    "t": "callback.pack.select_group.access_rights.rights.all"
+                  }
+                },
+                "cb": "group_rights:delete"
+              }
+            ]
+          ],
+          "source": "handlers/group-settings.js:94"
+        }
+      },
+      {
+        "note": "/group_settings від не-адміна — бот мовчить."
+      }
+    ]
+  },
+  {
+    "id": "info-commands",
+    "group": "Команди й налаштування",
+    "title": "Довідкові команди",
+    "summary": "/report, /paysupport, /privacy — одна відповідь без кнопок",
+    "source": [
+      "bot/commands.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "note": "/copy і /restore тепер чекають на пак (посилання чи стікер) з кнопкою «Скасувати» — див. pack-copy і pack-restore."
+      },
+      {
+        "user": "/report"
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "cmd.report"
+          },
+          "source": "bot/commands.js:139"
+        }
+      },
+      {
+        "user": "/paysupport"
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "cmd.paysupport"
+          },
+          "source": "bot/commands.js:131"
+        }
+      },
+      {
+        "user": "/privacy"
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "cmd.privacy"
+          },
+          "source": "bot/commands.js:132"
+        }
+      },
+      {
+        "note": "/privacy — короткий текст мовою людини, без превʼю посилання; повна політика — на telegra.ph."
+      }
+    ]
+  },
+  {
+    "id": "user-banned",
+    "group": "Різне",
+    "title": "Заблокований користувач",
+    "summary": "Що бачить людина, якій адміністратор закрив доступ",
+    "source": [
+      "bot/middleware.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "/start"
+      },
+      {
+        "bot": {
+          "condition": "акаунт заблоковано (userInfo.banned)",
+          "text": {
+            "t": "error.banned"
+          },
+          "source": "bot/middleware.js:125"
+        }
+      },
+      {
+        "note": "Ця відповідь приходить на будь-яке повідомлення чи натискання кнопки (і в групах); натискання при цьому не підтверджується — кнопка «крутиться». Інлайн-запит отримує порожній список без пояснення. Головного адміністратора блок не стосується."
+      }
+    ]
+  }
+]

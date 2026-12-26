@@ -1,0 +1,48 @@
+{
+  "name": "fstikbot",
+  "version": "1.27.2",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "for t in scripts/test-*.js; do node \"$t\" || exit 1; done",
+    "lint": "node_modules/.bin/eslint --ext js .",
+    "lint:fix": "node_modules/.bin/eslint --fix --ext js .",
+    "banners:build": "node banners/build.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LyoSU/fStikBot.git"
+  },
+  "author": "LyoSU",
+  "license": "SEE LICENSE IN LICENSE",
+  "bugs": {
+    "url": "https://github.com/LyoSU/fStikBot/issues"
+  },
+  "homepage": "https://github.com/LyoSU/fStikBot#readme",
+  "dependencies": {
+    "@pm2/io": "^6.1.0",
+    "bull": "^4.7.0",
+    "dotenv": "^16.4.7",
+    "emoji-regex": "^10.2.1",
+    "error-stack-parser": "^2.0.6",
+    "limax": "^4.1.0",
+    "moment": "^2.31.0",
+    "mongoose": "^9.13.6",
+    "sharp": "^0.35.5",
+    "stegcloak": "^0.0.1",
+    "sticker-pack-names": "^1.0.0",
+    "telegraf": "^3.40.0",
+    "telegraf-i18n": "^6.5.0",
+    "telegraf-ratelimit": "^2.0.0",
+    "telegram": "^2.15.15"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "eslint-config-standard": "^17.1.0",
+    "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-n": "^16.6.2",
+    "eslint-plugin-promise": "^6.1.1",
+    "puppeteer": "^24.41.0"
+  }
+}

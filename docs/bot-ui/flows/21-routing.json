@@ -1,0 +1,829 @@
+[
+  {
+    "id": "route-auto",
+    "group": "Куди йде файл",
+    "title": "Пак не вибрано, але він у людини один",
+    "summary": "Бот не питає: вибирає єдиний пак і додає туди",
+    "source": [
+      "handlers/sticker.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "note": "Буває після видалення паку, втрати доступу до спільного чи коли людина ще нічого не вибирала."
+      },
+      {
+        "user": {
+          "photo": "фото кота"
+        }
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.ok",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.sticker.btn.delete",
+                "cb": "delete_sticker:AgADxk8AAkQ2yEs",
+                "go": "sticker-delete-button"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:251"
+        }
+      },
+      {
+        "note": "Пак стає вибраним — наступні файли йдуть туди ж. Окремого повідомлення «вибрано» немає: рядок «Додано до …» і є відповідь."
+      }
+    ]
+  },
+  {
+    "id": "route-ask",
+    "group": "Куди йде файл",
+    "title": "Пак не вибрано, паків кілька",
+    "summary": "Одне питання «Куди додати?» з трьома останніми паками, «Інші паки» і новий пак одним тапом; відповідь запамʼятовується",
+    "source": [
+      "handlers/sticker.js",
+      "bot/commands.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": {
+          "photo": "фото кота"
+        }
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.where.text"
+          },
+          "keyboard": [
+            [
+              {
+                "raw": "Котики Ліни",
+                "cb": "add_to:…"
+              }
+            ],
+            [
+              {
+                "raw": "Мемчики",
+                "cb": "add_to:…"
+              }
+            ],
+            [
+              {
+                "raw": "✨ Емодзі Ліни",
+                "cb": "add_to:…"
+              }
+            ],
+            [
+              {
+                "t": "sticker.add.where.btn_more",
+                "cb": "add_to:more"
+              },
+              {
+                "t": "cmd.start.btn.new",
+                "cb": "quick_pack:regular"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:700"
+        }
+      },
+      {
+        "note": "Найсвіжіші паки першими (три). Для кастомного емодзі першими йдуть паки емодзі (✨). «Інші паки» є, коли паків більше трьох; інакше на тому ж місці «📁 Мої паки». Файл бот тримає до 10 хв, як і до створення паку."
+      },
+      {
+        "tap": {
+          "raw": "Котики Ліни"
+        }
+      },
+      {
+        "note": "Питання зникає; вибраний пак стає поточним — наступне фото піде туди без питань."
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.ok",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.sticker.btn.delete",
+                "cb": "delete_sticker:AgADxk8AAkQ2yEs",
+                "go": "sticker-delete-button"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:307"
+        }
+      },
+      {
+        "note": "Інакше — «Інші паки»:"
+      },
+      {
+        "tap": {
+          "t": "sticker.add.where.btn_more"
+        }
+      },
+      {
+        "bot": {
+          "edit": true,
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.where.text"
+          },
+          "keyboard": [
+            [
+              {
+                "raw": "Котики Ліни",
+                "cb": "add_to:…"
+              }
+            ],
+            [
+              {
+                "raw": "Мемчики",
+                "cb": "add_to:…"
+              }
+            ],
+            [
+              {
+                "raw": "✨ Емодзі Ліни",
+                "cb": "add_to:…"
+              }
+            ],
+            [
+              {
+                "raw": "Старі мемчики",
+                "cb": "add_to:…"
+              }
+            ],
+            [
+              {
+                "raw": "Жабки",
+                "cb": "add_to:…"
+              }
+            ],
+            [
+              {
+                "raw": "Котики Ліни 2 · kotyky_2",
+                "cb": "add_to:…"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:null",
+                "go": "packs-list"
+              },
+              {
+                "t": "cmd.start.btn.new",
+                "cb": "quick_pack:regular"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:718"
+        }
+      },
+      {
+        "note": "Те саме питання на місці, міняються лише кнопки: до 10 останніх своїх паків (без прихованих та інлайн). Однакові назви розрізняє адреса паку. Замість «Інші паки» тепер «📁 Мої паки» — повний список (спільні, інлайн, старі); вибір паку там теж додає файли, що чекають."
+      },
+      {
+        "note": "Або «➕ Новий пак» — пак створюється одним тапом, без майстра:"
+      },
+      {
+        "tap": {
+          "t": "cmd.start.btn.new"
+        }
+      },
+      {
+        "bot": {
+          "text": {
+            "raw": "⏳"
+          },
+          "remove_keyboard": true,
+          "temp": "коли заглушку завантажено",
+          "source": "scenes/pack-new.js:126"
+        }
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.ok",
+            "vars": {
+              "title": "Ліна — стікери 2",
+              "link": "t.me/addstickers/lina_stikery_2_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/lina_stikery_2_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.manage",
+                "cb": "pack_menu:65f1c0ffee0000000000b2c3",
+                "go": "pack-menu-owner"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:307"
+        }
+      },
+      {
+        "note": "Кнопки питання зникають; пак отримує назву з імені («Ліна — стікери», зайнята — «… 2»), тип — за файлом (кастомний емодзі → пак емодзі). Одна відповідь «Додано» з кнопками картки нового паку. Свою назву й адресу дає /new."
+      }
+    ]
+  },
+  {
+    "id": "route-pack-gone",
+    "group": "Куди йде файл",
+    "title": "Вибраний пак видалили в Telegram",
+    "summary": "Пак прибирається зі списку й вибору; файл іде в інший пак",
+    "source": [
+      "handlers/sticker.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "note": "Пак видалили через @Stickers. Бот дізнається про це при першому ж файлі (STICKERSET_INVALID)."
+      },
+      {
+        "user": {
+          "photo": "фото"
+        }
+      },
+      {
+        "bot": {
+          "condition": "у людини є ще один пак",
+          "reply_to": true,
+          "text": [
+            {
+              "t": "sticker.add.where.gone",
+              "vars": {
+                "title": "Котики Ліни"
+              }
+            },
+            "\n\n",
+            {
+              "t": "sticker.add.where.moved",
+              "vars": {
+                "title": "Мемчики",
+                "link": "t.me/addstickers/memy_by_fStikBot"
+              }
+            }
+          ],
+          "source": "handlers/sticker.js:routeHeld"
+        }
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.ok",
+            "vars": {
+              "title": "Мемчики",
+              "link": "t.me/addstickers/memy_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "t.me/addstickers/memy_by_fStikBot"
+              },
+              {
+                "t": "callback.sticker.btn.delete",
+                "cb": "delete_sticker:AgADxk8AAkQ2yEs",
+                "go": "sticker-delete-button"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:307"
+        }
+      },
+      {
+        "bot": {
+          "condition": "паків кілька",
+          "reply_to": true,
+          "text": [
+            {
+              "t": "sticker.add.where.gone",
+              "vars": {
+                "title": "Котики Ліни"
+              }
+            },
+            "\n\n",
+            {
+              "t": "sticker.add.where.text"
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "raw": "Мемчики",
+                "cb": "add_to:…"
+              }
+            ],
+            [
+              {
+                "raw": "✨ Емодзі Ліни",
+                "cb": "add_to:…"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:null",
+                "go": "packs-list"
+              },
+              {
+                "t": "cmd.start.btn.new",
+                "cb": "quick_pack:regular"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:700"
+        }
+      },
+      {
+        "bot": {
+          "condition": "інших паків немає",
+          "reply_to": true,
+          "text": [
+            {
+              "t": "sticker.add.where.gone",
+              "vars": {
+                "title": "Котики Ліни"
+              }
+            },
+            "\n\n",
+            {
+              "t": "sticker.add.no_pack.text"
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "sticker.add.no_pack.btn_sticker",
+                "cb": "quick_pack:regular",
+                "style": "primary",
+                "go": "sticker-add-no-pack"
+              }
+            ],
+            [
+              {
+                "t": "sticker.add.no_pack.btn_emoji",
+                "cb": "quick_pack:custom_emoji"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:656"
+        }
+      },
+      {
+        "note": "Пак позначається видаленим (deleted, deletedAt — як це робить API для паків, зниклих у Telegram) і зникає з /packs. Помилка більше не повторюється."
+      }
+    ]
+  },
+  {
+    "id": "route-pack-full",
+    "group": "Куди йде файл",
+    "title": "Пак заповнений",
+    "summary": "Один тап — і продовження «Котики Ліни 2» готове, файл уже в ньому",
+    "source": [
+      "handlers/sticker.js",
+      "bot/commands.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": {
+          "photo": "121-ше фото"
+        }
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.full.text",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "sticker.add.full.btn_next",
+                "vars": {
+                  "title": "Котики Ліни 2"
+                },
+                "cb": "quick_pack:regular:…",
+                "style": "primary"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:null",
+                "go": "packs-list"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.delete",
+                "cb": "delete_sticker",
+                "go": "sticker-delete"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:offerNextPack"
+        }
+      },
+      {
+        "note": "Фото бот тримає. «Котики Ліни 2» → «Котики Ліни 3» і далі; тип паку той самий. Або звільнити місце: «🗑 Видалити стікер» відкриває режим /delete (окремий ряд — довга назва)."
+      },
+      {
+        "tap": {
+          "t": "sticker.add.full.btn_next",
+          "vars": {
+            "title": "Котики Ліни 2"
+          }
+        }
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.ok",
+            "vars": {
+              "title": "Котики Ліни 2",
+              "link": "t.me/addstickers/kotyky_liny_2_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_liny_2_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.manage",
+                "cb": "pack_menu:65f1c0ffee0000000000f7a8",
+                "go": "pack-menu-owner"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:307"
+        }
+      },
+      {
+        "note": "Одна відповідь «Додано до Котики Ліни 2» з кнопками картки нового паку («⚙️ Керувати» відкриває меню тут же); окремої картки «Пак готовий» немає. В альбомі: те, що влізло, додається, на решту — ця ж пропозиція після підсумку."
+      }
+    ]
+  },
+  {
+    "id": "route-no-access",
+    "group": "Куди йде файл",
+    "title": "Доступ до спільного паку забрали",
+    "summary": "Файл не губиться: йде у свій пак або питання «Куди додати?»",
+    "source": [
+      "handlers/sticker.js",
+      "utils/convert-results.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": {
+          "photo": "фото"
+        }
+      },
+      {
+        "bot": {
+          "condition": "своїх паків кілька",
+          "reply_to": true,
+          "text": [
+            {
+              "t": "sticker.add.where.no_access",
+              "vars": {
+                "title": "Мемний пак Олега"
+              }
+            },
+            "\n\n",
+            {
+              "t": "sticker.add.where.text"
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "raw": "Котики Ліни",
+                "cb": "add_to:…"
+              }
+            ],
+            [
+              {
+                "raw": "Мемчики",
+                "cb": "add_to:…"
+              }
+            ],
+            [
+              {
+                "raw": "✨ Емодзі Ліни",
+                "cb": "add_to:…"
+              }
+            ],
+            [
+              {
+                "t": "sticker.add.where.btn_more",
+                "cb": "add_to:more"
+              },
+              {
+                "t": "cmd.start.btn.new",
+                "cb": "quick_pack:regular"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:700"
+        }
+      },
+      {
+        "note": "«Інші паки» — коли своїх паків більше трьох; «➕ Новий пак» створює пак одним тапом і додає файл. Один свій пак — файл іде туди з рядком «Додаю в …»; жодного — пропозиція створити пак одним тапом."
+      },
+      {
+        "note": "Доступ забрали, поки файл чекав у черзі (вже після вибору паку):"
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "coedit.no_access"
+          },
+          "keyboard": [
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:null",
+                "go": "packs-list"
+              },
+              {
+                "t": "cmd.start.btn.new",
+                "cb": "new_pack:null",
+                "go": "pack-new-stickers"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:496"
+        }
+      },
+      {
+        "note": "Те саме з кнопками пише конвертер, якщо доступ забрали, поки відео конвертувалось (utils/convert-results.js:198)."
+      }
+    ]
+  },
+  {
+    "id": "route-copy-offer",
+    "group": "Куди йде файл",
+    "title": "Кілька стікерів підряд з чужого паку",
+    "summary": "Після третього — одна пропозиція скопіювати весь пак",
+    "source": [
+      "handlers/sticker.js",
+      "bot/commands.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": {
+          "sticker": "стікер з паку «Cats Pack»"
+        }
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.ok",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.sticker.btn.delete",
+                "cb": "delete_sticker:AgADxk8AAkQ2yEs",
+                "go": "sticker-delete-button"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:251"
+        }
+      },
+      {
+        "user": {
+          "sticker": "ще один з «Cats Pack»"
+        }
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.ok",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.sticker.btn.delete",
+                "cb": "delete_sticker:AgADxk8AAkQ2yEs",
+                "go": "sticker-delete-button"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:251"
+        }
+      },
+      {
+        "user": {
+          "sticker": "третій з «Cats Pack»"
+        }
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.ok",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.sticker.btn.delete",
+                "cb": "delete_sticker:AgADxk8AAkQ2yEs",
+                "go": "sticker-delete-button"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:251"
+        }
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "sticker.add.copy_offer.text",
+            "vars": {
+              "title": "Cats Pack"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "sticker.add.copy_offer.btn",
+                "cb": "copy_offer",
+                "go": "pack-copy"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:noteForeignSticker"
+        }
+      },
+      {
+        "note": "Лише раз на пак; серія скидається, якщо між стікерами інший пак або минуло 10 хв. Не пропонується для своїх паків і для паку, в який іде додавання. «Скопіювати» відкриває той самий майстер, що й посилання на пак. Серія пересланих стікерів (sticker-add-forwarded) теж рахується в цю серію."
+      }
+    ]
+  },
+  {
+    "id": "route-own-link",
+    "group": "Куди йде файл",
+    "title": "Посилання на свій пак",
+    "summary": "Пак відновлюється і стає вибраним",
+    "source": [
+      "handlers/pack-restore.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "https://t.me/addstickers/kotyky_by_fStikBot"
+      },
+      {
+        "bot": {
+          "text": [
+            {
+              "t": "callback.pack.answerCbQuer.restored"
+            },
+            "\n\n",
+            {
+              "t": "callback.pack.set_pack",
+              "vars": {
+                "title": "Котики Ліни",
+                "link": "t.me/addstickers/kotyky_by_fStikBot"
+              }
+            }
+          ],
+          "source": "handlers/pack-restore.js"
+        }
+      },
+      {
+        "note": "Це меню паку (кнопки як у pack-menu-owner) з рядком «відновлено» зверху. Файли, що чекали на пак, додаються в нього."
+      }
+    ]
+  },
+  {
+    "id": "route-public-album",
+    "group": "Куди йде файл",
+    "title": "Альбом у демо-пак",
+    "summary": "Додається перший файл, і бот прямо каже, що з рештою",
+    "source": [
+      "handlers/sticker.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": {
+          "photo": "альбом з 5 фото"
+        }
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.public_one",
+            "vars": {
+              "count": 4
+            }
+          },
+          "source": "handlers/sticker.js"
+        }
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "sticker.add.ok",
+            "vars": {
+              "title": "fStik Public",
+              "link": "t.me/addstickers/public_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "t.me/addstickers/public_by_fStikBot"
+              },
+              {
+                "t": "callback.sticker.btn.delete",
+                "cb": "delete_sticker:AgADxk8AAkQ2yEs",
+                "go": "sticker-delete-button"
+              }
+            ]
+          ],
+          "source": "handlers/sticker.js:251"
+        }
+      }
+    ]
+  }
+]

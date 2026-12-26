@@ -1,0 +1,549 @@
+---
+language_name: '🇩🇪 Deutsch'
+name: Infinity Stickers — Stickers & Emoji
+description:
+  long: "Schick ein Foto, Video oder GIF, und ich mache einen Sticker oder ein Emoji daraus."
+  short: "Sticker und Emoji aus Fotos, Videos und GIFs. 🇺🇦"
+ratelimit: "Dieses Paket teilen sich alle, daher nimmt es eine Datei pro Minute."
+cmd:
+  start:
+    enter: |
+      Hallo ${name}!
+      Schick ein Foto, Video oder GIF, ich mache Sticker daraus.
+    group: "Hallo ${groupTitle}! Ich mache Sticker und Emoji.\n\nUm einen Sticker ins Gruppen-Paket zu packen, antworte mit /ss auf ein Foto, Video, GIF oder einen Sticker. Ein Admin wählt das Gruppen-Paket in /group_settings.\n"
+    catalog: "<b>🗂 Sticker-Katalog</b>"
+    commands:
+      ss: '➕ Ins Gruppen-Paket'
+      packs: '📁 Meine Pakete'
+      group_settings: "⚙️ Gruppeneinstellungen"
+      new: '➕ Neues Paket'
+      catalog: "🗂 Katalog"
+      publish: '📤 Veröffentlichen'
+      original: "🔎 Über einen Sticker"
+      round: '⭕ Rundes Video'
+      clear: '✂️ Hintergrund entfernen'
+      lang: '🌐 Sprache'
+      donate: "⚡ Boost"
+      add_to_group: '👥 Zur Gruppe hinzufügen'
+      guide: '❓ Hilfe'
+      delete: "🗑 Sticker löschen"
+    btn:
+      new: '➕ Neues Paket'
+      catalog: "🗂 Katalog öffnen"
+    hint: 'Schick ein Foto, Video, GIF oder einen Sticker, ich füge es zu <a href="${link}">${title}</a> hinzu.'
+    hello: "Hallo ${name}!"
+    add_to_group: "Füg mich zu einer Gruppe hinzu. Dort machst du Sticker mit /ss als Antwort auf ein Foto, und ein Admin wählt das Gruppen-Paket in /group_settings."
+  guide:
+    web: "Schick ein Foto, Video oder GIF, und ich mache einen Sticker daraus. Deine Pakete findest du in /packs. Von wem ist der Sticker? Frag /about."
+    btn:
+      open: '📖 Anleitung öffnen'
+      back: "‹ Zurück"
+  inline:
+    switch_pm: '📁 Paket auswählen'
+  lang:
+    choose: "🌐 Wähle deine Sprache"
+  restore: "Keine ausgeblendeten Pakete. Um eins zurückzuholen, schick den Link oder einen Sticker daraus."
+  copy: "Schick einen Sticker aus dem Paket, das du kopieren willst, oder den Link dazu."
+  report: "Ein Paket verstößt gegen die Regeln? Schick den Link an @StickersReportBot."
+  packs:
+    info: |
+      <b>📁 Meine Pakete</b>
+    types:
+      regular: Sticker
+      custom_emoji: Emoji
+      inline: Inline
+      shared: "Geteilt"
+    empty: "Noch keine Pakete. Schick ein Foto, dann machen wir das erste."
+    empty_tab: "Hier ist noch nichts."
+    gif_search: "🔎 GIF-Suche"
+    gif_on: "Jetzt suche ich GIFs. Für Sticker wähl wieder ein Paket."
+    inline_title: Inline-Paket
+    select_group_pack_info: |
+      <b>📁 Paket auswählen</b>
+
+      Admins können über den Button unten ein Paket für die Gruppe wählen.
+    select_group_pack: Paket auswählen
+    hidden_btn: '🗄 Ausgeblendet'
+    hidden_info: |
+      <b>🗄 Ausgeblendete Pakete</b>
+
+      Tippe auf ein Paket, um es zurückzuholen oder zu löschen.
+    hidden_empty: 'Hier gibt es keine ausgeblendeten Pakete.'
+    group_admin_only: 'Nur Gruppen-Admins können das Paket für die Gruppe wählen.'
+    page: "Pakete: ${total}, Seite ${page} von ${pages}"
+  emoji:
+    info: "Schick <code>/emoji 🌟</code>, dann bekommen neue Sticker 🌟."
+    no_pack_selected: "Wähl zuerst ein Paket in /packs."
+    done: Emoji geändert.
+    pack_done: "Neue Sticker bekommen jetzt ${emoji}"
+  paysupport: "Fragen zur Zahlung? Schreib an @InfinityXbots."
+  mosaic:
+    enter: |
+      🧩 Mosaik für <b>${packTitle}</b>
+
+      Schick ein Foto, ich schneide es in ein Emoji-Raster.
+    no_pack: |
+      Mosaik klappt nur mit einem Emoji-Paket.
+      Wähl unten eins von deinen oder erstell ein neues.
+    choose_grid: |
+      📐 Wähl die Rastergröße:
+    btn:
+      recommended: "✅ ${rows}×${cols}"
+      option: "${rows}×${cols}, ${total} Stk."
+      custom: "✏️ Eigene Größe"
+      undo: "🗑 Mosaik löschen"
+    custom_prompt: |
+      Gib die Rastergröße ein (z. B. 3x4):
+    custom_invalid: "Schreib es so: 3x4. Bis zu 10 Zeilen und Spalten, zusammen bis zu 50."
+    no_space: "Im Paket ist Platz für ${freeSlots}, nötig sind ${total}. Wähl ein kleineres Raster."
+    blurry_warning: "⚠️ Das Foto ist zu klein, das Raster wird also unscharf."
+    uploading: "⏳ Lade hoch: ${current}/${total}..."
+    done: "✅ Mosaik ${rows}×${cols} hinzugefügt."
+    undo_done: "🗑 Mosaik entfernt."
+    undo_failed: |
+      ❌ Ein paar Emoji ließen sich nicht entfernen. Lösch sie bitte von Hand.
+    reject_media: "Mosaik funktioniert nur mit einem Foto oder einem statischen Sticker."
+    prompt: "Schick ein Foto, ich schneide es in ein Emoji-Raster."
+    pack_full: "Im Paket ist nur noch Platz für ${freeSlots}, zu wenig für ein Mosaik. Erstell ein neues Paket oder wähl ein anderes."
+    partial: "${count} Emoji aus diesem Mosaik sind noch im Paket: Telegram lässt mich sie gerade nicht entfernen. Tipp etwas später auf den Button."
+    undo_wait: "⏳ Telegram lässt mich gerade nicht löschen. Tipp in ${seconds} s nochmal."
+  privacy: |
+    🔒 Der Bot speichert nur das, ohne das er nicht funktioniert.
+    Pakete in Telegram sind öffentlich.
+    Der Bot ist nicht für Personen unter 18.
+    Fragen? Schreib an @InfinityXbots
+  restore_pick: "Welches Paket willst du zurückholen? Tippe darauf oder schick den Link oder einen Sticker daraus."
+donate:
+  menu: |
+    ⚡ 1 Credit = Boost für ein Paket:
+    • Name ohne ${titleSuffix}, bis ${titleMaxBoost} Zeichen
+    • Videos bis 35 s
+    • deine Dateien kommen zuerst dran
+
+    <b>Guthaben:</b> ${balance}
+  invoice_title: "⚡ Boost-Credits: ${amount}"
+  description: "1 Credit = Boost für ein Paket. Längerer Name ohne :: @InfinityStickersBot, Videos bis 35 s, deine Dateien werden zuerst bearbeitet."
+  update: "✅ +${amount} gutgeschrieben, Guthaben jetzt: ${balance}"
+  error:
+    already_donated: "Diese Zahlung wurde schon gutgeschrieben, alles gut."
+    not_charged: |
+      Die Zahlung hat nicht geklappt, deine Sterne wurden nicht abgebucht. Versuch es nochmal.
+    charged: |
+      Die Sterne wurden abgebucht, aber wegen einer Störung kamen keine Credits an. Schreib @InfinityXbots, wir buchen sie von Hand gut.
+  btn_back: "‹ Zurück"
+  btn_boost_pack: "⚡ Boost für ${title} (1 Credit)"
+  btn_resume_copy: "▶️ Weiter kopieren"
+coedit:
+  link_dead: Dieser Paket-Link funktioniert nicht mehr.
+  info: "<b>👥 Gemeinsamer Zugriff</b> <a href=\"${link}\">${title}</a>\n\nTeil den Link mit dem Button unten. Wer ihn öffnet, tritt dem Paket bei. Was sie dürfen, legst du über den Button ⚙️ fest.\n"
+  btn:
+    send: '📤 Link senden'
+    reset: "🔁 Neuer Link"
+    activity: '🧾 Verlauf'
+    default_role: '⚙️ Neu: ${role}'
+    clear: '🧹 Alle entfernen'
+    clear_confirm: '⚠️ Ja, alle entfernen'
+    remove: '🚫 Zugriff entfernen'
+    leave: '🚪 Paket verlassen'
+    back: '‹ Zurück'
+    manage: "👥 Zugriff verwalten"
+    copy: "📋 Link kopieren"
+    leave_confirm: "🚪 Ja, verlassen"
+    members: "👥 Mitglieder (${count})"
+  roles:
+    editor: "hinzufügen und löschen"
+    contributor: 'nur hinzufügen'
+  share: |
+    Öffne den Link und tippe auf Start, um Zugriff auf das Paket ${title} zu bekommen
+  reset: "🔁 Der alte Link funktioniert nicht mehr."
+  member: |
+    <b>👤 ${name}</b>
+
+    <b>Rolle:</b> ${role}
+    <b>Beigetreten:</b> ${date}
+    <b>Aktionen in 30 Tagen:</b> ${actions}
+  clear_confirm: |
+    Allen Mitgliedern (${count}) den Zugriff auf <b>${title}</b> entziehen? Der Link wird dann auch ungültig.
+  remove_confirm: "<b>${name}</b> den Zugriff auf <b>${title}</b> entziehen?"
+  reset_confirm: "Der alte Link funktioniert dann nicht mehr. Neuen erstellen?"
+  cleared: 'Fertig, alle wurden entfernt und der alte Link funktioniert nicht mehr.'
+  joined: "👥 Du bist im Paket <a href=\"${link}\">${title}</a>, deine Rolle: ${role}. Schick Fotos oder Sticker, ich füge sie hier hinzu."
+  joined_notice: "👥 ${name} ist jetzt im Paket <a href=\"${link}\">${title}</a>."
+  left: "🚪 Du bist nicht mehr im Paket <b>${title}</b>."
+  left_notice: "🚪 ${name} ist nicht mehr im Paket <b>${title}</b>."
+  removed_notice: 'Dein Zugriff auf <b>${title}</b> wurde entfernt.'
+  role_notice: 'Deine Rolle in <b>${title}</b> ist jetzt: ${role}.'
+  no_access: 'Du hast keinen Zugriff mehr auf dieses Paket. Wähl ein anderes in /packs.'
+  no_rights: "Mit deiner Rolle in diesem Paket geht das nicht."
+  your_role: '👥 Deine Rolle: ${role}'
+  activity: |
+    <b>🧾 Verlauf</b> in <a href="${link}">${title}</a>
+
+    ${entries}
+  activity_empty: '<i>Noch nichts.</i>'
+  actions:
+    add: '➕ Sticker hinzugefügt: ${count}'
+    delete: '🗑 Sticker gelöscht'
+    restore: '♻️ Sticker wiederhergestellt'
+    emoji: '😀 Emoji geändert'
+    join: "👋 ist jetzt im Paket"
+    leave: "🚪 ist nicht mehr im Paket"
+    removed: '🚫 ${target} entfernt'
+    role: '🔧 ${target}: ${role}'
+    reset: '🔁 Link zurückgesetzt'
+    clear: '🧹 alle entfernt (${count})'
+  leave_confirm: "<b>${title}</b> verlassen? Um zurückzukommen, brauchst du den Link erneut, und der Besitzer bekommt eine Nachricht.\n"
+  members: "<b>👥 Mitglieder (${count})</b> von <a href=\"${link}\">${title}</a>\n\nTippe auf jemanden, um die Rolle zu ändern oder den Zugriff zu entfernen.\n"
+callback:
+  pack:
+    answerCbQuer:
+      not_found: "Paket nicht gefunden."
+      not_owner: Das ist nicht dein Paket
+      hidden: Paket ausgeblendet
+      restored: "Paket ist zurück."
+      boosted: "Boost ist schon aktiv"
+      catalog_min: "Für den Katalog braucht es mindestens ${min} Sticker, aktuell sind es ${count}"
+    set_pack: |
+      <a href="${link}">${title}</a>
+
+      Schick ein Foto, Video oder einen Sticker zum Hinzufügen.
+    set_inline_pack: |
+      <b>${title}</b>
+
+      Nutze <code>@${botUsername} </code>in jedem Chat.
+    hidden: "<a href=\"${link}\">${title}</a> ist in deiner Liste ausgeblendet. Hol es zurück oder lösch es."
+    btn:
+      hide: '👁 Paket ausblenden'
+      delete: '🗑 Paket löschen'
+      restore: "↩️ Zurückholen"
+      use_pack: "📦 Paket öffnen"
+      boost: '⚡ Boost'
+      frame: "🔲 Form"
+      rename: '✏️ Umbenennen'
+      coedit: '👥 Freigabe'
+      open_studio: "🎨 Studio"
+      catalog_add: '🗂 In den Katalog'
+      catalog_edit: "📝 Beschreibung und Sprachen ändern"
+      catalog_delete: "Aus dem Katalog entfernen"
+      catalog_share: '🔗 Teilen'
+      catalog_open: "🗂 Katalog"
+      mosaic: '🧩 Mosaik'
+      send_to_chat: "↪ In Chat senden"
+      boost_on: "⚡ Boost ✓"
+      catalog: "🗂 In den Katalog"
+      manage: "⚙️ Verwalten"
+      catalog_on: "🗂 Im Katalog ✓"
+      catalog_return: "↩️ Zurück in den Katalog"
+      emoji: "😀 Emoji: ${emoji}"
+    error:
+      restore: |
+        Paket konnte nicht wiederhergestellt werden.
+    select_group:
+      success: |
+        Paket <a href="${link}">${title}</a> für die Gruppe ausgewählt.
+      access_rights:
+        add: "➕ Hinzufügen: ${who}"
+        delete: "🗑 Löschen: ${who}"
+        rights:
+          all: "alle"
+          admins: "nur Admins"
+    catalog_header: "<a href=\"${link}\">${title}</a> ist schon im Katalog"
+    catalog_removed: "<a href=\"${link}\">${title}</a> aus dem Katalog entfernt"
+    emoji: "Emoji für neue Sticker in <a href=\"${link}\">${title}</a>: ${emoji}\n\nWähl unten ein anderes aus.\n"
+    emoji_any: "Oder schick <code>/emoji 😎</code> mit einem beliebigen Emoji."
+    emoji_existing: "Um das Emoji eines Stickers zu ändern, der schon im Paket ist, schick mir erst diesen Sticker und dann das Emoji."
+  sticker:
+    answerCbQuery:
+      in_progress: |
+        ⏳ Füge schon hinzu…
+      delete: Fertig, Sticker aus dem Paket gelöscht.
+      restored: "Sticker ist zurück."
+    btn:
+      delete: '🗑 Löschen'
+      copy: "➕ Nochmal"
+      restore: "↩️ Wiederherstellen"
+      add_to_pack: "➕ Hinzufügen"
+    error:
+      not_found: "Sticker nicht gefunden."
+  group_settings:
+    title: "Wer darf Sticker im Gruppen-Paket hinzufügen und löschen:"
+    admin_only: "Nur Admins können die Rechte ändern."
+    no_pack: "Die Gruppe hat noch kein Paket."
+    pack: "Gruppen-Paket: <a href=\"${link}\">${title}</a>"
+sticker:
+  add:
+    no_pack:
+      text: "<b>Einen Sticker daraus machen?</b>"
+      btn_sticker: "Sticker machen"
+      btn_emoji: "Emoji machen"
+    where:
+      text: "<b>Wohin damit?</b>"
+      moved: "Ich füge es zu <a href=\"${link}\">${title}</a> hinzu."
+      gone: "Das Paket <b>${title}</b> gibt es in Telegram nicht mehr."
+      no_access: "Du hast keinen Zugriff mehr auf <b>${title}</b>."
+      btn_more: "Andere Pakete"
+    full:
+      text: "<a href=\"${link}\">${title}</a> ist voll."
+      btn_next: "${title} erstellen"
+    copy_offer:
+      text: "Das ganze Paket <b>${title}</b> kopieren?"
+      btn: "Kopieren"
+    public_one: "Dieses Paket teilen sich alle, daher nimmt es eine Datei pro Minute. Die erste füge ich schon hinzu, schick die anderen ${count} etwas später."
+    rate_limit_wait: "⏳ Warte ${seconds} s, ich füge ihn selbst hinzu."
+    ok: "✅ Zu <a href=\"${link}\">${title}</a> hinzugefügt"
+    ok_inline: "✅ Zu <b>${title}</b> hinzugefügt"
+    ok_repainting_notice: "In diesem Paket wird es weiß."
+    ok_trimmed: "✂️ Nur die ersten ${kept} von ${total} s übernommen."
+    converting_process: "⏳ In der Warteschlange: Platz ${progress}"
+    catalog_offer: |
+      Willst du <a href="${link}">${title}</a> teilen?
+      Füg es zum Katalog hinzu, dann können andere es finden.
+    quote: "Aus Text mache ich keinen Sticker. Für Zitate probier @QuotlyBot."
+    error:
+      rate_limit_long: "⏳ Telegram hat das Hinzufügen von Stickern kurz gebremst. Versuch es in ${minutes} Min. nochmal."
+      in_progress: "⏳ Füge ich schon hinzu, das Ergebnis kommt gleich hierher."
+      unconfirmed: |
+        ⚠️ Telegram hat nicht bestätigt, ob der Sticker hinzugefügt wurde. Vielleicht ist er schon im Paket, schau dort kurz nach, bevor du ihn nochmal schickst.
+      reply: |
+        Antworte mit /ss auf ein Foto, Video, GIF oder einen Sticker.
+      no_selected_group_pack: "Die Gruppe hat noch kein Paket."
+      no_rights: |
+        Du darfst diesem Paket keine Sticker hinzufügen.
+      have_already: "Schon im Paket."
+      file_type:
+        heic: "HEIC kann ich nicht öffnen. Schick es als Foto, nicht als Datei."
+        unknown: "Diese Datei passt nicht. Schick ein Foto, Video, GIF oder einen Sticker."
+      timeout: "Gerade stehen sehr viele Dateien in der Warteschlange. Versuch es in ein paar Minuten nochmal."
+      convert: "Die Datei ließ sich nicht verarbeiten. Versuch es nochmal."
+      too_big: "Das Video ist zu groß: bis 15 MB und 65 s."
+      queue_full: "⏳ Die Warteschlange ist gerade voll. Warte kurz auf diese hier und schick dann den Rest."
+      invalid_file: "Diese Datei ließ sich nicht verarbeiten. Versuch eine andere."
+      have_already_emoji: "Schon im Paket. Schick ein Emoji, dann ändere ich es."
+    album_progress: "⏳ Füge hinzu: ${current}/${total}"
+    album_done: '✅ ${added} von ${total} zu <a href="${link}">${title}</a> hinzugefügt'
+    album_trimmed: "✂️ Lange Videos wurden auf ${kept} s gekürzt."
+    album_converting: "⏳ Noch ${count} Videos in Bearbeitung, ich melde mich, sobald sie fertig sind."
+    album_duplicates: '♻️ Schon im Paket: ${count}.'
+    album_in_progress: "⏳ Die füge ich schon hinzu, nochmal schicken ist nicht nötig: ${count}."
+    album_failed: '🤷 Konnte nicht hinzugefügt werden: ${count}.'
+    album_undo:
+      btn: '↩️ Rückgängig'
+      done: '↩️ Rückgängig gemacht. <a href="${link}">${title}</a> ist wieder wie vorher.'
+      done_short: '↩️ Rückgängig gemacht.'
+      left: 'Nicht alles ließ sich entfernen. Tipp nochmal.'
+      expired: 'Dafür ist es zu spät. Sticker entfernst du mit /delete'
+  link:
+    sticker_not_found: |
+      Dieser Sticker ist nicht mehr in <a href="${link}">${title}</a>.
+news:
+  join: |
+    📢 <a href="${link}">Abonnier den Kanal</a>, dort gibt es News und neue Features.
+  join_btn: '📢 Abonnieren'
+  continue: "Nicht jetzt"
+userAbout:
+  result: |
+    <b>🎨 Pakete: ${user}</b>
+    ${packs}
+  no_packs: "<i>Ich kenne keine Pakete von dieser Person.</i>"
+  select_user: '🧑‍🎨 Nutzer auswählen'
+  unnamed: "ohne Namen"
+  forward_hidden: "Diese Person versteckt ihr Profil in weitergeleiteten Nachrichten. Tippe auf ${button} und wähl sie aus."
+scenes:
+  new_pack:
+    auto_title:
+      regular: "${name} – Sticker"
+      custom_emoji: "${name} – Emoji"
+    pack_type: "<b>Was erstellen wir?</b>"
+    regular: '🖼 Sticker'
+    custom_emoji: '✨ Emoji'
+    pack_title: |
+      <b>Wie soll das Paket heißen?</b>
+      Schreib einen Namen oder wähl unten.
+    pack_name: |
+      <b>Paket-Link</b>
+
+      Nur lateinische Buchstaben, Ziffern und <code>_</code>. Beispiel: t.me/addstickers/<u>MeineSticker</u>
+    pack_name_first: 'Den Link kann man später nicht mehr ändern, also starten wir damit. Nach dem Namen frage ich danach.'
+    ok_held: "✅ Paket ${title} ist fertig"
+    ok: |
+      ✅ Paket ${title} ist fertig
+      Schick ein Foto, Video oder einen Sticker, ich füge es hinzu.
+    error:
+      inline_exists: "Du hast das Inline-Paket <b>${title}</b> schon, und es ist ausgewählt."
+      telegram:
+        name_invalid: Diesen Link kann man nicht nehmen.
+        name_occupied: Dieser Link ist schon vergeben. Probier einen anderen.
+        upload_failed: |
+          Telegram nimmt gerade keine Sticker vom Bot an.
+
+          Versuch es etwas später nochmal.
+    btn:
+      custom_link: "🔗 Eigener Link"
+  copy:
+    progress: |
+      ⏳ Wird kopiert: ${current}/${total}
+    done: |
+      ✅ In <a href="${link}">${title}</a> kopiert
+    done_partial: "⚠️ In <a href=\"${link}\">${title}</a> kopiert: ${success}. Fehlgeschlagen: ${failed}."
+    done_pending: "✅ In <a href=\"${link}\">${title}</a> kopiert: ${success}. Videos noch in Bearbeitung: ${pending}."
+    done_partial_pending: "⚠️ In <a href=\"${link}\">${title}</a> kopiert: ${success}. Fehlgeschlagen: ${failed}. Videos noch in Bearbeitung: ${pending}."
+    pay: |
+      <b>Pakettyp ändern</b> kostet 1 Credit.
+      Guthaben: ${balance}
+    pay_btn: "Ändern für 1 Credit"
+    error:
+      all_failed: |
+        ❌ Aus <a href="${originalLink}">${originalTitle}</a> konnte kein einziger Sticker kopiert werden.
+
+        Deshalb habe ich kein neues Paket erstellt.
+    title: |
+      <b>📋 Kopiere <a href="${originalLink}">${originalTitle}</a></b> (${count})
+
+      Wie soll die Kopie heißen? Schreib einen Namen oder wähl unten einen aus.
+    btn:
+      change_type: '🔄 Paket-Typ ändern'
+    created: |
+      ✅ Paket ${title} ist fertig
+      Ich kopiere die Sticker und sag Bescheid, wenn ich fertig bin.
+  delete:
+    prompt: "🗑 Schick einen Sticker, ich entferne ihn aus dem Paket."
+  rename:
+    enter_name: |
+      Neuer Name für <a href="${link}">${title}</a>:
+    success: "✅ Umbenannt"
+    cut: "Der Name wurde auf ${max} Zeichen gekürzt."
+    max: "Bis zu ${max} Zeichen."
+    suffix: "Das :: @${botUsername} am Ende verschwindet mit ⚡ Boost."
+  packAbout:
+    enter: |
+      <b>🔎 Über einen Sticker</b>
+
+      Schick einen Sticker, ich zeige dir Paket, Autor und Datei.
+      Oder leite eine Nachricht weiter, dann zeige ich die Pakete der Person.
+    btn:
+      download: "📎 Datei"
+      show_all_packs: "📦 Alle Pakete des Autors (${count})"
+    hidden: '<i>[ausgeblendet]</i>'
+    prompt: "Schick einen Sticker oder leite eine Nachricht einer Person weiter."
+    no_pack: "Dieser Sticker ist aus keinem Paket."
+    file_gone: "Ich sehe den Sticker nicht, schick ihn bitte nochmal."
+    pack: "📦 <a href=\"${link}\">${title}</a>"
+    pack_count: "📦 <a href=\"${link}\">${title}</a> (Sticker: ${count})"
+    source: "🔁 Kopiert aus <a href=\"${link}\">${title}</a>"
+    author: "👤 Autor: ${mention}"
+    other_packs: "🎨 Andere Pakete des <a href=\"${authorLink}\">Autors</a>: ${packs}"
+  boost:
+    sure: |
+      <a href="${link}">${title}</a> boosten?
+      • Name ohne ${titleSuffix}, bis ${titleMaxBoost} Zeichen
+      • Videos bis 35 s
+      • deine Dateien kommen zuerst dran
+
+      <b>Preis:</b> 1 Credit
+      <b>Guthaben:</b> ${balance}
+    btn:
+      yes: '⚡ Boost'
+      no: Abbrechen
+      buy: "⚡ Boost kaufen"
+    success: "⚡ Boost ist aktiv für <a href=\"${link}\">${title}</a>"
+    error:
+      not_enough_credits: "Nicht genug Credits."
+      no_credits: "Nicht genug Credits für einen Boost."
+  catalog:
+    publish:
+      publish_new: "<b>Schick einen Sticker aus dem Paket für den Katalog.</b>"
+      owner_proof: "Dieses Paket wurde nicht hier erstellt. Um zu zeigen, dass es deins ist, schick @Stickers <code>/packstats</code>, wähl das Paket und leite mir die Antwort weiter."
+      banned: "Du kannst nichts im Katalog veröffentlichen. Fragen? Schreib an @InfinityXbots"
+      keep_description: "So lassen"
+      select_language: "<b>Für welche Sprachen ist dieses Paket?</b> Mehrere sind möglich."
+      button_all_languages: Alle Sprachen
+      intro: |
+        <b>Beschreib <a href="${link}">${title}</a> in einer Zeile und füg Tags hinzu</b>, damit man es findet.
+        Z. B.: Katzen für jeden Tag #cat #meme
+        Keine privaten Fotos und nichts gegen die Regeln.
+      edit_description: |
+        <b>Neue Beschreibung für <a href="${link}">${title}</a>?</b>
+        Jetzt: <i>${description}</i>
+      review: "So sieht das Paket im Katalog aus:"
+      btn_publish: "Veröffentlichen"
+      btn_save: "Speichern"
+      btn_languages: "🌐 Sprachen"
+      btn_description: "✏️ Beschreibung"
+      btn_done: "Fertig"
+      done: "✅ ${title} ist jetzt im Katalog"
+      saved: "✅ Gespeichert"
+      btn_stickers_bot: "💬 @Stickers öffnen"
+      owner_proof_not_forward: "Das ist keine frische Antwort von @Stickers. Schick dort <code>/packstats</code>, wähl das Paket und leite mir die Antwort innerhalb von 15 Minuten weiter."
+      owner_proof_other_pack: "Diese Antwort ist für ein anderes Paket. Schick @Stickers <code>/packstats</code>, wähl <b>${name}</b> und leite mir die Antwort weiter."
+    unpublish:
+      returned: "Das Paket ist wieder im Katalog"
+  delete_pack:
+    enter: "⚠️ <a href=\"${link}\">${title}</a> für immer löschen?"
+    confirm: Ja, löschen
+    success: |
+      🗑 Paket gelöscht
+  frame:
+    select_type: "<a href=\"${example}\">&#8203;</a><b>Wähle die Form der Sticker</b>"
+    types:
+      lite: "Kaum abgerundet"
+      medium: "Abgerundet"
+      rounded: "Stark abgerundet"
+      square: "Quadratisch"
+      circle: "Rund"
+    selected: |
+      <b>Ausgewählte Form:</b> ${type}
+  photoClear:
+    enter: "✂️ Schick ein Foto, ich entferne den Hintergrund."
+    error_timeout: "Hat zu lange gedauert. Versuch es nochmal."
+    error_queue_disabled: |
+      Das klappt gerade nicht. Versuch es etwas später nochmal.
+    not_image: 'Schick ein Foto oder ein Bild als Datei (PNG, JPEG, WebP).'
+    retry: "↻ Andere Variante"
+    again: "↻ Nochmal versuchen"
+  videoRound:
+    enter: "⭕ Schick ein Video, ich mache eine Videonachricht daraus."
+    not_video: |
+      Schick ein Video, ein GIF, einen Video-Sticker oder ein animiertes Bild.
+    error: |
+      Aus diesem Video wurde leider nichts. Versuch ein anderes.
+    forbidden: "Ich kann dir keine Videonachricht senden: Erlaube Sprachnachrichten in den Telegram-Datenschutzeinstellungen."
+    processing: "⏳ In der Warteschlange: Platz ${position}"
+    making: "⏳ Ich mache die Videonachricht…"
+  leave: "Schick ein Foto, Video oder GIF, ich mache einen Sticker."
+  btn:
+    cancel: '← Abbrechen'
+    done: "Fertig"
+    back: "‹ Zurück"
+  unexpected: 'Ich warte gerade auf etwas anderes. Mach den Schritt oben oder tippe auf Abbrechen.'
+  expired: "⌛ Der Modus ${command} wurde beendet. Schick ${command} und versuch es nochmal."
+  reset: "🔄 Der Bot wurde aktualisiert, deshalb wurde dieser Schritt zurückgesetzt. Starte neu: ${command}"
+  offer_delete: "Diesen Sticker löschen?"
+  offer_delete_btn: "🗑 Aus dem Paket entfernen"
+  offer_clear: "Hintergrund aus diesem Foto entfernen?"
+  offer_clear_btn: "✂️ Hintergrund entfernen"
+  offer_round: "Aus diesem Video eine Videonachricht machen?"
+  offer_round_btn: "⭕ Videonachricht machen"
+  stale: "Dieser Button funktioniert nicht mehr"
+error:
+  telegram_reasons:
+    telegram_unavailable: "Telegram spinnt gerade, die Datei wurde nicht hinzugefügt. Versuch es in einer Minute nochmal."
+    file_unavailable: "Telegram rückt diese Datei nicht raus. Schick sie nochmal oder nimm eine andere."
+    pack_full: "Das Paket ist voll. Lösch ein paar Sticker oder erstell ein neues."
+    not_pack_owner: |
+      Das ist nicht dein Paket, du kannst es nicht bearbeiten.
+    pack_name_invalid: |
+      Dieser Link passt nicht. Erlaubt sind nur lateinische Buchstaben, Ziffern und _
+    invalid_emoji: |
+      Dieses Emoji nimmt Telegram nicht an. Schick ein normales Emoji.
+    cannot_reach_user: |
+      Ich kann dieser Person nicht schreiben: Der Bot ist blockiert oder der Chat ist nicht erreichbar.
+    owner_unreachable: "Telegram lässt mich dieses Paket erst ändern, wenn sein Besitzer den Bot öffnet und auf Start tippt."
+  file_too_big: "Die Datei ist zu groß: bis 20 MB."
+  download: |
+    Die Datei konnte nicht heruntergeladen werden. Versuch es nochmal.
+  banned: "🚫 Zugriff gesperrt. Fragen? Schreib an @InfinityXbots"
+  unknown: |
+    Etwas ist schiefgelaufen. Versuch es nochmal.
+    Wenn es nicht hilft, schreib an @InfinityXbots.
+  rate_limit: "⏳ Versuch es in ein paar Sekunden nochmal."
+  rate_limit_seconds: "⏳ Versuch es in ${seconds} s nochmal."

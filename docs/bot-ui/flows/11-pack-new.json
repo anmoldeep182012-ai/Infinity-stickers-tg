@@ -1,0 +1,920 @@
+[
+  {
+    "id": "pack-new-stickers",
+    "group": "Створення паку",
+    "title": "/new — новий пак стікерів",
+    "summary": "Тип → назва → коротка картка «✅ Пак готовий» (або одразу «Додано», якщо файли вже чекали)",
+    "source": [
+      "scenes/pack-new.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "/new"
+      },
+      {
+        "note": "Те саме з кнопки «➕ Новий пак» у /start. З вкладки «Стікери» чи «Емодзі» в /packs тип уже відомий — крок типу пропускається, одразу назва."
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "scenes.new_pack.pack_type"
+          },
+          "source": "scenes/pack-new.js:204",
+          "keyboard": [
+            [
+              {
+                "t": "scenes.new_pack.regular",
+                "style": "primary",
+                "cb": "wiz:type:regular"
+              }
+            ],
+            [
+              {
+                "t": "scenes.new_pack.custom_emoji",
+                "cb": "wiz:type:custom_emoji"
+              }
+            ],
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "tap": {
+          "t": "scenes.new_pack.regular"
+        }
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "scenes.new_pack.pack_title"
+          },
+          "source": "scenes/pack-new.js:280",
+          "keyboard": [
+            [
+              {
+                "t": "scenes.new_pack.auto_title.regular",
+                "vars": {
+                  "name": "Ліна"
+                },
+                "cb": "wiz:title:0"
+              }
+            ],
+            [
+              {
+                "t": "scenes.new_pack.btn.custom_link",
+                "cb": "wiz:link"
+              }
+            ],
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ],
+          "edit": true
+        }
+      },
+      {
+        "note": "Питання змінюється на місці: тап на тип перетворює це ж повідомлення на питання про назву (utils/wizard-question.js askInPlace), тож майстер — одне повідомлення. Після написаної відповіді (її не відредагуєш) наступне питання приходить новим, а кнопки старого зникають."
+      },
+      {
+        "note": "Один варіант — назва з імені людини її мовою («Ліна — стікери»). Можна натиснути його або написати свою."
+      },
+      {
+        "user": "Котики Ліни"
+      },
+      {
+        "note": "Поки пак створюється (заглушка вантажиться в Telegram):"
+      },
+      {
+        "bot": {
+          "text": {
+            "raw": "⏳"
+          },
+          "temp": "коли заглушку завантажено",
+          "source": "scenes/pack-new.js:123"
+        }
+      },
+      {
+        "bot": {
+          "condition": "Telegram тримає запит (ліміт) — «⏳» на цей час каже, скільки чекати, і що бот продовжить сам",
+          "edit": true,
+          "text": {
+            "t": "sticker.add.rate_limit_wait",
+            "vars": {
+              "seconds": 12
+            }
+          },
+          "temp": "коли заглушку завантажено",
+          "source": "scenes/pack-new.js:129"
+        }
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "scenes.new_pack.ok",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.manage",
+                "cb": "pack_menu:65f1c0ffee0000000000a1b2",
+                "go": "pack-menu-owner"
+              }
+            ]
+          ],
+          "source": "scenes/pack-new.js:762"
+        }
+      },
+      {
+        "note": "Замість усього меню паку — коротка картка: «📦 Відкрити пак» і «⚙️ Керувати» (меню паку в цьому ж повідомленні). Під полем вводу нічого не лишається: питання майстра були з кнопками під собою, без клавіатури. Новий пак одразу вибраний. Якщо до створення вже чекали файли — картки немає зовсім: їхня відповідь «✅ Додано до …» несе ці дві кнопки (edge-wizard-type-media)."
+      },
+      {
+        "bot": {
+          "condition": "назва довша за 30 символів — обрізана, і картка про це каже",
+          "text": [
+            {
+              "t": "scenes.new_pack.ok",
+              "vars": {
+                "title": "Котики Ліни — найкращі котики ",
+                "link": "t.me/addstickers/kotyky_by_fStikBot"
+              }
+            },
+            "\n",
+            {
+              "t": "scenes.rename.cut",
+              "vars": {
+                "max": 30
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.manage",
+                "cb": "pack_menu:65f1c0ffee0000000000a1b2",
+                "go": "pack-menu-owner"
+              }
+            ]
+          ],
+          "source": "scenes/pack-new.js:568"
+        }
+      },
+      {
+        "tap": {
+          "t": "callback.pack.btn.manage"
+        }
+      },
+      {
+        "bot": {
+          "edit": true,
+          "text": {
+            "t": "callback.pack.set_pack",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.open_studio",
+                "webapp": "https://studio.fstik.app/pack/kotyky_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.boost",
+                "cb": "boost:65f1c0ffee0000000000a1b2",
+                "go": "pack-boost"
+              },
+              {
+                "t": "callback.pack.btn.rename",
+                "cb": "rename_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-rename"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.catalog",
+                "cb": "catalog:publish:65f1c0ffee0000000000a1b2",
+                "go": "catalog-publish"
+              },
+              {
+                "t": "callback.pack.btn.coedit",
+                "cb": "coedit:65f1c0ffee0000000000a1b2",
+                "go": "coedit-invite"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.frame",
+                "cb": "set_frame:65f1c0ffee0000000000a1b2",
+                "go": "pack-frame"
+              },
+              {
+                "t": "callback.pack.btn.emoji",
+                "vars": {
+                  "emoji": "🌟"
+                },
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2",
+                "go": "pack-emoji"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.hide",
+                "cb": "hide_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-hide"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:list:regular:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "handlers/pack-boost.js:110"
+        }
+      },
+      {
+        "note": "Фото, відео чи стікер, надіслані посеред майстра, бот не відкидає: ставить на них 👀 і додає в пак одразу після створення (👀 тоді зникає). Текст на кроці типу отримує питання типу ще раз, у відповідь на нього, з тими самими кнопками."
+      },
+      {
+        "tap": {
+          "t": "scenes.btn.cancel"
+        }
+      },
+      {
+        "bot": {
+          "condition": "вибрано інший пак — підказка, куди піде наступний файл",
+          "text": {
+            "t": "cmd.start.hint",
+            "vars": {
+              "title": "Мемні жабки",
+              "link": "t.me/addstickers/memni_zhabky_by_fStikBot"
+            }
+          },
+          "remove_keyboard": true,
+          "source": "utils/scene-exit.js:18"
+        }
+      },
+      {
+        "bot": {
+          "condition": "паку ще немає",
+          "text": {
+            "t": "scenes.leave"
+          },
+          "remove_keyboard": true,
+          "source": "utils/scene-exit.js:18"
+        }
+      },
+      {
+        "note": "«Скасовано» більше не пишеться: відповідь на «Скасувати» каже, що робити далі. Кнопки питання, під яким натиснуто, зникають."
+      },
+      {
+        "bot": {
+          "condition": "під час кроку з назвою надіслано щось, що не текст і не файл (голосове, контакт) — питання про назву ще раз",
+          "reply_to": true,
+          "text": {
+            "t": "scenes.new_pack.pack_title"
+          },
+          "source": "scenes/index.js:497",
+          "keyboard": [
+            [
+              {
+                "t": "scenes.new_pack.auto_title.regular",
+                "vars": {
+                  "name": "Ліна"
+                },
+                "cb": "wiz:title:0"
+              }
+            ],
+            [
+              {
+                "t": "scenes.new_pack.btn.custom_link",
+                "cb": "wiz:link"
+              }
+            ],
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "note": "Кнопка зі старого кроку (уже відповіли або майстер закрито) нічого не робить і лише каже про це:"
+      },
+      {
+        "tap": {
+          "t": "scenes.new_pack.custom_emoji"
+        }
+      },
+      {
+        "bot": {
+          "condition": "питання вже не поточне (майстер пішов далі, закрився чи бот перезапустився)",
+          "toast": {
+            "t": "scenes.stale"
+          },
+          "source": "scenes/index.js:83"
+        }
+      },
+      {
+        "note": "Разом із підказкою з цього повідомлення зникають кнопки (scenes/index.js:84)."
+      }
+    ]
+  },
+  {
+    "id": "pack-new-emoji",
+    "group": "Створення паку",
+    "title": "/new — пак емодзі",
+    "summary": "Емодзі або адаптивні емодзі: та сама послідовність",
+    "source": [
+      "scenes/pack-new.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "/new"
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "scenes.new_pack.pack_type"
+          },
+          "source": "scenes/pack-new.js:204",
+          "keyboard": [
+            [
+              {
+                "t": "scenes.new_pack.regular",
+                "style": "primary",
+                "cb": "wiz:type:regular"
+              }
+            ],
+            [
+              {
+                "t": "scenes.new_pack.custom_emoji",
+                "cb": "wiz:type:custom_emoji"
+              }
+            ],
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "tap": {
+          "t": "scenes.new_pack.custom_emoji"
+        }
+      },
+      {
+        "note": "Адаптивних емодзі на цьому кроці немає: слово мало кому зрозуміле. Їх створює /new adaptive, а копія адаптивного паку лишається адаптивною."
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "scenes.new_pack.pack_title"
+          },
+          "source": "scenes/pack-new.js:280",
+          "keyboard": [
+            [
+              {
+                "t": "scenes.new_pack.auto_title.custom_emoji",
+                "vars": {
+                  "name": "Ліна"
+                },
+                "cb": "wiz:title:0"
+              }
+            ],
+            [
+              {
+                "t": "scenes.new_pack.btn.custom_link",
+                "cb": "wiz:link"
+              }
+            ],
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ],
+          "edit": true
+        }
+      },
+      {
+        "user": "Емодзі Ліни"
+      },
+      {
+        "note": "Поки пак створюється (заглушка вантажиться в Telegram):"
+      },
+      {
+        "bot": {
+          "text": {
+            "raw": "⏳"
+          },
+          "temp": "коли заглушку завантажено",
+          "source": "scenes/pack-new.js:123"
+        }
+      },
+      {
+        "bot": {
+          "condition": "Telegram тримає запит (ліміт) — «⏳» на цей час каже, скільки чекати, і що бот продовжить сам",
+          "edit": true,
+          "text": {
+            "t": "sticker.add.rate_limit_wait",
+            "vars": {
+              "seconds": 12
+            }
+          },
+          "temp": "коли заглушку завантажено",
+          "source": "scenes/pack-new.js:129"
+        }
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "scenes.new_pack.ok",
+            "vars": {
+              "title": "Емодзі Ліни",
+              "link": "t.me/addemoji/emodzi_liny_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addemoji/emodzi_liny_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.manage",
+                "cb": "pack_menu:65f1c0ffee0000000000c3d4",
+                "go": "pack-menu-owner"
+              }
+            ]
+          ],
+          "source": "scenes/pack-new.js:762"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pack-new-custom-name",
+    "group": "Створення паку",
+    "title": "/new — своя адреса паку",
+    "summary": "Спершу адреса t.me/addstickers/…, потім назва",
+    "source": [
+      "scenes/pack-new.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "note": "Після вибору типу (pack-new-stickers)."
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "scenes.new_pack.pack_title"
+          },
+          "source": "scenes/pack-new.js:280",
+          "keyboard": [
+            [
+              {
+                "t": "scenes.new_pack.auto_title.regular",
+                "vars": {
+                  "name": "Ліна"
+                },
+                "cb": "wiz:title:0"
+              }
+            ],
+            [
+              {
+                "t": "scenes.new_pack.btn.custom_link",
+                "cb": "wiz:link"
+              }
+            ],
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "tap": {
+          "t": "scenes.new_pack.btn.custom_link"
+        }
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": [
+            {
+              "t": "scenes.new_pack.pack_name"
+            },
+            "\n\n",
+            {
+              "t": "scenes.new_pack.pack_name_first"
+            }
+          ],
+          "source": "scenes/pack-new.js:369",
+          "keyboard": [
+            [
+              {
+                "t": "scenes.btn.back",
+                "cb": "wiz:back"
+              }
+            ],
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ],
+          "edit": true
+        }
+      },
+      {
+        "note": "Адресу бот питає одразу, у тому ж повідомленні, з поясненням, чому адреса раніше за назву. «‹ Назад» повертає питання про назву на місці — якщо передумав про свою адресу."
+      },
+      {
+        "tap": {
+          "t": "scenes.btn.back"
+        }
+      },
+      {
+        "bot": {
+          "edit": true,
+          "text": {
+            "t": "scenes.new_pack.pack_title"
+          },
+          "keyboard": [
+            [
+              {
+                "t": "scenes.new_pack.auto_title.regular",
+                "vars": {
+                  "name": "Ліна"
+                },
+                "cb": "wiz:title:0"
+              }
+            ],
+            [
+              {
+                "t": "scenes.new_pack.btn.custom_link",
+                "cb": "wiz:link"
+              }
+            ],
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ],
+          "source": "scenes/pack-new.js:389"
+        }
+      },
+      {
+        "note": "Або пишеш адресу:"
+      },
+      {
+        "user": "kotyky"
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "scenes.new_pack.pack_title"
+          },
+          "source": "scenes/pack-new.js:280",
+          "keyboard": [
+            [
+              {
+                "t": "scenes.new_pack.auto_title.regular",
+                "vars": {
+                  "name": "Ліна"
+                },
+                "cb": "wiz:title:0"
+              }
+            ],
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "note": "Тепер без «🔗 Своя адреса паку»: адресу вже задано."
+      },
+      {
+        "user": "Котики Ліни"
+      },
+      {
+        "note": "Поки пак створюється (заглушка вантажиться в Telegram):"
+      },
+      {
+        "bot": {
+          "text": {
+            "raw": "⏳"
+          },
+          "temp": "коли заглушку завантажено",
+          "source": "scenes/pack-new.js:123"
+        }
+      },
+      {
+        "bot": {
+          "condition": "Telegram тримає запит (ліміт) — «⏳» на цей час каже, скільки чекати, і що бот продовжить сам",
+          "edit": true,
+          "text": {
+            "t": "sticker.add.rate_limit_wait",
+            "vars": {
+              "seconds": 12
+            }
+          },
+          "temp": "коли заглушку завантажено",
+          "source": "scenes/pack-new.js:129"
+        }
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "scenes.new_pack.ok",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.manage",
+                "cb": "pack_menu:65f1c0ffee0000000000a1b2",
+                "go": "pack-menu-owner"
+              }
+            ]
+          ],
+          "source": "scenes/pack-new.js:762"
+        }
+      },
+      {
+        "note": "До адреси бот сам дописує «_by_fStikBot»."
+      },
+      {
+        "user": "котики!!"
+      },
+      {
+        "bot": {
+          "condition": "з адреси нічого не лишилося після очищення — лише причина, правила вже відомі",
+          "reply_to": true,
+          "text": {
+            "t": "scenes.new_pack.error.telegram.name_invalid"
+          },
+          "source": "scenes/pack-new.js:335",
+          "keyboard": [
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "user": "kotyky"
+      },
+      {
+        "bot": {
+          "condition": "адреса зайнята",
+          "reply_to": true,
+          "text": {
+            "t": "scenes.new_pack.error.telegram.name_occupied"
+          },
+          "source": "scenes/pack-new.js:335",
+          "keyboard": [
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "note": "Без своєї адреси бот перебирає кілька автоматичних варіантів; коли всі відхилено, приходить одне повідомлення: причина, порожній рядок і scenes.new_pack.pack_name."
+      }
+    ]
+  },
+  {
+    "id": "pack-new-errors",
+    "group": "Створення паку",
+    "title": "/new — помилки створення",
+    "summary": "Що бачить людина, коли Telegram не створив пак",
+    "source": [
+      "scenes/pack-new.js",
+      "utils/telegram-error.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "note": "Після введення назви, замість меню паку."
+      },
+      {
+        "bot": {
+          "condition": "не вдалося завантажити заглушку (після ~3 хв очікування ліміту)",
+          "reply_to": true,
+          "text": {
+            "t": "scenes.new_pack.error.telegram.upload_failed"
+          },
+          "source": "scenes/pack-new.js:697"
+        }
+      },
+      {
+        "bot": {
+          "condition": "Telegram обмежив частоту (ліміт до 2 хв)",
+          "reply_to": true,
+          "text": {
+            "t": "error.rate_limit_seconds",
+            "vars": {
+              "seconds": 42
+            }
+          },
+          "source": "scenes/pack-new.js:409"
+        }
+      },
+      {
+        "bot": {
+          "condition": "Telegram недоступний",
+          "reply_to": true,
+          "text": {
+            "t": "error.telegram_reasons.telegram_unavailable"
+          },
+          "source": "scenes/pack-new.js:409"
+        }
+      },
+      {
+        "bot": {
+          "condition": "невідома помилка",
+          "reply_to": true,
+          "text": {
+            "t": "error.unknown"
+          },
+          "source": "scenes/pack-new.js:409"
+        }
+      },
+      {
+        "note": "Перед кожною з цих помилок було «⏳» (як у pack-new-stickers); кнопки останнього питання прибрано ще до нього, клавіатури під полем вводу немає. Якщо адреса була своя — бот знову питає адресу (з «Скасувати» під питанням)."
+      }
+    ]
+  },
+  {
+    "id": "pack-new-inline-exists",
+    "group": "Створення паку",
+    "title": "«➕ Новий пак» у вкладці «Інлайн» (стара кнопка)",
+    "summary": "Другий інлайн-пак створити не можна: бот вибирає наявний",
+    "source": [
+      "bot/commands.js",
+      "scenes/pack-new.js",
+      "handlers/packs.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "note": "Досяжно лише з кнопки new_pack:inline у старому повідомленні /packs: зараз у вкладці «Інлайн» кнопки «➕ Новий пак» немає (handlers/packs.js:152), а інлайн-пак створюється сам при відкритті вкладки."
+      },
+      {
+        "tap": {
+          "t": "cmd.start.btn.new"
+        }
+      },
+      {
+        "note": "Вибору типу немає — одразу назва; без кнопки «🔗 Своя адреса паку»."
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "scenes.new_pack.pack_title"
+          },
+          "source": "scenes/pack-new.js:280",
+          "keyboard": [
+            [
+              {
+                "t": "scenes.new_pack.auto_title.regular",
+                "vars": {
+                  "name": "Ліна"
+                },
+                "cb": "wiz:title:0"
+              }
+            ],
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "user": "Мої гіфки"
+      },
+      {
+        "bot": {
+          "condition": "інлайн-пак уже є (майже завжди)",
+          "text": {
+            "t": "scenes.new_pack.error.inline_exists",
+            "vars": {
+              "title": "Інлайн-пак"
+            }
+          },
+          "source": "scenes/pack-new.js:687",
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.send_to_chat",
+                "switch_inline": "",
+                "go": "inline-query"
+              },
+              {
+                "t": "callback.pack.btn.manage",
+                "cb": "pack_menu:65f1c0ffee0000000000e5f6",
+                "go": "pack-menu-owner"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "note": "Під текстом — кнопки наявного інлайн-паку: «Надіслати в чат» і «⚙️ Керувати». Наявний інлайн-пак стає вибраним. Якщо інлайн-паку ще немає — він створюється з цією назвою без «⏳», і приходить картка з кнопками:"
+      },
+      {
+        "bot": {
+          "condition": "інлайн-паку ще не було",
+          "text": {
+            "t": "scenes.new_pack.ok",
+            "vars": {
+              "title": "Мої гіфки",
+              "link": "t.me/fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.send_to_chat",
+                "switch_inline": ""
+              },
+              {
+                "t": "callback.pack.btn.manage",
+                "cb": "pack_menu:65f1c0ffee0000000000e5f6",
+                "go": "pack-menu-owner"
+              }
+            ]
+          ],
+          "source": "scenes/pack-new.js:762"
+        }
+      }
+    ]
+  }
+]

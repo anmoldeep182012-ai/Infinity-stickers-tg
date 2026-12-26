@@ -1,0 +1,1240 @@
+[
+  {
+    "id": "pack-rename",
+    "group": "Налаштування паку",
+    "title": "Перейменувати пак",
+    "summary": "«✏️ Перейменувати» в меню паку: питання — у самій картці, після назви картка повертається з новою назвою",
+    "source": [
+      "scenes/pack-rename.js",
+      "scenes/index.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "tap": {
+          "t": "callback.pack.btn.rename"
+        }
+      },
+      {
+        "bot": {
+          "text": [
+            {
+              "t": "scenes.rename.enter_name",
+              "vars": {
+                "title": "Котики Ліни",
+                "link": "t.me/addstickers/kotyky_by_fStikBot"
+              }
+            },
+            {
+              "t": "scenes.rename.max",
+              "vars": {
+                "max": 35
+              }
+            },
+            "\n",
+            {
+              "t": "scenes.rename.suffix",
+              "vars": {
+                "botUsername": "fStikBot"
+              }
+            }
+          ],
+          "source": "scenes/pack-rename.js:63",
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.boost",
+                "cb": "boost:<id>",
+                "go": "pack-boost"
+              },
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ],
+          "edit": true
+        }
+      },
+      {
+        "note": "Картка паку сама стає питанням (utils/scene-exit.js askOnCard) — раніше питання приходило під нею, і в чаті було дві картки одного паку. Без великого прев’ю посилання."
+      },
+      {
+        "user": "Котики Ліни 2.0"
+      },
+      {
+        "bot": {
+          "text": [
+            {
+              "t": "scenes.rename.success"
+            },
+            "\n\n",
+            {
+              "t": "callback.pack.set_pack",
+              "vars": {
+                "title": "Котики Ліни 2.0 :: @fStikBot",
+                "link": "t.me/addstickers/kotyky_by_fStikBot"
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.open_studio",
+                "webapp": "https://studio.fstik.app/pack/kotyky_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.boost",
+                "cb": "boost:65f1c0ffee0000000000a1b2",
+                "go": "pack-boost"
+              },
+              {
+                "t": "callback.pack.btn.rename",
+                "cb": "rename_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-rename"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.catalog",
+                "cb": "catalog:publish:65f1c0ffee0000000000a1b2",
+                "go": "catalog-publish"
+              },
+              {
+                "t": "callback.pack.btn.coedit",
+                "cb": "coedit:65f1c0ffee0000000000a1b2",
+                "go": "coedit-invite"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.frame",
+                "cb": "set_frame:65f1c0ffee0000000000a1b2",
+                "go": "pack-frame"
+              },
+              {
+                "t": "callback.pack.btn.emoji",
+                "vars": {
+                  "emoji": "🌟"
+                },
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2",
+                "go": "pack-emoji"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.hide",
+                "cb": "hide_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-hide"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:list:regular:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "scenes/pack-rename.js:125",
+          "edit": true
+        }
+      },
+      {
+        "note": "Питання знову стає карткою паку з рядком про перейменування (якщо те повідомлення вже не змінити — нова картка, а в старого зникає кнопка). Одразу після перейменування назва показана так, як її має Telegram: без бусту — з « :: @fStikBot» у кінці, щоб ніхто не подумав, що хвіст зник. В інших місцях бот показує назву без нього."
+      },
+      {
+        "bot": {
+          "condition": "назва довша за ліміт (30 символів без бусту, 64 з бустом) — її обрізано, і тепер про це сказано",
+          "text": [
+            {
+              "t": "scenes.rename.success"
+            },
+            "\n",
+            {
+              "t": "scenes.rename.cut",
+              "vars": {
+                "max": 30
+              }
+            },
+            "\n\n",
+            {
+              "t": "callback.pack.set_pack",
+              "vars": {
+                "title": "Котики Ліни — найкращі котики  :: @fStikBot",
+                "link": "t.me/addstickers/kotyky_by_fStikBot"
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.open_studio",
+                "webapp": "https://studio.fstik.app/pack/kotyky_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.boost",
+                "cb": "boost:65f1c0ffee0000000000a1b2",
+                "go": "pack-boost"
+              },
+              {
+                "t": "callback.pack.btn.rename",
+                "cb": "rename_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-rename"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.catalog",
+                "cb": "catalog:publish:65f1c0ffee0000000000a1b2",
+                "go": "catalog-publish"
+              },
+              {
+                "t": "callback.pack.btn.coedit",
+                "cb": "coedit:65f1c0ffee0000000000a1b2",
+                "go": "coedit-invite"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.frame",
+                "cb": "set_frame:65f1c0ffee0000000000a1b2",
+                "go": "pack-frame"
+              },
+              {
+                "t": "callback.pack.btn.emoji",
+                "vars": {
+                  "emoji": "🌟"
+                },
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2",
+                "go": "pack-emoji"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.hide",
+                "cb": "hide_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-hide"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:list:regular:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "scenes/pack-rename.js:125",
+          "edit": true
+        }
+      },
+      {
+        "bot": {
+          "condition": "Telegram відхилив назву — можна надіслати іншу (питання з «Скасувати» лишається вище)",
+          "text": {
+            "t": "error.unknown"
+          },
+          "source": "scenes/pack-rename.js:89"
+        }
+      },
+      {
+        "bot": {
+          "condition": "пак видалено в Telegram",
+          "text": {
+            "t": "callback.pack.answerCbQuer.not_found"
+          },
+          "source": "scenes/pack-rename.js:85"
+        }
+      },
+      {
+        "bot": {
+          "condition": "пак уже видалено з бази",
+          "toast": {
+            "t": "callback.pack.answerCbQuer.not_found"
+          },
+          "source": "scenes/pack-rename.js:29"
+        }
+      },
+      {
+        "tap": {
+          "t": "scenes.btn.cancel"
+        }
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "callback.pack.set_pack",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.open_studio",
+                "webapp": "https://studio.fstik.app/pack/kotyky_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.boost",
+                "cb": "boost:65f1c0ffee0000000000a1b2",
+                "go": "pack-boost"
+              },
+              {
+                "t": "callback.pack.btn.rename",
+                "cb": "rename_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-rename"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.catalog",
+                "cb": "catalog:publish:65f1c0ffee0000000000a1b2",
+                "go": "catalog-publish"
+              },
+              {
+                "t": "callback.pack.btn.coedit",
+                "cb": "coedit:65f1c0ffee0000000000a1b2",
+                "go": "coedit-invite"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.frame",
+                "cb": "set_frame:65f1c0ffee0000000000a1b2",
+                "go": "pack-frame"
+              },
+              {
+                "t": "callback.pack.btn.emoji",
+                "vars": {
+                  "emoji": "🌟"
+                },
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2",
+                "go": "pack-emoji"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.hide",
+                "cb": "hide_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-hide"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:list:regular:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "scenes/index.js:117",
+          "edit": true
+        }
+      },
+      {
+        "note": "«Скасувати» повертає питання назад у картку паку на тому ж місці."
+      },
+      {
+        "bot": {
+          "condition": "надіслано не текст (фото, стікер) — питання ще раз",
+          "reply_to": true,
+          "text": [
+            {
+              "t": "scenes.rename.enter_name",
+              "vars": {
+                "title": "Котики Ліни",
+                "link": "t.me/addstickers/kotyky_by_fStikBot"
+              }
+            },
+            {
+              "t": "scenes.rename.max",
+              "vars": {
+                "max": 35
+              }
+            },
+            "\n",
+            {
+              "t": "scenes.rename.suffix",
+              "vars": {
+                "botUsername": "fStikBot"
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.boost",
+                "cb": "boost:<id>",
+                "go": "pack-boost"
+              },
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ],
+          "source": "scenes/index.js:498"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pack-delete",
+    "group": "Налаштування паку",
+    "title": "Видалити пак",
+    "summary": "Доступно лише для прихованого паку",
+    "source": [
+      "scenes/pack-delete.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "note": "Старт — меню прихованого паку (pack-hide)."
+      },
+      {
+        "tap": {
+          "t": "callback.pack.btn.delete"
+        }
+      },
+      {
+        "note": "Меню прихованого паку саме стає питанням (раніше його видаляли й питали новим повідомленням)."
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "scenes.delete_pack.enter",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "source": "scenes/pack-delete.js:93",
+          "keyboard": [
+            [
+              {
+                "t": "scenes.delete_pack.confirm",
+                "cb": "wiz:delete",
+                "style": "danger"
+              }
+            ],
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ],
+          "edit": true
+        }
+      },
+      {
+        "tap": {
+          "t": "scenes.delete_pack.confirm"
+        }
+      },
+      {
+        "note": "Питання стає відповіддю: те саме повідомлення змінюється на «Пак видалено» з кнопкою до списку паків."
+      },
+      {
+        "bot": {
+          "text": [
+            {
+              "t": "scenes.delete_pack.success"
+            },
+            {
+              "raw": "\n\n📦 <b>Котики Ліни</b>"
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:null",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "scenes/pack-delete.js:42",
+          "edit": true
+        }
+      },
+      {
+        "note": "Якщо пак був вибраним, вибору більше немає — наступне фото попросить вибрати чи створити пак."
+      },
+      {
+        "bot": {
+          "condition": "Telegram не дав видалити (напр., ліміт)",
+          "text": {
+            "t": "error.rate_limit_seconds",
+            "vars": {
+              "seconds": 20
+            }
+          },
+          "source": "scenes/pack-delete.js:110",
+          "keyboard": [
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "note": "Червона кнопка зникає з питання; лишається «Скасувати» під помилкою — назад до картки паку. Спробувати ще раз — знову «Видалити» в меню паку."
+      },
+      {
+        "bot": {
+          "condition": "пак не знайдено або вже видалено (старе меню) — режим одразу закривається",
+          "toast": {
+            "t": "callback.pack.answerCbQuer.not_found"
+          },
+          "source": "scenes/pack-delete.js:72"
+        }
+      },
+      {
+        "bot": {
+          "condition": "пак не твій (старе меню)",
+          "toast": {
+            "t": "coedit.no_rights"
+          },
+          "source": "scenes/pack-delete.js:60"
+        }
+      },
+      {
+        "tap": {
+          "t": "scenes.btn.cancel"
+        }
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "callback.pack.hidden",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.restore",
+                "cb": "hide_pack:65f1c0ffee0000000000a1b2",
+                "style": "success",
+                "go": "pack-hide"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.delete",
+                "cb": "delete_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-delete"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:hidden:regular:0",
+                "go": "pack-hide"
+              }
+            ]
+          ],
+          "source": "scenes/index.js:117",
+          "edit": true
+        }
+      },
+      {
+        "note": "«Скасувати» повертає питання назад у меню прихованого паку на тому ж місці. Написане замість тапу («так») отримує питання ще раз — з червоною кнопкою."
+      }
+    ]
+  },
+  {
+    "id": "pack-frame",
+    "group": "Налаштування паку",
+    "title": "Форма стікерів (/frame)",
+    "summary": "Заокруглення кутів для нових стікерів; поточна форма з ✓; з меню паку — назад до картки",
+    "source": [
+      "scenes/pack-frame.js",
+      "scenes/index.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "tap": {
+          "t": "callback.pack.btn.frame"
+        }
+      },
+      {
+        "note": "Або /frame. З меню паку діє на той пак, з чийого меню натиснуто (set_frame:<id>); /frame — на вибраний."
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "scenes.frame.select_type",
+            "vars": {
+              "example": "https://telegra.ph/file/5267f02e571399ba02b84.png"
+            }
+          },
+          "source": "scenes/pack-frame.js:67",
+          "keyboard": [
+            [
+              {
+                "t": "scenes.frame.types.lite",
+                "cb": "wiz:frame:lite"
+              }
+            ],
+            [
+              {
+                "t": "scenes.frame.types.medium",
+                "cb": "wiz:frame:medium"
+              }
+            ],
+            [
+              {
+                "t": "scenes.frame.types.rounded",
+                "cb": "wiz:frame:rounded"
+              }
+            ],
+            [
+              {
+                "label": [
+                  "✓ ",
+                  {
+                    "t": "scenes.frame.types.square"
+                  }
+                ],
+                "cb": "wiz:frame:square"
+              }
+            ],
+            [
+              {
+                "t": "scenes.frame.types.circle",
+                "cb": "wiz:frame:circle"
+              }
+            ],
+            [
+              {
+                "t": "scenes.btn.cancel",
+                "cb": "scene:cancel"
+              }
+            ]
+          ],
+          "edit": true,
+          "condition": "відкрито з меню паку — картка стає питанням; /frame — нове повідомлення"
+        }
+      },
+      {
+        "note": "Форми — по одній у ряд: утрьох у ряд вони обрізались на телефоні, а «✓ Ледь заокруглені» в кількох мовах не влазить і вдвох. Підписи без кодів і без нумерації; поточна форма позначена «✓ » (без власної — «Квадратні»). У повідомленні — прев’ю картинки з прикладами форм (невидиме посилання)."
+      },
+      {
+        "tap": {
+          "t": "scenes.frame.types.rounded"
+        }
+      },
+      {
+        "bot": {
+          "condition": "відкрито з меню паку — назад до картки, з рядком про вибір",
+          "text": [
+            {
+              "t": "scenes.frame.selected",
+              "vars": {
+                "type": {
+                  "t": "scenes.frame.types.rounded"
+                }
+              }
+            },
+            "\n",
+            {
+              "t": "callback.pack.set_pack",
+              "vars": {
+                "title": "Котики Ліни",
+                "link": "t.me/addstickers/kotyky_by_fStikBot"
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.open_studio",
+                "webapp": "https://studio.fstik.app/pack/kotyky_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.boost",
+                "cb": "boost:65f1c0ffee0000000000a1b2",
+                "go": "pack-boost"
+              },
+              {
+                "t": "callback.pack.btn.rename",
+                "cb": "rename_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-rename"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.catalog",
+                "cb": "catalog:publish:65f1c0ffee0000000000a1b2",
+                "go": "catalog-publish"
+              },
+              {
+                "t": "callback.pack.btn.coedit",
+                "cb": "coedit:65f1c0ffee0000000000a1b2",
+                "go": "coedit-invite"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.frame",
+                "cb": "set_frame:65f1c0ffee0000000000a1b2",
+                "go": "pack-frame"
+              },
+              {
+                "t": "callback.pack.btn.emoji",
+                "vars": {
+                  "emoji": "🌟"
+                },
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2",
+                "go": "pack-emoji"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.hide",
+                "cb": "hide_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-hide"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:list:regular:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "scenes/pack-frame.js:93",
+          "edit": true
+        }
+      },
+      {
+        "note": "Питання стає відповіддю: та сама картка знову показує меню паку, з рядком про вибір."
+      },
+      {
+        "bot": {
+          "condition": "відкрито командою /frame",
+          "text": {
+            "t": "scenes.frame.selected",
+            "vars": {
+              "type": {
+                "t": "scenes.frame.types.rounded"
+              }
+            }
+          },
+          "source": "scenes/pack-frame.js:88",
+          "edit": true
+        }
+      },
+      {
+        "bot": {
+          "condition": "пак не вибрано (замість питання)",
+          "text": {
+            "t": "cmd.emoji.no_pack_selected"
+          },
+          "source": "scenes/pack-frame.js:61",
+          "keyboard": [
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:null",
+                "go": "packs-list"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "bot": {
+          "condition": "вибраний чужий пак з роллю «лише додає»",
+          "text": {
+            "t": "coedit.no_rights"
+          },
+          "source": "scenes/pack-frame.js:65",
+          "edit": true
+        }
+      },
+      {
+        "bot": {
+          "condition": "не вдалося зберегти",
+          "text": {
+            "t": "error.unknown"
+          },
+          "source": "scenes/pack-frame.js:85",
+          "edit": true
+        }
+      },
+      {
+        "tap": {
+          "t": "scenes.btn.cancel"
+        }
+      },
+      {
+        "bot": {
+          "condition": "відкрито з меню паку",
+          "text": {
+            "t": "callback.pack.set_pack",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.open_studio",
+                "webapp": "https://studio.fstik.app/pack/kotyky_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.boost",
+                "cb": "boost:65f1c0ffee0000000000a1b2",
+                "go": "pack-boost"
+              },
+              {
+                "t": "callback.pack.btn.rename",
+                "cb": "rename_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-rename"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.catalog",
+                "cb": "catalog:publish:65f1c0ffee0000000000a1b2",
+                "go": "catalog-publish"
+              },
+              {
+                "t": "callback.pack.btn.coedit",
+                "cb": "coedit:65f1c0ffee0000000000a1b2",
+                "go": "coedit-invite"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.frame",
+                "cb": "set_frame:65f1c0ffee0000000000a1b2",
+                "go": "pack-frame"
+              },
+              {
+                "t": "callback.pack.btn.emoji",
+                "vars": {
+                  "emoji": "🌟"
+                },
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2",
+                "go": "pack-emoji"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.hide",
+                "cb": "hide_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-hide"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:list:regular:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "scenes/index.js:117",
+          "edit": true
+        }
+      },
+      {
+        "bot": {
+          "condition": "відкрито командою /frame",
+          "text": {
+            "t": "cmd.start.hint",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "remove_keyboard": true,
+          "source": "utils/scene-exit.js:18"
+        }
+      },
+      {
+        "note": "З меню паку «Скасувати» повертає картку на місці; після /frame кнопки з питання зникають, а відповідь — новим повідомленням."
+      }
+    ]
+  },
+  {
+    "id": "pack-boost",
+    "group": "Налаштування паку",
+    "title": "Буст паку",
+    "summary": "«⚡ Буст» у меню: підтвердження з одним рядком того, що дає буст",
+    "source": [
+      "handlers/pack-boost.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "tap": {
+          "t": "callback.pack.btn.boost"
+        }
+      },
+      {
+        "bot": {
+          "condition": "є кредити",
+          "edit": true,
+          "text": {
+            "t": "scenes.boost.sure",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot",
+              "balance": 3,
+              "titleSuffix": " :: @fStikBot",
+              "titleMaxBoost": 64
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "scenes.boost.btn.yes",
+                "cb": "boost:yes:65f1c0ffee0000000000a1b2",
+                "style": "primary"
+              },
+              {
+                "t": "scenes.boost.btn.no",
+                "cb": "boost:no:65f1c0ffee0000000000a1b2"
+              }
+            ]
+          ],
+          "source": "handlers/pack-boost.js:137"
+        }
+      },
+      {
+        "tap": {
+          "t": "scenes.boost.btn.yes"
+        }
+      },
+      {
+        "bot": {
+          "edit": true,
+          "text": [
+            {
+              "t": "scenes.boost.success",
+              "vars": {
+                "title": "Котики Ліни",
+                "link": "t.me/addstickers/kotyky_by_fStikBot"
+              }
+            },
+            "\n\n",
+            {
+              "t": "callback.pack.set_pack",
+              "vars": {
+                "title": "Котики Ліни",
+                "link": "t.me/addstickers/kotyky_by_fStikBot"
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.open_studio",
+                "webapp": "https://studio.fstik.app/pack/kotyky_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.boost_on",
+                "cb": "pack_boosted:65f1c0ffee0000000000a1b2"
+              },
+              {
+                "t": "callback.pack.btn.rename",
+                "cb": "rename_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-rename"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.catalog",
+                "cb": "catalog:publish:65f1c0ffee0000000000a1b2",
+                "go": "catalog-publish"
+              },
+              {
+                "t": "callback.pack.btn.coedit",
+                "cb": "coedit:65f1c0ffee0000000000a1b2",
+                "go": "coedit-invite"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.frame",
+                "cb": "set_frame:65f1c0ffee0000000000a1b2",
+                "go": "pack-frame"
+              },
+              {
+                "t": "callback.pack.btn.emoji",
+                "vars": {
+                  "emoji": "🌟"
+                },
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2",
+                "go": "pack-emoji"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.hide",
+                "cb": "hide_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-hide"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:list:regular:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "handlers/pack-boost.js:96"
+        }
+      },
+      {
+        "note": "Успіх — один рядок над меню паку; «⚡ Буст» стає «⚡ Буст ✓» на тому ж місці. Суфікс « :: @fStikBot» знімається з назви одразу (якщо Telegram не дав — його прибере наступне перейменування)."
+      },
+      {
+        "tap": {
+          "t": "scenes.boost.btn.no"
+        }
+      },
+      {
+        "bot": {
+          "edit": true,
+          "text": [
+            {
+              "t": "callback.pack.set_pack",
+              "vars": {
+                "title": "Котики Ліни",
+                "link": "t.me/addstickers/kotyky_by_fStikBot"
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/kotyky_by_fStikBot"
+              },
+              {
+                "t": "callback.pack.btn.open_studio",
+                "webapp": "https://studio.fstik.app/pack/kotyky_by_fStikBot"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.boost",
+                "cb": "boost:65f1c0ffee0000000000a1b2",
+                "go": "pack-boost"
+              },
+              {
+                "t": "callback.pack.btn.rename",
+                "cb": "rename_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-rename"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.catalog",
+                "cb": "catalog:publish:65f1c0ffee0000000000a1b2",
+                "go": "catalog-publish"
+              },
+              {
+                "t": "callback.pack.btn.coedit",
+                "cb": "coedit:65f1c0ffee0000000000a1b2",
+                "go": "coedit-invite"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.frame",
+                "cb": "set_frame:65f1c0ffee0000000000a1b2",
+                "go": "pack-frame"
+              },
+              {
+                "t": "callback.pack.btn.emoji",
+                "vars": {
+                  "emoji": "🌟"
+                },
+                "cb": "pack_emoji:65f1c0ffee0000000000a1b2",
+                "go": "pack-emoji"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.btn.hide",
+                "cb": "hide_pack:65f1c0ffee0000000000a1b2",
+                "go": "pack-hide"
+              }
+            ],
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:list:regular:0",
+                "go": "packs-list"
+              }
+            ]
+          ],
+          "source": "handlers/pack-boost.js:38"
+        }
+      },
+      {
+        "bot": {
+          "condition": "кредитів 0",
+          "edit": true,
+          "text": {
+            "t": "scenes.boost.sure",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot",
+              "balance": 0,
+              "titleSuffix": " :: @fStikBot",
+              "titleMaxBoost": 64
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "scenes.boost.btn.buy",
+                "cb": "donate:topup:65f1c0ffee0000000000a1b2",
+                "style": "primary",
+                "go": "boost-buy"
+              },
+              {
+                "t": "scenes.boost.btn.no",
+                "cb": "pack_menu:65f1c0ffee0000000000a1b2"
+              }
+            ]
+          ],
+          "source": "handlers/pack-boost.js:137"
+        }
+      },
+      {
+        "note": "«Купити буст» відкриває вибір кредитів і запам’ятовує цей пак — після оплати бот запропонує буст одним натиском (boost-buy). «Скасувати» тут повертає меню паку."
+      },
+      {
+        "bot": {
+          "condition": "два натискання за 3 с",
+          "toast": {
+            "t": "error.rate_limit"
+          },
+          "source": "handlers/pack-boost.js:56"
+        }
+      },
+      {
+        "bot": {
+          "condition": "кредити витрачено в іншому місці (стара кнопка «Так»)",
+          "toast": {
+            "t": "scenes.boost.error.no_credits"
+          },
+          "source": "handlers/pack-boost.js:85"
+        }
+      },
+      {
+        "bot": {
+          "edit": true,
+          "text": {
+            "t": "scenes.boost.sure",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot",
+              "balance": 0,
+              "titleSuffix": " :: @fStikBot",
+              "titleMaxBoost": 64
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "scenes.boost.btn.buy",
+                "cb": "donate:topup:65f1c0ffee0000000000a1b2",
+                "style": "primary",
+                "go": "boost-buy"
+              },
+              {
+                "t": "scenes.boost.btn.no",
+                "cb": "pack_menu:65f1c0ffee0000000000a1b2"
+              }
+            ]
+          ],
+          "source": "handlers/pack-boost.js:86"
+        }
+      },
+      {
+        "note": "Раніше — модальне «Поповнити: /donate», яке не натиснеш, а кнопка лишалась. Тепер екран сам стає станом «кредитів 0» з «Купити буст»."
+      },
+      {
+        "bot": {
+          "condition": "пак уже бустнуто",
+          "toast": {
+            "t": "callback.pack.answerCbQuer.boosted"
+          },
+          "source": "handlers/pack-boost.js:67"
+        }
+      },
+      {
+        "bot": {
+          "condition": "пак видалено",
+          "toast": {
+            "t": "callback.pack.answerCbQuer.not_found"
+          },
+          "source": "handlers/pack-boost.js:20"
+        }
+      }
+    ]
+  }
+]

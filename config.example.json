@@ -1,0 +1,8 @@
+{
+  "mainAdminId": 0,
+  "logChatId": 0,
+  "stickerLinkPrefix": "t.me/addstickers/",
+  "emojiLinkPrefix": "t.me/addemoji/",
+  "charTitleMax": 35,
+  "premiumCharTitleMax": 64
+}

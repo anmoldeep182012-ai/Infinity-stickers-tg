@@ -1,0 +1,209 @@
+[
+  {
+    "id": "bot-profile",
+    "group": "Онбординг",
+    "title": "Порожній чат до «Start»",
+    "summary": "Назва й опис бота, які Telegram показує до першого повідомлення",
+    "source": [
+      "bot/locale-sync.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "profile": true
+      },
+      {
+        "note": "Короткий опис (description.short) Telegram показує в профілі бота і при поширенні посилання."
+      }
+    ]
+  },
+  {
+    "id": "start-new",
+    "group": "Онбординг",
+    "title": "/start — новий користувач",
+    "summary": "Перший контакт: паків ще немає",
+    "source": [
+      "handlers/start.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "/start"
+      },
+      {
+        "bot": {
+          "condition": "у користувача немає паків",
+          "text": {
+            "t": "cmd.start.enter",
+            "vars": {
+              "name": "Ліна"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "cmd.start.commands.new",
+                "cb": "new_pack:null",
+                "go": "pack-new-stickers"
+              },
+              {
+                "t": "cmd.start.commands.catalog",
+                "url": "https://t.me/fStikBot/catalog"
+              }
+            ]
+          ],
+          "source": "handlers/start.js:55"
+        }
+      },
+      {
+        "note": "Довідка, група й «Про стікер» тепер у меню команд «/» (/help, /group, /about); на /start їх немає."
+      }
+    ]
+  },
+  {
+    "id": "start-returning",
+    "group": "Онбординг",
+    "title": "/start — користувач з паками",
+    "summary": "Повернення: показує, куди підуть стікери",
+    "source": [
+      "handlers/start.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "/start"
+      },
+      {
+        "bot": {
+          "condition": "вибрано пак (не інлайн)",
+          "text": [
+            {
+              "t": "cmd.start.hello",
+              "vars": {
+                "name": "Ліна"
+              }
+            },
+            "\n",
+            {
+              "t": "cmd.start.hint",
+              "vars": {
+                "title": "Котики Ліни",
+                "link": "t.me/addstickers/kotyky_by_fStikBot"
+              }
+            }
+          ],
+          "keyboard": [
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:null",
+                "go": "packs-list"
+              },
+              {
+                "t": "cmd.start.commands.new",
+                "cb": "new_pack:null",
+                "go": "pack-new-stickers"
+              }
+            ]
+          ],
+          "source": "handlers/start.js:55"
+        }
+      },
+      {
+        "note": "Так виглядає вітання, коли вибрано звичайний пак. Без вибраного паку або з інлайн-паком текст — cmd.start.enter, як у start-new (handlers/start.js:10)."
+      },
+      {
+        "user": "привіт"
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "cmd.start.hint",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "https://t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "cmd.start.commands.packs",
+                "cb": "packs:null"
+              },
+              {
+                "t": "cmd.start.commands.new",
+                "cb": "new_pack:null"
+              }
+            ]
+          ],
+          "source": "handlers/start.js:80"
+        }
+      }
+    ]
+  },
+  {
+    "id": "start-add-to-group",
+    "group": "Онбординг",
+    "title": "/group — додати бота в групу",
+    "summary": "Пункт меню «/», що замінив кнопку «Додати в групу» на /start",
+    "source": [
+      "handlers/start.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "/group"
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "cmd.start.add_to_group"
+          },
+          "keyboard": [
+            [
+              {
+                "t": "cmd.start.commands.add_to_group",
+                "url": "https://t.me/fStikBot?startgroup=bot"
+              }
+            ]
+          ],
+          "source": "handlers/start.js:69"
+        }
+      }
+    ]
+  },
+  {
+    "id": "start-group",
+    "group": "Онбординг",
+    "title": "/start у групі",
+    "source": [
+      "handlers/start.js"
+    ],
+    "chat": "group",
+    "steps": [
+      {
+        "user": "/start@fStikBot"
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "cmd.start.group",
+            "vars": {
+              "groupTitle": "Друзі &amp; кава"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "cmd.packs.select_group_pack",
+                "switch_inline_current": "select_group_pack"
+              }
+            ]
+          ],
+          "source": "handlers/start.js:24"
+        }
+      }
+    ]
+  }
+]

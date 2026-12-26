@@ -1,0 +1,549 @@
+---
+language_name: '🇸🇦 العربية'
+name: Infinity Stickers — Stickers & Emoji
+description:
+  long: "أرسل صورة أو فيديو أو GIF، وسأصنع منه ملصقًا أو رمزًا تعبيريًا."
+  short: "ملصقات ورموز تعبيرية من الصور والفيديو وGIF. 🇺🇦"
+ratelimit: "هذه الحزمة مشتركة بين الجميع، لذا تقبل ملفًا واحدًا في الدقيقة."
+cmd:
+  start:
+    enter: |
+      مرحبًا ${name}!
+      أرسل صورة أو فيديو أو GIF، وسأصنع منها ملصقات.
+    group: "مرحبًا ${groupTitle}! أنا أصنع الملصقات والرموز التعبيرية.\n\nلإضافة ملصق إلى حزمة المجموعة، أرسل /ss بالرد على صورة أو فيديو أو GIF أو ملصق. يختار أحد المشرفين حزمة المجموعة من /group_settings.\n"
+    catalog: "<b>🗂 كتالوج الملصقات</b>"
+    commands:
+      ss: '➕ إضافة إلى حزمة المجموعة'
+      packs: '📁 حزمي'
+      group_settings: "⚙️ إعدادات المجموعة"
+      new: '➕ حزمة جديدة'
+      catalog: "🗂 الكتالوج"
+      publish: '📤 نشر'
+      original: "🔎 عن الملصق"
+      round: '⭕ فيديو دائري'
+      clear: '✂️ إزالة الخلفية'
+      lang: '🌐 اللغة'
+      donate: "⚡ Boost"
+      add_to_group: '👥 إضافة إلى مجموعة'
+      guide: '❓ المساعدة'
+      delete: "🗑 حذف ملصق"
+    btn:
+      new: '➕ حزمة جديدة'
+      catalog: "🗂 فتح الكتالوج"
+    hint: 'أرسل صورة أو فيديو أو GIF أو ملصقًا، وسأضيفه إلى <a href="${link}">${title}</a>.'
+    hello: "مرحبًا ${name}!"
+    add_to_group: "أضفني إلى مجموعة. هناك يُصنع الملصق بإرسال /ss ردًا على صورة، ويختار أحد المشرفين حزمة المجموعة من /group_settings."
+  guide:
+    web: "أرسل صورة أو فيديو أو GIF، وسأصنع منه ملصقًا. حزمك موجودة في /packs. لمن هذا الملصق؟ اسأل /about."
+    btn:
+      open: '📖 فتح الدليل'
+      back: "‹ رجوع"
+  inline:
+    switch_pm: '📁 تحديد حزمة'
+  lang:
+    choose: "🌐 اختر لغتك"
+  restore: "لا توجد حزم مخفية. لاسترجاع حزمة، أرسل رابطها أو ملصقًا منها."
+  copy: "أرسل ملصقًا من الحزمة التي تريد نسخها، أو أرسل رابطها."
+  report: "رأيت حزمة تخالف القواعد؟ أرسل رابطها إلى @StickersReportBot."
+  packs:
+    info: |
+      <b>📁 حزمي</b>
+    types:
+      regular: ملصقات
+      custom_emoji: رموز تعبيرية
+      inline: مضمنة
+      shared: "مشتركة"
+    empty: "لا توجد حزم بعد. أرسل صورة، وسنصنع الأولى."
+    empty_tab: "لا شيء هنا بعد."
+    gif_search: "🔎 بحث GIF"
+    gif_on: "أبحث الآن عن GIF. للعودة إلى الملصقات، اختر حزمة."
+    inline_title: حزمة مضمنة
+    select_group_pack_info: |
+      <b>📁 تحديد حزمة</b>
+
+      يمكن للمشرفين اختيار حزمة للمجموعة بالزر أدناه.
+    select_group_pack: تحديد حزمة
+    hidden_btn: '🗄 الحزم المخفية'
+    hidden_info: |
+      <b>🗄 الحزم المخفية</b>
+
+      اضغط على حزمة لاسترجاعها أو حذفها.
+    hidden_empty: 'لا توجد حزم مخفية هنا.'
+    group_admin_only: 'فقط مشرفو المجموعة يمكنهم اختيار حزمة للمجموعة.'
+    page: "الحزم: ${total}، صفحة ${page} من ${pages}"
+  emoji:
+    info: "أرسل <code>/emoji 🌟</code>، وستكون الملصقات الجديدة مع 🌟."
+    no_pack_selected: "اختر حزمة أولًا في /packs."
+    done: تم تغيير الرمز التعبيري.
+    pack_done: "الآن ستكون الملصقات الجديدة مع ${emoji}"
+  paysupport: "لديك سؤال حول الدفع؟ راسل @InfinityXbots."
+  mosaic:
+    enter: |
+      🧩 فسيفساء لحزمة <b>${packTitle}</b>
+
+      أرسل صورة، وسأقسّمها إلى شبكة رموز تعبيرية.
+    no_pack: |
+      الفسيفساء تعمل فقط مع حزمة رموز تعبيرية.
+      اختر حزمتك أدناه أو أنشئ حزمة جديدة.
+    choose_grid: |
+      📐 اختر حجم الشبكة:
+    btn:
+      recommended: "✅ ${rows}×${cols}"
+      option: "${rows}×${cols}، ${total} قطعة"
+      custom: "✏️ حجم مخصص"
+      undo: "🗑 حذف الفسيفساء"
+    custom_prompt: |
+      أدخل حجم الشبكة (مثال: 3x4):
+    custom_invalid: "اكتبها هكذا: 3x4. حتى 10 صفوف وأعمدة، والمجموع حتى 50."
+    no_space: "المتبقي في الحزمة ${freeSlots}، والمطلوب ${total}. اختر شبكة أصغر."
+    blurry_warning: "⚠️ الصورة صغيرة، لذا ستظهر الشبكة ضبابية."
+    uploading: "⏳ جارٍ الرفع ${current}/${total}..."
+    done: "✅ تمت إضافة فسيفساء ${rows}×${cols}."
+    undo_done: "🗑 تمت إزالة الفسيفساء."
+    undo_failed: |
+      ❌ لم أتمكن من حذف بعض الرموز التعبيرية. احذفها يدويًا.
+    reject_media: "الفسيفساء تعمل فقط مع صورة أو ملصق ثابت."
+    prompt: "أرسل صورة، وسأقسّمها إلى شبكة رموز تعبيرية."
+    pack_full: "لم يبقَ في الحزمة مكان إلا لـ ${freeSlots}، وهذا لا يكفي للفسيفساء. أنشئ حزمة جديدة أو اختر أخرى."
+    partial: "بقي ${count} من رموز هذه الفسيفساء في الحزمة: تيليجرام لا يسمح لي بحذفها الآن. اضغط الزر بعد قليل."
+    undo_wait: "⏳ تيليجرام لا يسمح بالحذف الآن. اضغط مجددًا بعد ${seconds} ثانية."
+  privacy: |
+    🔒 لا يحتفظ البوت إلا بما لا يمكنه العمل بدونه.
+    الحزم في Telegram عامة.
+    البوت غير مخصص لمن هم دون 18 عامًا.
+    للأسئلة راسل @InfinityXbots
+  restore_pick: "أي حزمة تريد استرجاعها؟ اضغط عليها، أو أرسل رابطها أو ملصقًا منها."
+donate:
+  menu: |
+    ⚡ 1 رصيد = Boost لحزمة واحدة:
+    • عنوان بلا ${titleSuffix}، حتى ${titleMaxBoost} حرفًا
+    • فيديو حتى 35 ث
+    • ملفاتك أولًا في الدور
+
+    <b>الرصيد:</b> ${balance}
+  invoice_title: "⚡ رصيد Boost: ${amount}"
+  description: "1 رصيد = Boost لحزمة واحدة. عنوان أطول بلا :: @InfinityStickersBot، فيديو حتى 35 ث، وملفاتك تُعالج أولًا."
+  update: "✅ أضفت ${amount} رصيد، والآن في رصيدك ${balance}"
+  error:
+    already_donated: "هذه الدفعة محتسبة بالفعل، كل شيء تمام."
+    not_charged: |
+      لم تتم عملية الدفع وبقيت النجوم لديك. حاول مرة أخرى.
+    charged: |
+      خُصمت النجوم، لكن الرصيد لم يصل بسبب خلل. راسل @InfinityXbots وسنضيفه يدويًا.
+  btn_back: "‹ رجوع"
+  btn_boost_pack: "⚡ Boost لحزمة ${title} (1 رصيد)"
+  btn_resume_copy: "▶️ متابعة النسخ"
+coedit:
+  link_dead: هذا الرابط للحزمة لم يعد يعمل.
+  info: "<b>👥 الوصول المشترك</b> <a href=\"${link}\">${title}</a>\n\nأرسل الرابط بالزر أدناه. كل من يفتحه سينضم إلى الحزمة. ما يمكنهم فعله يحدده زر ⚙️.\n"
+  btn:
+    send: '📤 مشاركة الرابط'
+    reset: "🔁 رابط جديد"
+    activity: '🧾 سجل النشاط'
+    default_role: '⚙️ الجدد: ${role}'
+    clear: '🧹 إزالة الجميع'
+    clear_confirm: '⚠️ نعم، أزل الجميع'
+    remove: '🚫 إزالة من الحزمة'
+    leave: '🚪 مغادرة الحزمة'
+    back: '‹ رجوع'
+    manage: "👥 إدارة الوصول"
+    copy: "📋 نسخ الرابط"
+    leave_confirm: "🚪 نعم، غادر"
+    members: "👥 الأعضاء (${count})"
+  roles:
+    editor: "يضيف ويحذف"
+    contributor: 'يضيف فقط'
+  share: |
+    افتح الرابط واضغط بدء للحصول على وصول إلى حزمة ${title}
+  reset: "🔁 الرابط القديم لم يعد يعمل."
+  member: |
+    <b>👤 ${name}</b>
+
+    <b>الدور:</b> ${role}
+    <b>الانضمام:</b> ${date}
+    <b>الإجراءات خلال 30 يومًا:</b> ${actions}
+  clear_confirm: |
+    هل تريد إغلاق الوصول إلى <b>${title}</b> عن جميع الأعضاء (${count})؟ سيصبح الرابط غير صالح أيضًا.
+  remove_confirm: "هل تريد إزالة <b>${name}</b> من <b>${title}</b>؟"
+  reset_confirm: "سيتوقف الرابط القديم عن العمل. هل أنشئ رابطًا جديدًا؟"
+  cleared: 'تم، أُغلق الوصول عن الجميع ولم يعد الرابط القديم يعمل.'
+  joined: "👥 أنت الآن في <a href=\"${link}\">${title}</a>، دورك: ${role}. أرسل صورًا أو ملصقات وسأضيفها هنا."
+  joined_notice: "👥 ${name} انضم إلى <a href=\"${link}\">${title}</a>."
+  left: "🚪 لم تعد في حزمة <b>${title}</b>."
+  left_notice: "🚪 ${name} لم يعد في حزمة <b>${title}</b>."
+  removed_notice: 'أُغلق وصولك إلى حزمة <b>${title}</b>.'
+  role_notice: 'دورك في <b>${title}</b> أصبح الآن: ${role}.'
+  no_access: 'لم يعد لديك وصول إلى هذه الحزمة. اختر حزمة أخرى في /packs.'
+  no_rights: "دورك في هذه الحزمة لا يسمح بهذا."
+  your_role: '👥 دورك: ${role}'
+  activity: |
+    <b>🧾 سجل النشاط</b> في <a href="${link}">${title}</a>
+
+    ${entries}
+  activity_empty: '<i>لا شيء بعد.</i>'
+  actions:
+    add: '➕ أضاف ملصقات: ${count}'
+    delete: '🗑 حذف ملصقًا'
+    restore: '♻️ استعاد ملصقًا'
+    emoji: '😀 غيّر رمزًا تعبيريًا'
+    join: "👋 انضم إلى الحزمة"
+    leave: "🚪 غادر الحزمة"
+    removed: '🚫 أزال ${target}'
+    role: '🔧 ${target}: ${role}'
+    reset: '🔁 جدّد الرابط'
+    clear: '🧹 أزال الجميع (${count})'
+  leave_confirm: "هل تريد مغادرة <b>${title}</b>؟ للعودة ستحتاج الرابط مرة أخرى، وسيصل إشعار إلى المالك.\n"
+  members: "<b>👥 الأعضاء (${count})</b> في <a href=\"${link}\">${title}</a>\n\nاضغط على أي شخص لتغيير دوره أو إزالته.\n"
+callback:
+  pack:
+    answerCbQuer:
+      not_found: "لم يتم العثور على الحزمة."
+      not_owner: هذه ليست حزمتك
+      hidden: تم إخفاء الحزمة
+      restored: "تم استرجاع الحزمة."
+      boosted: "Boost مفعّل بالفعل"
+      catalog_min: "للكتالوج يلزم ${min} ملصقات على الأقل، والآن ${count}"
+    set_pack: |
+      <a href="${link}">${title}</a>
+
+      أرسل صورة أو فيديو أو ملصقًا لإضافته.
+    set_inline_pack: |
+      <b>${title}</b>
+
+      استخدمها: <code>@${botUsername} </code>في أي محادثة.
+    hidden: "<a href=\"${link}\">${title}</a> مخفية من قائمتك. استرجعها أو احذفها."
+    btn:
+      hide: '👁 إخفاء الحزمة'
+      delete: '🗑 حذف الحزمة'
+      restore: "↩️ استرجاع"
+      use_pack: "📦 افتح الحزمة"
+      boost: '⚡ Boost'
+      frame: "🔲 الشكل"
+      rename: '✏️ إعادة تسمية'
+      coedit: '👥 تحرير مشترك'
+      open_studio: "🎨 الاستوديو"
+      catalog_add: '🗂 إضافة للكتالوج'
+      catalog_edit: "📝 تعديل الوصف واللغات"
+      catalog_delete: "إزالة من الكتالوج"
+      catalog_share: '🔗 مشاركة'
+      catalog_open: "🗂 الكتالوج"
+      mosaic: '🧩 فسيفساء'
+      send_to_chat: "↪ مشاركة"
+      boost_on: "⚡ Boost ✓"
+      catalog: "🗂 إضافة للكتالوج"
+      manage: "⚙️ إدارة"
+      catalog_on: "🗂 في الكتالوج ✓"
+      catalog_return: "↩️ إعادة إلى الكتالوج"
+      emoji: "😀 الرمز: ${emoji}"
+    error:
+      restore: |
+        لم أتمكن من استعادة الحزمة.
+    select_group:
+      success: |
+        تم اختيار حزمة <a href="${link}">${title}</a> للمجموعة.
+      access_rights:
+        add: "➕ يضيف: ${who}"
+        delete: "🗑 يحذف: ${who}"
+        rights:
+          all: "الجميع"
+          admins: "المشرفون فقط"
+    catalog_header: "<a href=\"${link}\">${title}</a> موجودة في الكتالوج بالفعل"
+    catalog_removed: "تمت إزالة <a href=\"${link}\">${title}</a> من الكتالوج"
+    emoji: "الرمز التعبيري للملصقات الجديدة في <a href=\"${link}\">${title}</a>: ${emoji}\n\nاختر رمزًا آخر من الأسفل.\n"
+    emoji_any: "أو أرسل <code>/emoji 😎</code> مع أي رمز تعبيري يعجبك."
+    emoji_existing: "لتغيير الرمز التعبيري لملصق موجود بالفعل في الحزمة، أرسل لي هذا الملصق، ثم الرمز التعبيري."
+  sticker:
+    answerCbQuery:
+      in_progress: |
+        ⏳ أضيفه الآن…
+      delete: تم، حُذف الملصق من الحزمة.
+      restored: "تمت استعادة الملصق."
+    btn:
+      delete: '🗑 حذف'
+      copy: "➕ أضف مرة أخرى"
+      restore: "↩️ استعادة"
+      add_to_pack: "➕ إضافة إلى حزمة"
+    error:
+      not_found: "لم يتم العثور على الملصق."
+  group_settings:
+    title: "من يمكنه إضافة الملصقات وحذفها في حزمة المجموعة:"
+    admin_only: "فقط المشرفون يمكنهم تغيير الصلاحيات."
+    no_pack: "ليس لهذه المجموعة حزمة بعد."
+    pack: "حزمة المجموعة: <a href=\"${link}\">${title}</a>"
+sticker:
+  add:
+    no_pack:
+      text: "<b>نصنع من هذا ملصقًا؟</b>"
+      btn_sticker: "إنشاء ملصق"
+      btn_emoji: "صنع رمز"
+    where:
+      text: "<b>أين نضيفه؟</b>"
+      moved: "أضيفه إلى <a href=\"${link}\">${title}</a>."
+      gone: "الحزمة <b>${title}</b> لم تعد موجودة في Telegram."
+      no_access: "لم يعد لديك وصول إلى <b>${title}</b>."
+      btn_more: "حزم أخرى"
+    full:
+      text: "الحزمة <a href=\"${link}\">${title}</a> ممتلئة."
+      btn_next: "إنشاء ${title}"
+    copy_offer:
+      text: "نسخ الحزمة <b>${title}</b> كاملة؟"
+      btn: "نسخ"
+    public_one: "هذه الحزمة مشتركة بين الجميع، لذا تقبل ملفًا واحدًا في الدقيقة. أضيف الأول الآن، وأرسل الباقي (${count}) لاحقًا."
+    rate_limit_wait: "⏳ انتظر ${seconds} ثانية، وسأضيفه بنفسي."
+    ok: "✅ تمت الإضافة إلى <a href=\"${link}\">${title}</a>"
+    ok_inline: "✅ تمت الإضافة إلى <b>${title}</b>"
+    ok_repainting_notice: "سيظهر باللون الأبيض في هذه الحزمة."
+    ok_trimmed: "✂️ أُخذت أول ${kept} ث من أصل ${total}."
+    converting_process: "⏳ في الطابور: #${progress}"
+    catalog_offer: |
+      تريد مشاركة <a href="${link}">${title}</a>؟
+      أضفها إلى الكتالوج ليتمكن الآخرون من العثور عليها.
+    quote: "لا أستطيع صنع ملصق من نص. للاقتباسات جرّب @QuotlyBot."
+    error:
+      rate_limit_long: "⏳ قيّد Telegram إضافة الملصقات لفترة قصيرة. حاول مجددًا بعد ${minutes} دقيقة."
+      in_progress: "⏳ أضيفه الآن، وستظهر النتيجة هنا."
+      unconfirmed: |
+        ⚠️ لم يرد Telegram إن كان الملصق قد أُضيف. ربما ظهر بالفعل في حزمتك، فتحقق منها قبل إرساله مرة أخرى.
+      reply: |
+        أرسل /ss ردًا على صورة أو فيديو أو GIF أو ملصق.
+      no_selected_group_pack: "ليس لهذه المجموعة حزمة بعد."
+      no_rights: |
+        لا يمكنك إضافة ملصقات إلى هذه الحزمة.
+      have_already: "موجود بالفعل في الحزمة."
+      file_type:
+        heic: "لا أستطيع فتح ملفات HEIC. أرسلها كصورة، وليس كملف."
+        unknown: "هذا الملف لا يصلح. أرسل صورة أو فيديو أو GIF أو ملصقًا."
+      timeout: "الطابور مزدحم جدًا الآن. حاول مجددًا بعد بضع دقائق."
+      convert: "لم أتمكن من معالجة الملف. حاول مجددًا."
+      too_big: "الفيديو كبير جدًا: الحد 15 ميغابايت و65 ثانية."
+      queue_full: "⏳ الطابور ممتلئ الآن. انتظر حتى تنتهي هذه الملفات ثم أرسل الباقي."
+      invalid_file: "لم أتمكن من معالجة هذا الملف. جرّب ملفًا آخر."
+      have_already_emoji: "موجود بالفعل في الحزمة. أرسل رمزًا تعبيريًا وسأغيّره."
+    album_progress: "⏳ أضيف الآن: ${current}/${total}"
+    album_done: '✅ أُضيف ${added} من ${total} إلى <a href="${link}">${title}</a>'
+    album_trimmed: "✂️ أُخذت أول ${kept} ث من الفيديوهات الطويلة."
+    album_converting: "⏳ أعالج ${count} فيديو بعد، وسأخبرك عندما تجهز."
+    album_duplicates: '♻️ موجود في الحزمة بالفعل: ${count}.'
+    album_in_progress: "⏳ أضيفها الآن، لا داعي لإرسالها مجددًا: ${count}."
+    album_failed: '🤷 لم تنجح الإضافة: ${count}.'
+    album_undo:
+      btn: '↩️ تراجع'
+      done: '↩️ تم التراجع. عادت <a href="${link}">${title}</a> كما كانت.'
+      done_short: '↩️ تم التراجع.'
+      left: 'لم تنجح إزالة الكل. اضغط مرة أخرى.'
+      expired: 'فات أوان التراجع. لحذف الملصقات استخدم /delete'
+  link:
+    sticker_not_found: |
+      هذا الملصق لم يعد في حزمة <a href="${link}">${title}</a>.
+news:
+  join: |
+    📢 <a href="${link}">اشترك في القناة</a>، هناك الأخبار والميزات الجديدة.
+  join_btn: '📢 اشتراك'
+  continue: "ليس الآن"
+userAbout:
+  result: |
+    <b>🎨 الحزم: ${user}</b>
+    ${packs}
+  no_packs: "<i>لا أعرف أي حزم لهذا الشخص.</i>"
+  select_user: '🧑‍🎨 تحديد مستخدم'
+  unnamed: "بلا اسم"
+  forward_hidden: "هذا الشخص يخفي حسابه في الرسائل المحوّلة. اضغط ${button} واختره."
+scenes:
+  new_pack:
+    auto_title:
+      regular: "ملصقات ${name}"
+      custom_emoji: "رموز ${name}"
+    pack_type: "<b>ماذا ننشئ؟</b>"
+    regular: '🖼 ملصقات'
+    custom_emoji: '✨ رموز مخصصة'
+    pack_title: |
+      <b>كيف نسمّي الحزمة؟</b>
+      اكتب اسمًا أو اختر من الأسفل.
+    pack_name: |
+      <b>رابط الحزمة</b>
+
+      أحرف إنجليزية وأرقام و<code>_</code> فقط. مثال: t.me/addstickers/<u>MyStickers</u>
+    pack_name_first: 'لا يمكن تغيير الرابط لاحقًا، لذا نبدأ به. سأسألك عن الاسم بعدها.'
+    ok_held: "✅ الحزمة ${title} جاهزة"
+    ok: |
+      ✅ الحزمة ${title} جاهزة
+      أرسل صورة أو فيديو أو ملصقًا وسأضيفه.
+    error:
+      inline_exists: "لديك بالفعل الحزمة المضمنة <b>${title}</b>، وهي محددة الآن."
+      telegram:
+        name_invalid: هذا الرابط لا يصلح.
+        name_occupied: هذا الرابط مستخدم بالفعل. جرّب غيره.
+        upload_failed: |
+          Telegram لا يقبل الملصقات من البوت حاليًا.
+
+          حاول مجددًا بعد قليل.
+    btn:
+      custom_link: "🔗 رابطي الخاص"
+  copy:
+    progress: |
+      ⏳ أنسخ الآن: ${current}/${total}
+    done: |
+      ✅ تم النسخ إلى <a href="${link}">${title}</a>
+    done_partial: "⚠️ تم النسخ إلى <a href=\"${link}\">${title}</a>: ${success}. لم تنجح: ${failed}."
+    done_pending: "✅ تم النسخ إلى <a href=\"${link}\">${title}</a>: ${success}. أعالج فيديوهات بعد: ${pending}."
+    done_partial_pending: "⚠️ تم النسخ إلى <a href=\"${link}\">${title}</a>: ${success}. لم تنجح: ${failed}. أعالج فيديوهات بعد: ${pending}."
+    pay: |
+      <b>تغيير نوع الحزمة</b> يكلف 1 رصيد.
+      الرصيد: ${balance}
+    pay_btn: "التغيير مقابل 1 رصيد"
+    error:
+      all_failed: |
+        ❌ لم يُنسخ أي ملصق من <a href="${originalLink}">${originalTitle}</a>.
+
+        لذلك لم أنشئ الحزمة الجديدة.
+    title: |
+      <b>📋 نسخ <a href="${originalLink}">${originalTitle}</a></b> (${count})
+
+      ما اسم النسخة؟ اكتب اسمك أو اختر من الأسفل.
+    btn:
+      change_type: '🔄 تغيير نوع الحزمة'
+    created: |
+      ✅ الحزمة ${title} جاهزة
+      أنسخ الملصقات الآن، وسأخبرك عند الانتهاء.
+  delete:
+    prompt: "🗑 أرسل ملصقًا، وسأزيله من الحزمة."
+  rename:
+    enter_name: |
+      الاسم الجديد لحزمة <a href="${link}">${title}</a>:
+    success: "✅ تمت إعادة التسمية"
+    cut: "اختُصر الاسم إلى ${max} حرفًا."
+    max: "حتى ${max} حرفًا."
+    suffix: "تختفي :: @${botUsername} في النهاية مع ⚡ Boost."
+  packAbout:
+    enter: |
+      <b>🔎 عن الملصق</b>
+
+      أرسل ملصقًا، وسأعرض حزمته ومنشئها وأعطيك الملف.
+      أو حوّل رسالة شخص ما، وسأعرض حزمه.
+    btn:
+      download: "📎 الملف"
+      show_all_packs: "📦 كل حزم المنشئ (${count})"
+    hidden: '<i>[مخفية]</i>'
+    prompt: "أرسل ملصقًا أو حوّل رسالة شخص ما."
+    no_pack: "هذا الملصق ليس من حزمة."
+    file_gone: "لا أرى الملصق، أرسله مرة أخرى."
+    pack: "📦 <a href=\"${link}\">${title}</a>"
+    pack_count: "📦 <a href=\"${link}\">${title}</a> (ملصقات: ${count})"
+    source: "🔁 منسوخة من <a href=\"${link}\">${title}</a>"
+    author: "👤 المنشئ: ${mention}"
+    other_packs: "🎨 حزم أخرى <a href=\"${authorLink}\">للمنشئ</a>: ${packs}"
+  boost:
+    sure: |
+      تفعيل Boost لحزمة <a href="${link}">${title}</a>؟
+      • عنوان بلا ${titleSuffix}، حتى ${titleMaxBoost} حرفًا
+      • فيديو حتى 35 ث
+      • ملفاتك أولًا في الدور
+
+      <b>السعر:</b> 1 رصيد
+      <b>الرصيد:</b> ${balance}
+    btn:
+      yes: '⚡ تفعيل Boost'
+      no: إلغاء
+      buy: "⚡ شراء Boost"
+    success: "⚡ Boost مفعّل لحزمة <a href=\"${link}\">${title}</a>"
+    error:
+      not_enough_credits: "الرصيد لا يكفي."
+      no_credits: "لا يوجد رصيد كافٍ لتفعيل Boost."
+  catalog:
+    publish:
+      publish_new: "<b>أرسل ملصقًا من الحزمة التي تريد نشرها في الكتالوج.</b>"
+      owner_proof: "هذه الحزمة لم تُنشأ هنا. لإثبات أنها لك، أرسل <code>/packstats</code> إلى @Stickers، واختر الحزمة، ثم حوّل إليّ الرد."
+      banned: "النشر في الكتالوج غير متاح لك. للأسئلة راسل @InfinityXbots"
+      keep_description: "إبقاء كما هو"
+      select_language: "<b>لأي لغات هذه الحزمة؟</b> يمكنك اختيار أكثر من لغة."
+      button_all_languages: جميع اللغات
+      intro: |
+        <b>صِف <a href="${link}">${title}</a> في سطر واحد وأضف وسومًا</b>، هكذا يجدها الناس بسهولة.
+        مثال: قطط لكل يوم #cat #meme
+        بلا صور شخصية ولا مخالفات للقواعد.
+      edit_description: |
+        <b>وصف جديد لحزمة <a href="${link}">${title}</a>؟</b>
+        الآن: <i>${description}</i>
+      review: "هكذا ستظهر الحزمة في الكتالوج:"
+      btn_publish: "نشر"
+      btn_save: "حفظ التغييرات"
+      btn_languages: "🌐 اللغات"
+      btn_description: "✏️ الوصف"
+      btn_done: "تم"
+      done: "✅ ${title} أصبحت في الكتالوج"
+      saved: "✅ تم الحفظ"
+      btn_stickers_bot: "💬 فتح @Stickers"
+      owner_proof_not_forward: "هذا ليس ردًا حديثًا من @Stickers. أرسل له <code>/packstats</code>، اختر الحزمة، وحوّل إليّ الرد خلال 15 دقيقة."
+      owner_proof_other_pack: "هذا الرد يخص حزمة أخرى. أرسل إلى @Stickers الأمر <code>/packstats</code>، اختر <b>${name}</b>، وحوّل إليّ الرد."
+    unpublish:
+      returned: "الحزمة عادت إلى الكتالوج"
+  delete_pack:
+    enter: "⚠️ حذف <a href=\"${link}\">${title}</a> نهائيًا؟"
+    confirm: نعم، احذف
+    success: |
+      🗑 تم حذف الحزمة
+  frame:
+    select_type: "<a href=\"${example}\">&#8203;</a><b>اختر شكل الملصقات</b>"
+    types:
+      lite: "دائرية قليلًا"
+      medium: "دائرية"
+      rounded: "دائرية جدًا"
+      square: "مربعة"
+      circle: "دائرة"
+    selected: |
+      <b>الشكل المختار للملصقات:</b> ${type}
+  photoClear:
+    enter: "✂️ أرسل صورة، وسأزيل الخلفية."
+    error_timeout: "لم ألحق بمعالجة الصورة. حاول مجددًا."
+    error_queue_disabled: |
+      هذا لا يعمل الآن. حاول لاحقًا.
+    not_image: 'أرسل صورة، أو ابعثها كملف صورة (PNG، JPEG، WebP).'
+    retry: "↻ خيار آخر"
+    again: "↻ حاول مرة أخرى"
+  videoRound:
+    enter: "⭕ أرسل فيديو، وسأحوله إلى فيديو دائري."
+    not_video: |
+      أرسل فيديو أو GIF أو ملصق فيديو أو صورة متحركة.
+    error: |
+      لم أنجح في عمل فيديو دائري من هذا. جرّب فيديو آخر.
+    forbidden: "لا أستطيع إرسال فيديو دائري: اسمح بالرسائل الصوتية في إعدادات الخصوصية في Telegram."
+    processing: "⏳ في الطابور: #${position}"
+    making: "⏳ جارٍ إنشاء الفيديو الدائري…"
+  leave: "أرسل صورة أو فيديو أو GIF، وسأصنع ملصقًا."
+  btn:
+    cancel: '← إلغاء'
+    done: "تم"
+    back: "‹ رجوع"
+  unexpected: 'أنتظر شيئًا آخر الآن. نفّذ الخطوة أعلاه أو اضغط إلغاء.'
+  expired: "⌛ انتهى وضع ${command}. أرسل ${command} وحاول مجددًا."
+  reset: "🔄 تم تحديث البوت وأُعيد ضبط هذه الخطوة. ابدأ من جديد: ${command}"
+  offer_delete: "هل تريد حذف هذا الملصق؟"
+  offer_delete_btn: "🗑 إزالة من الحزمة"
+  offer_clear: "هل تريد إزالة خلفية هذه الصورة؟"
+  offer_clear_btn: "✂️ إزالة الخلفية"
+  offer_round: "هل تريد تحويل هذا الفيديو إلى دائري؟"
+  offer_round_btn: "⭕ إنشاء فيديو دائري"
+  stale: "هذا الزر لم يعد يعمل"
+error:
+  telegram_reasons:
+    telegram_unavailable: "Telegram يواجه خللًا الآن، ولم يُضف الملف. حاول مجددًا بعد دقيقة."
+    file_unavailable: "لم يسلّم Telegram هذا الملف. أرسله مرة أخرى أو جرّب ملفًا آخر."
+    pack_full: "الحزمة ممتلئة. احذف بعض الملصقات أو أنشئ حزمة جديدة."
+    not_pack_owner: |
+      هذه الحزمة لشخص آخر، لا يمكنك تعديلها.
+    pack_name_invalid: |
+      هذا الرابط لا يصلح. المسموح فقط: أحرف إنجليزية وأرقام و_
+    invalid_emoji: |
+      Telegram لا يقبل هذا الرمز. أرسل رمزًا تعبيريًا عاديًا.
+    cannot_reach_user: |
+      لا أستطيع مراسلة هذا الشخص: حظر البوت أو المحادثة غير متاحة.
+    owner_unreachable: "لا يسمح لي تيليجرام بتعديل هذه الحزمة حتى يفتح مالكها البوت ويضغط «ابدأ»."
+  file_too_big: "الملف كبير جدًا: الحد 20 ميغابايت."
+  download: |
+    لم أتمكن من تنزيل الملف. حاول مجددًا.
+  banned: "🚫 الوصول مغلق. للأسئلة راسل @InfinityXbots"
+  unknown: |
+    حدث خطأ ما. حاول مجددًا.
+    إن لم ينفع، راسل @InfinityXbots.
+  rate_limit: "⏳ حاول مجددًا بعد بضع ثوانٍ."
+  rate_limit_seconds: "⏳ حاول مجددًا بعد ${seconds} ثانية."

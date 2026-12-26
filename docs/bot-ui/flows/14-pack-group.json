@@ -1,0 +1,132 @@
+[
+  {
+    "id": "pack-select-group",
+    "group": "Паки в групах",
+    "title": "/pack <адреса> — пак для групи",
+    "summary": "Адмін групи вибирає свій пак для групи",
+    "source": [
+      "handlers/pack-select-group.js"
+    ],
+    "chat": "group",
+    "steps": [
+      {
+        "note": "Зазвичай команду підставляє інлайн-вибір з кнопки «Вибрати пак» (packs-list-group)."
+      },
+      {
+        "user": "/pack kotyky_by_fStikBot"
+      },
+      {
+        "note": "Повідомлення з командою бот видаляє."
+      },
+      {
+        "bot": {
+          "text": {
+            "t": "callback.pack.select_group.success",
+            "vars": {
+              "title": "Котики Ліни",
+              "link": "t.me/addstickers/kotyky_by_fStikBot"
+            }
+          },
+          "keyboard": [
+            [
+              {
+                "t": "callback.pack.btn.use_pack",
+                "url": "https://t.me/addstickers/druzi_kava_by_fStikBot"
+              },
+              {
+                "t": "cmd.packs.select_group_pack",
+                "switch_inline_current": "select_group_pack",
+                "go": "inline-select-group-pack"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.select_group.access_rights.add",
+                "vars": {
+                  "who": {
+                    "t": "callback.pack.select_group.access_rights.rights.all"
+                  }
+                },
+                "cb": "group_rights:add",
+                "go": "group-settings"
+              }
+            ],
+            [
+              {
+                "t": "callback.pack.select_group.access_rights.delete",
+                "vars": {
+                  "who": {
+                    "t": "callback.pack.select_group.access_rights.rights.admins"
+                  }
+                },
+                "cb": "group_rights:delete",
+                "go": "group-settings"
+              }
+            ]
+          ],
+          "source": "handlers/pack-select-group.js:52"
+        }
+      },
+      {
+        "note": "Під повідомленням — «📦 Відкрити пак», «Вибрати пак» (інлайн-вибір іншого) і два перемикачі прав (поточні значення в підписі). Як вони перемикаються — group-settings."
+      },
+      {
+        "bot": {
+          "condition": "не адміністратор групи",
+          "text": {
+            "t": "cmd.packs.group_admin_only"
+          },
+          "source": "handlers/pack-select-group.js:27"
+        }
+      },
+      {
+        "bot": {
+          "condition": "це не пак цього користувача або його видалено",
+          "text": {
+            "t": "callback.pack.answerCbQuer.not_found"
+          },
+          "source": "handlers/pack-select-group.js:46",
+          "keyboard": [
+            [
+              {
+                "t": "cmd.packs.select_group_pack",
+                "switch_inline_current": "select_group_pack",
+                "go": "inline-select-group-pack"
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "note": "/pack без адреси цей обробник пропускає далі (не цей екран)."
+      }
+    ]
+  },
+  {
+    "id": "pack-select-group-private",
+    "group": "Паки в групах",
+    "title": "/pack <адреса> в особистих",
+    "summary": "Підказка, що команда — для груп",
+    "source": [
+      "handlers/pack-select-group.js"
+    ],
+    "chat": "private",
+    "steps": [
+      {
+        "user": "/pack kotyky_by_fStikBot"
+      },
+      {
+        "bot": {
+          "reply_to": true,
+          "text": {
+            "t": "cmd.packs.select_group_pack_info"
+          },
+          "source": "handlers/pack-select-group.js:12"
+        }
+      },
+      {
+        "note": "Текст згадує «кнопку нижче», але в особистих кнопки немає."
+      }
+    ]
+  }
+]
